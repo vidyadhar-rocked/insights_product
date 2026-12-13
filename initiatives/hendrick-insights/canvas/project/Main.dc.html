@@ -2251,11 +2251,34 @@ function copilotVM() {
   return [{ cls: 'cpx', bcls: 'pad14', dh: { title: '✦ RockED CoPilot', close: A(() => { S.cp = false; S.cpv = false; }) }, kids: [].concat(S.cpv ? [KC([{ c: 'cpintro', go: A(() => toast('The RockED Insights intro video plays here (0:20)')), lines: [{ t: '▶  RockED Insights', c: 'cpiv' }, { t: 'Intro video · 0:20', c: 'note' }] }], 'cpg1')] : [], [KH('▾ Step By Step Walkthroughs', 'cap'), KC(['Booster Walkthrough Homepage', 'Product Page Walkthrough', 'Booster Dealership Page Walkthrough', 'Dealer Performance Overview'].map(t => ({ c: 'wtc', go: A(() => { S.cp = false; toast('Guided walkthrough starts here'); }), lines: [{ t: '✦ Guided Walkthrough', c: 'wt' }, { t, c: 'note' }] })), 'cpg'), KH('▾ Frequently Performed Tasks On Insights', 'cap'), KC(['How to find AI Roleplay completions and transcripts?', 'How do I assign content to my team?'].map(t => ({ c: 'wtc', go: A(() => toast('Video plays here')), lines: [{ t: '▶', c: 'vid' }, { t, c: 'note' }] })), 'cpg')]) }];
 }
 function buildVM() {
+  if (S.afPreset) { const __p = S.afPreset; S.afPreset = null; __spAssign(__p); }
   const R2 = S.route;
   const page = R2 === 'overview' ? overviewVM() : R2 === 'dealership' ? dealershipVM() : R2 === 'booster' ? boosterVM() : R2 === 'booster-rocked' ? brockedVM() : R2 === 'booster-product' ? bproductVM() : R2 === 'booster-dealer' ? bdealerVM() : R2 === 'content' ? contentVM() : R2 === 'people' ? peopleVM() : R2 === 'folders' ? foldersVM() : R2 === 'reports' ? reportsVM() : R2 === 'content-stats' ? cstatsVM() : overviewVM();
   const blocks = page.concat(copilotVM(), drawerVM(), modalVM(), popVM(), S.toast ? [{ cls: 'toastx ' + (S.toastK || '') + (S.toastAct ? ' hasact' : ''), bcls: 'none', kids: S.toastAct ? [KI([TX(S.toast, 'tmsg'), LK(S.toastAct.l, () => { const g = S.toastAct.go; S.toast = null; S.toastAct = null; clearTimeout(TT); g(); }, 'tund')], 'row')] : [], toast: S.toastAct ? null : S.toast }] : []);
   return { P, nav: navVM(), nav2: [], supGo: A(() => toast('Support chat opens here (prototype)')), blocks,
     helpGo: A(() => toast('Help center opens here')), logoutGo: A(() => toast('Logout is disabled in the prototype')), cpGo: A(() => { S.cp = !S.cp; S.cpv = false; }) };
+}
+/* Story layer: assign-drawer presets for walkthroughs (state key afPreset). Builds S.af with Sets, which plain state can't carry. */
+function __spAssign(p) {
+  const C0 = CONTENT['Certifications'] || []; afNew([C0[0], C0[1]].filter(Boolean).map(c => ({ n: c.n, t: 'Certification' })));
+  const a = S.af, three = DEALERS.slice(0, 3).map(d => d.name), sales = DEPT_ROLES['Sales'];
+  const pick = () => { a.stores = new Set(three); three.forEach(n => { a.per[n] = { deps: new Set(['Sales']), roles: new Set(sales.slice(0, 2)) }; }); };
+  if (p === 'to') return;
+  if (p === 'to-sel') { a.stores = new Set(three); return; }
+  if (p === 'to-pv') { a.stores = new Set(three); a.pv = true; return; }
+  if (p === 'to-non') { a.dtab = 'non'; return; }
+  pick();
+  if (p === 'who') { a.step = 1; return; }
+  if (p === 'who-users') { a.step = 1; a.who = 'users'; const d = DEALERS[0]; staff(d).active.slice(0, 3).forEach(q => a.users.add(q.name + '|' + d.name)); return; }
+  if (p === 'due') { a.step = 2; return; }
+  a.step = 2; a.dd = ymd(addD(TODAY, 21));
+  if (p === 'due-set') return;
+  a.step = 3;
+  if (p === 'rev-open') { a.rvOpen = new Set([three[0]]); return; }
+  if (p === 'rev-users') { a.who = 'users'; const d = DEALERS[0]; staff(d).active.slice(0, 3).forEach(q => a.users.add(q.name + '|' + d.name)); return; }
+  if (p === 'rev-all') { a.all = true; a.stores = new Set(); a.per = { '*': { deps: new Set(['Sales']), roles: new Set(sales.slice(0, 2)) } }; return; }
+  if (p === 'rev-none') { a.stores = new Set(); a.per = {}; return; }
+  if (p === 'done') { afGo(); return; }
 }
 /* ---- Story layer adapter (Layer 2, added 13 Dec 2026; designers: please leave in place) ---- */
 function __spClone(v) { if (v === null || typeof v !== 'object') return typeof v === 'function' ? undefined : v; if (v instanceof Date) return new Date(v); if (v instanceof Set) return new Set([...v].map(__spClone)); if (v instanceof Map) return new Map([...v].map(([k, x]) => [k, __spClone(x)])); if (Array.isArray(v)) return v.map(__spClone); const o = {}; Object.keys(v).forEach(k => { const c = __spClone(v[k]); if (c !== undefined) o[k] = c; }); return o; }

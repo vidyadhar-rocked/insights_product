@@ -61,6 +61,16 @@
       "w": 1440,
       "x": 6080,
       "y": 0
+    },
+    "Story-AS1.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "page": "stories",
+      "title": "AS1 \u00b7 Assign drawer: four steps with Review & Confirm",
+      "w": 1440,
+      "x": 7600,
+      "y": 0
     }
   },
   "createdOnFiles": {
@@ -78,7 +88,8 @@
     "Story-E1.dc.html",
     "Story-TX1.dc.html",
     "Story-OV1.dc.html",
-    "Story-G1.dc.html"
+    "Story-G1.dc.html",
+    "Story-AS1.dc.html"
   ],
   "pages": [
     {

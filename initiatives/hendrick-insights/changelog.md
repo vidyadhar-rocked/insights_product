@@ -2,6 +2,19 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v20 · 14 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797188699-bf91
+- **What:** AS1 (assign drawer, four steps) is specified in the new ticket format: 6 steps, 10 scenarios, 8 rules, 8 acceptance criteria and 4 questions, 2 of them blocking. Its walkthrough is at `#play-Story-AS1`.
+  - **Adapter:** gained `__spAssign` and the `afPreset` state key, which open the drawer in a fixed state for walkthroughs. No screen changed.
+- **Found while specifying:** four things in the design that the slice didn't list:
+  - a Select Group filter on step 1;
+  - Apply to All on step 2;
+  - removing single learners on Review & Confirm;
+  - the Assigned Successfully summary.
+
+  Also: production's Upload Excel to Assign has no due date field, although due dates are now mandatory.
+- **Why:** Step 4, next in build order.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v19 · 14 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797187010-a3b3
 - **What:**
   - G1 (Last Active column) is ready and in Jira as RE-12847. It is the first ticket created in the new format, it went straight into Groomed Items, and it is linked both ways.
