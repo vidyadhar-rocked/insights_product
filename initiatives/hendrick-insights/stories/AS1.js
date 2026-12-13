@@ -12,7 +12,8 @@ STORY({
     '25. Review & Confirm: summary (due date, learners), content list, dealerships table with departments, roles, learners, View Learners and Remove',
     '29. Preview Selection with a running summary at the bottom of steps 1–3',
     '46. Due date is required (production: optional)',
-    'Found while specifying (not in the slice): a Select Group filter on step 1, Apply to All on step 2, removing single learners on Review & Confirm, and the Assigned Successfully summary'
+    'Found while specifying (not in the slice), confirmed in scope by the PM: a Select Group filter on step 1, Apply to All on step 2, removing single learners on Review & Confirm, and the Assigned Successfully summary',
+    'Upload Excel to Assign gets a required due date (PM, 14 Dec 2026)'
   ],
 
   description:[
@@ -24,6 +25,7 @@ STORY({
     'Learners is the number of enabled users who match the selection today, per dealership and in total. It updates as dealerships or learners are removed.',
     'Assign is enabled only when there is at least one content item, one learner and a due date. With nothing left, Review says so and asks the user to go back.',
     'Preview Selection stays on steps 1–3 with a running summary (e.g. “2 Certifications · 3 dealerships · 6 roles”). It isn’t shown on Review & Confirm, which replaces it.',
+    'Upload Excel to Assign (production’s other assign drawer) gets a required Due date field, today or later, after Course Identifier; Assign stays disabled until it is filled, like the other required fields.',
     'After Assign, the drawer shows Assigned Successfully with the summary (content, learners, due date) and a pointer to Assign & Track › Content. Back keeps every choice; Cancel or ✕ closes without assigning, as today.'
   ],
   outOfScope:[
@@ -68,13 +70,15 @@ STORY({
      note:'Rule: a dealership with 0 matching learners shows 0 and no View Learners; if the total is 0, Assign is disabled with “No learners match this selection.”'},
     {id:'no-groups', kind:'config', decision:'rule', name:'Dashboard without a group mapping', route:'content', state:{afPreset:'to'}, target:'.drw',
      note:'Rule: Select Group appears only where the account has a group mapping (B1).'},
+    {id:'excel', kind:'alternative', decision:'rule', name:'Upload Excel to Assign', route:'content', state:{afPreset:'to'}, target:'.drw',
+     note:'Rule: production’s Upload Excel to Assign drawer gets a required Due date (today or later) after Course Identifier; Assign stays disabled until it is set. The canvas still shows this flow as a toast (drift item 8), so it can’t be played here.'},
     {id:'assign-fails', kind:'error', decision:'rule', name:'Assign fails', route:'content', state:{afPreset:'rev'}, target:'.afoot',
      note:'Rule: the drawer stays on Review & Confirm with an error toast and nothing is assigned; Assign can be pressed again.'}
   ],
 
   rules:[
     'Four steps; steps 1–2 as production plus Select Group (step 1) and Apply to All (step 2).',
-    'Due date required, today or later; Review disabled without it.',
+    'Due date required, today or later; Review disabled without it. Upload Excel to Assign also requires a due date.',
     'Review & Confirm: summary (Due date, Learners), content, Dealerships table with View Learners, Remove learner, Remove dealership with Undo.',
     'Learners = enabled users matching the selection today; totals update with every removal.',
     'Assign needs ≥1 content item, ≥1 learner and a due date; failure keeps the drawer open with an error toast.',
@@ -91,13 +95,14 @@ STORY({
     {given:'every dealership has been removed, or no learner matches', when:'I look at Assign', then:'it is disabled and the page says why'},
     {given:'several dealerships are selected on step 2', when:'I use Apply to All under one dealership’s roles', then:'the same roles are set for every selected dealership'},
     {given:'I press Assign on a valid selection', when:'it succeeds', then:'I see Assigned Successfully with the content, learners and due date'},
+    {given:'I use Upload Excel to Assign', when:'no due date is set', then:'Assign is disabled until I pick one (today or later)'},
     {given:'I go Back from any step', when:'I return', then:'my earlier choices are still there'}
   ],
 
   questions:[
-    {q:'The due date is mandatory for every assignment, but Upload Excel to Assign (production’s other assign drawer) has no due date field. Does it need one?', owner:'Vidyadhar', blocks:true,
+    {q:'The due date is mandatory for every assignment, but Upload Excel to Assign (production’s other assign drawer) has no due date field. Does it need one?', owner:'Vidyadhar', blocks:true, resolved:true, answer:'Yes: Upload Excel to Assign gets a required due date, today or later, in AS1 (PM, 14 Dec 2026).',
      proposal:'Yes: add a required Due date field to Upload Excel to Assign in this story, with the same today-or-later rule.'},
-    {q:'The canvas has four things the slice didn’t list: Select Group on step 1, Apply to All on step 2, removing single learners on Review & Confirm, and the Assigned Successfully summary. Are they in AS1?', owner:'Vidyadhar', blocks:true,
+    {q:'The canvas has four things the slice didn’t list: Select Group on step 1, Apply to All on step 2, removing single learners on Review & Confirm, and the Assigned Successfully summary. Are they in AS1?', owner:'Vidyadhar', blocks:true, resolved:true, answer:'Yes, all four are in AS1 (PM, 14 Dec 2026).',
      proposal:'Yes, all four. Select Group ships only with B1.'},
     {q:'What happens when someone in the selection already has this content assigned (production’s current behaviour)?', owner:'Engineering', blocks:false,
      proposal:'Keep production’s behaviour; Learners counts them, and engineering notes in refinement whether their due date is updated.'},
@@ -111,6 +116,7 @@ STORY({
   ],
   history:[
     {version:'1797168034-2ef3', date:'2026-12-13', change:'Candidate story from the slice', why:'Slice 2026-12-13, updated with the PM’s calls'},
-    {version:'spec', date:'2026-12-14', change:'Specified in the new ticket format: 6 steps, 10 scenarios, 8 rules, 8 acceptance criteria, 4 questions (2 blocking). Walkthrough presets added to the adapter (afPreset); no screen changed.', why:'Step 4, sixth in build order'}
+    {version:'spec', date:'2026-12-14', change:'Specified in the new ticket format: 6 steps, 10 scenarios, 8 rules, 8 acceptance criteria, 4 questions (2 blocking). Walkthrough presets added to the adapter (afPreset); no screen changed.', why:'Step 4, sixth in build order'},
+    {version:'answers', date:'2026-12-14', change:'Both blocking questions answered: the four extras are in AS1; Upload Excel to Assign gets a required due date (description bullet, rule, scenario, acceptance criterion).', why:'PM answers'}
   ]
 });
