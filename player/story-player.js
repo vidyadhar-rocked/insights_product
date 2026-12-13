@@ -1,0 +1,109 @@
+/* Story player — Layer 2 for any prototype that defines window.PROTO (see an initiative's app/adapter.js).
+   Shared by every initiative and product; each initiative keeps a vendored copy in its player/ folder.
+
+   Reads:  window.STORY_FILES   list of story ids, from stories/manifest.js
+           stories/<id>.js       each calls STORY({...}); format in player/STORY-FORMAT.md
+   Deep links are plain hash names, because a claude.ai artifact link passes nothing else into the page:
+     #story-b1   #story-b1--step-3   #story-b1--empty-group   #story-g2-1   (story id lower-cased, other characters → '-')
+   In a Claude Design canvas the hash belongs to the canvas, so a story artboard mounts the prototype with a
+   story prop and the adapter sets PROTO.startStory; that artboard's #play- link is the deep link.
+   Scenarios reload the page so data setups never stack. Steps never reload. */
+(()=>{
+const SELF=(document.currentScript&&document.currentScript.src)||document.baseURI;
+const STATUS={design:['Design','#B54708','#FFFAEB'],ready:['Ready for dev','#175CD3','#EFF8FF'],shipped:['Shipped','#027A48','#ECFDF3']};
+const KIND={happy:'Happy path',alternative:'Alternative path',edge:'Edge case',empty:'Empty state',error:'Error state',role:'Role / permission',config:'Configuration'};
+const DEC={designed:['Designed','#027A48','#ECFDF3'],rule:['Rule','#175CD3','#EFF8FF'],open:['Open question','#B42318','#FEF3F2']};
+const stories=[];window.STORY=s=>stories.push(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const chip=([l,c,bg])=>`<span class="sp-chip" style="color:${c};background:${bg}">${esc(l)}</span>`;
+const P=()=>window.PROTO;
+
+/* ---- deep links ---- */
+const slug=id=>String(id).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const link=(id,rest)=>'story-'+slug(id)+(rest?'--'+rest:'');
+function parse(h){let m=null;try{m=/^#story-([a-z0-9-]+?)(?:--([a-z0-9-]+))?$/i.exec(h??location.hash)}catch(e){}if(!m)return null;
+  const s=stories.find(x=>slug(x.id)===m[1].toLowerCase());if(!s)return null;const r=m[2]||'';const st=/^step-(\d+)$/.exec(r);
+  return {id:s.id,st:st?Math.max(0,+st[1]-1):0,sc:st?null:(r||null)}}
+/* With PROTO.reset (Design canvases, where an artboard can't reload) scenarios switch in place; otherwise the page reloads */
+function jump(h){const p=P().reset?parse('#'+h):null;if(p){P().reset();pick(p.id,{st:p.st,sc:p.sc});return}location.hash=h;location.reload()}
+
+/* ---- load story files ---- */
+function waitProto(){const t0=Date.now();return new Promise(r=>{(function w(){if(window.PROTO&&PROTO.ready!==false&&document.body)return r(true);if(Date.now()-t0>10000)return r(false);setTimeout(w,60)})()})}
+function load(){const pr=P(),base=new URL(pr.storyBase||'stories/',pr.storyBaseFrom==='player'?SELF:document.baseURI).href;const go=ids=>{let n=0;return new Promise(res=>{if(!ids.length)return res();
+  ids.forEach(id=>{const s=document.createElement('script');s.src=`${base}${id}.js`;s.onload=s.onerror=()=>{if(++n===ids.length)res()};document.body.appendChild(s)})}).then(()=>stories.sort((a,b)=>ids.indexOf(a.id)-ids.indexOf(b.id)))};
+  if(stories.length)return Promise.resolve(); /* story files already included as <script> tags (Design canvases) */
+  if(window.STORY_FILES)return go(window.STORY_FILES);
+  return new Promise(res=>{const m=document.createElement('script');m.src=base+'manifest.js';m.onload=()=>go(window.STORY_FILES||[]).then(res);m.onerror=()=>res();document.body.appendChild(m)})}
+
+/* ---- apply a step or scenario: route, state, clicks, then spotlight ---- */
+let lastTarget={selector:null,found:null};
+async function apply(x){const pr=P();
+  try{if(/^#story-/.test(location.hash))history.replaceState(null,'','#'+(x.route||pr.route()))}catch(e){}
+  if(x.route&&x.route!==pr.route()){if(pr.go)pr.go(x.route);else location.hash=x.route;await sleep(80)}
+  pr.close();
+  if(x.state)Object.entries(x.state).forEach(([k,v])=>{pr.state()[k]=JSON.parse(JSON.stringify(v))});
+  pr.refresh();await sleep(60);
+  for(const sel of x.click||[]){const el=document.querySelector(sel);if(el){el.click();await sleep(140)}else{lastTarget={selector:sel,found:false};spot(null);return}}
+  await sleep(60);const t=x.target?document.querySelector(x.target):null;lastTarget={selector:x.target||null,found:x.target?!!t:null};
+  if(t)t.scrollIntoView({block:'nearest',inline:'nearest'});await sleep(40);spot(t)}
+function spot(el){const s=document.getElementById('sp-spot');if(!el){s.style.display='none';return}
+  const r=el.getBoundingClientRect();Object.assign(s.style,{display:'block',left:r.left-6+'px',top:r.top-6+'px',width:r.width+12+'px',height:r.height+12+'px'})}
+addEventListener('resize',()=>{if(lastTarget.found)spot(document.querySelector(lastTarget.selector))});
+
+/* ---- UI ---- */
+let root,cur=null,tab='walk',step=0,scen=null;
+function mount(){root=document.createElement('div');root.id='sp-root';
+  root.innerHTML=`<div id="sp-spot"></div><button id="sp-launch" data-sp="open"></button><aside id="sp-panel"></aside>`;
+  document.body.appendChild(root);
+  /* clicks inside the player must not reach the prototype's own document handlers */
+  root.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-sp]');if(b)act(b.dataset.sp,b.dataset.v)});
+  root.querySelector('#sp-launch').textContent=`Stories · ${stories.length}`;
+  addEventListener('keydown',e=>{if(!document.body.classList.contains('sp-on')||!cur||tab!=='walk'||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+    if(e.key==='ArrowRight')act('next');if(e.key==='ArrowLeft')act('prev')})}
+function open(on){document.body.classList.toggle('sp-on',on);(P().dock||[]).forEach(sel=>document.querySelectorAll(sel).forEach(el=>el.style.right=on?'400px':''));if(!on)spot(null)}
+function act(a,v){
+  if(a==='open'){open(true);draw()}
+  if(a==='close'){open(false);cur=null}
+  if(a==='list'){cur=null;scen=null;spot(null);draw()}
+  if(a==='story')pick(v)
+  if(a==='tab'){tab=v;draw()}
+  if(a==='next'||a==='prev'||a==='step'){if(scen){jump(link(cur.id));return}
+    const n=a==='step'?+v:step+(a==='next'?1:-1);if(n<0||n>=cur.steps.length)return;step=n;draw();apply(cur.steps[step])}
+  if(a==='scen')jump(link(cur.id,v));
+  if(a==='restart')jump(link(cur.id))}
+function pick(id,{st=0,sc=null}={}){cur=stories.find(s=>s.id===id);if(!cur)return draw();step=st;scen=sc?(cur.scenarios||[]).find(x=>x.id===sc):null;tab=scen?'scen':'walk';
+  draw();
+  if(scen){const f=scen.setup&&P().setups[scen.setup];if(f)f();apply(scen)}else if(cur.steps?.length)apply(cur.steps[step]);else spot(null)}
+
+function draw(){const el=root.querySelector('#sp-panel');
+  if(!cur){const by=k=>stories.filter(s=>s.status===k);
+    el.innerHTML=`<header class="sp-hd"><div><b>Stories</b><div class="sp-mut">${esc(P().name)} · ${stories.length} stories</div></div><button data-sp="close" title="Close">✕</button></header>
+    <div class="sp-body">${Object.keys(STATUS).map(k=>by(k).length?`<div class="sp-cap">${STATUS[k][0]} · ${by(k).length}</div>`+by(k).map(s=>`<button class="sp-row" data-sp="story" data-v="${esc(s.id)}"><span class="sp-id">${esc(s.id)}</span><span class="sp-grow">${esc(s.title)}${s.steps?.length?'':'<small class="sp-mut"> · not specified yet</small>'}${s.depends?.length?`<small class="sp-mut" style="display:block">needs ${s.depends.map(esc).join(', ')}</small>`:''}</span></button>`).join(''):'').join('')}</div>`;return}
+  const s=cur,q=(s.questions||[]).filter(x=>!x.resolved),blocking=q.filter(x=>x.blocks!==false);
+  const tabs=[['walk','Walkthrough'],['scen',`Scenarios · ${(s.scenarios||[]).length}`],['rules','Rules & AC'],['q',`Questions · ${q.length}`],['why','Why']];
+  let body='';
+  if(tab==='walk'){const t=s.steps||[];body=t.length?`<ol class="sp-steps">${t.map((x,i)=>`<li class="${i===step&&!scen?'on':''}"><button data-sp="step" data-v="${i}"><b>${esc(x.title)}</b>${i===step&&!scen?`<div class="sp-txt">${esc(x.body)}</div>`:''}</button></li>`).join('')}</ol>
+     <div class="sp-nav"><button data-sp="prev" ${step===0?'disabled':''}>← Back</button><span class="sp-mut">${step+1} of ${t.length}</span><button class="sp-pri" data-sp="next" ${step===t.length-1?'disabled':''}>Next →</button></div>`
+    :`<div class="sp-empty">Not specified yet. Run the story spec step to add the walkthrough, scenarios and rules.</div>${(s.changes||[]).length?`<div class="sp-cap">Changes in this story</div><ul class="sp-list">${s.changes.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:''}`}
+  if(tab==='scen'){const L=s.scenarios||[];body=scen?`<div class="sp-now"><div class="sp-cap" style="margin:0 0 4px">Now showing</div><b>${esc(scen.name)}</b> ${chip(DEC[scen.decision])}<div class="sp-txt">${esc(scen.note)}</div><button data-sp="restart" class="sp-link">Back to the walkthrough</button></div>`:'';
+    body+=L.length?Object.keys(KIND).filter(k=>L.some(x=>x.kind===k)).map(k=>`<div class="sp-cap">${KIND[k]}</div>`+L.filter(x=>x.kind===k).map(x=>`<button class="sp-row ${scen&&scen.id===x.id?'on':''}" data-sp="scen" data-v="${esc(x.id)}"><span class="sp-grow"><b>${esc(x.name)}</b><small class="sp-mut" style="display:block">${esc(x.note)}</small></span>${chip(DEC[x.decision])}</button>`).join('')).join(''):'<div class="sp-empty">No scenarios yet.</div>'}
+  if(tab==='rules')body=`<div class="sp-cap">Rules</div><ul class="sp-list">${(s.rules||[]).map(r=>`<li>${esc(r)}</li>`).join('')||'<li class="sp-mut">None yet</li>'}</ul>
+    <div class="sp-cap">Acceptance criteria</div>${(s.acceptance||[]).map((a,i)=>`<div class="sp-ac"><b>AC${i+1}</b> <span class="sp-mut">Given</span> ${esc(a.given)} <span class="sp-mut">when</span> ${esc(a.when)} <span class="sp-mut">then</span> ${esc(a.then)}</div>`).join('')||'<div class="sp-mut">None yet</div>'}`;
+  if(tab==='q')body=q.length?q.map(x=>`<div class="sp-q"><b>${esc(x.q)}</b>${x.proposal?`<div class="sp-txt"><span class="sp-mut">Proposal:</span> ${esc(x.proposal)}</div>`:''}<div class="sp-mut">Owner: ${esc(x.owner||'—')}${x.blocks===false?' · does not block':' · blocks ready for dev'}</div></div>`).join(''):'<div class="sp-empty">No open questions.</div>';
+  if(tab==='why')body=`${(s.why||[]).map(w=>`<div class="sp-q"><div class="sp-mut">${esc(w.date)} · ${esc(w.source)}</div>${esc(w.note)}</div>`).join('')}<div class="sp-cap">Version history</div>${(s.history||[]).map(h=>`<div class="sp-hist"><b>${esc(h.version)}</b> <span class="sp-mut">${esc(h.date)}</span><div>${esc(h.change)}</div><div class="sp-mut">Why: ${esc(h.why)}</div></div>`).join('')||'<div class="sp-mut">No versions recorded yet</div>'}`;
+  el.innerHTML=`<header class="sp-hd"><button data-sp="list" title="All stories">☰</button><div class="sp-grow"><div><span class="sp-id">${esc(s.id)}</span> ${chip(STATUS[s.status]||STATUS.design)}</div><b>${esc(s.title)}</b></div><button data-sp="close" title="Close">✕</button></header>
+   <div class="sp-sum">${esc(s.summary||'')}${s.depends?.length?`<div class="sp-mut" style="margin-top:6px">Needs: ${s.depends.map(esc).join(', ')}</div>`:''}${s.status==='design'&&blocking.length?`<div class="sp-warn">${blocking.length} open question${blocking.length>1?'s':''} must be settled before ready for dev</div>`:''}</div>
+   <nav class="sp-tabs">${tabs.map(([k,l])=>`<button class="${tab===k?'on':''}" data-sp="tab" data-v="${k}">${l}</button>`).join('')}</nav><div class="sp-body">${body}</div>`}
+
+/* ---- checks used by tools/check_prototype.py ---- */
+window.StoryPlayer={
+  stories,link,lastTarget:()=>lastTarget,
+  async audit(){const out=[];for(const s of stories){const issues=[];for(let i=0;i<(s.steps||[]).length;i++){await apply(s.steps[i]);if(lastTarget.found===false)issues.push(`step ${i+1} "${s.steps[i].title}": ${lastTarget.selector} not found`)}
+    for(const x of s.scenarios||[])if(x.setup&&!P().setups[x.setup])issues.push(`scenario "${x.id}": setup "${x.setup}" missing from adapter`);
+    if(s.status!=='design'&&(s.questions||[]).some(x=>!x.resolved&&x.blocks!==false))issues.push(`status is ${s.status} but blocking questions are open`);
+    out.push({id:s.id,steps:(s.steps||[]).length,scenarios:(s.scenarios||[]).length,issues,links:[link(s.id),...(s.scenarios||[]).map(x=>link(s.id,x.id))]})}
+    P().close();spot(null);return out}};
+
+waitProto().then(ok=>{if(!ok)return;load().then(()=>{mount();const p=parse()||(P().startStory?{id:P().startStory,st:0,sc:null}:null);if(p){open(true);pick(p.id,{st:p.st,sc:p.sc})}})});
+})();
