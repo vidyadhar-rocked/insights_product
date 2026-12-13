@@ -1,7 +1,8 @@
 STORY({
   id:'B1',
   title:'View dealer performance by dealership group',
-  status:'design',
+  status:'ready',
+  jira:'RE-12843',
   size:'M',
   covers:['B1 (dealership groups)'],
   summary:'As a Hendrick VP, I want to see dealer performance by group (Import, Domestic, Highline, Admin) so that I can compare and act on a whole brand group instead of one store or one MAVP at a time.',
@@ -45,18 +46,18 @@ STORY({
     {id:'unmapped', kind:'edge', decision:'designed', name:'Store not mapped to a group', setup:'unmapped-stores',
      route:'overview', state:{left:'MAVP',lsel:'ALL',f:{mavp:[],rep:[],grp:['Unmapped'],health:[]}}, target:'table',
      note:'Two newly onboarded rooftops are not in Hendrick’s mapping yet. Their Group cell says Unmapped, and Filters › Group offers Unmapped (shown here) so they can be found.'},
-    {id:'empty-group', kind:'empty', decision:'open', name:'A group with no stores', setup:'empty-group',
+    {id:'empty-group', kind:'empty', decision:'rule', name:'A group with no stores', setup:'empty-group',
      route:'overview', state:{left:'MAVP',lsel:'ALL',f:{mavp:[],rep:[],grp:['Admin'],health:[]}}, target:'table',
-     note:'No Admin stores on this dashboard, yet Admin is still offered in Filters › Group. Picking it gives “No dealerships match”.'},
+     note:'No Admin stores on this dashboard. Rule: Filters › Group lists only groups with at least one store, so Admin is not offered. (The prototype still lists it; picking it gives “No dealerships match”.)'},
     {id:'no-groups-dashboard', kind:'config', decision:'rule', name:'Dashboard with no group mapping',
      route:'overview', state:{left:'MAVP',lsel:'ALL',f:{mavp:[],rep:[],grp:[],health:[]}}, target:'.k-l1 .tabs',
      note:'Groups only apply where an account has a group mapping (Hendrick today). On other dashboards (Huffines, Zeigler, RockED Internal) the Group column, filter and Manage Data entry do not appear: the page looks as it does in production.'},
     {id:'restricted-user', kind:'role', decision:'rule', name:'User who can see only some stores',
      route:'overview', state:{left:'MAVP',lsel:'ALL',f:{mavp:[],rep:[],grp:[],health:[]}}, target:'table',
      note:'A user with access to a subset of rooftops sees only the groups that contain at least one of their stores in Filters › Group.'},
-    {id:'load-fail', kind:'error', decision:'open', name:'Group mapping fails to load',
+    {id:'load-fail', kind:'error', decision:'rule', name:'Group mapping fails to load',
      route:'overview', state:{left:'MAVP',lsel:'ALL',f:{mavp:[],rep:[],grp:[],health:[]}}, target:'table',
-     note:'Not designed yet. If the mapping cannot be loaded, what do the Group column and filter show?'}
+     note:'Rule: if the mapping cannot be loaded, every store shows Unmapped and the filter stays available.'}
   ],
 
   rules:[
@@ -131,6 +132,8 @@ STORY({
     {version:'1797174002-49b1', date:'13 Dec 2026', change:'Re-specified on the RockED-owned canvas: 5 steps, 10 scenarios, rules, 7 acceptance criteria. This canvas has no left-panel Group tab, so the story is the column, the filter and the Manage Data lock; the tab is an open question.'},
     {version:'1797176345-2a6b', date:'13 Dec 2026', change:'Blocking questions answered; KPI cards follow filters (the earlier step said they did not); Unmapped added to the Group column and filter in the prototype.', why:'PM review of the walkthrough.'},
     {version:'review-gate', date:'13 Dec 2026', change:'rocked-prd-review: Needs revision. 1 blocker (how the mapping is loaded) and 3 majors (group names per account, past periods, scope of dashboard-level filters) added as blocking questions; 2 minor questions and 1 acceptance criterion added.', why:'Review gate before ready.'},
-    {version:'answers', date:'13 Dec 2026', change:'Group names per client; filter behaves like MAVP; mapping ingestion and past-period membership handed to the EM as non-blocking; remaining proposals accepted.', why:'PM answers to the review gate.', why:'Step 4 on the real requirement canvas.'}
+    {version:'answers', date:'13 Dec 2026', change:'Group names per client; filter behaves like MAVP; mapping ingestion and past-period membership handed to the EM as non-blocking; remaining proposals accepted.', why:'PM answers to the review gate.'},
+    {version:'ready', date:'13 Dec 2026', change:'Marked ready for dev by the PM; empty-group and load-fail scenarios recorded as rules.', why:'No blocking questions left.'},
+    {version:'RE-12843', date:'13 Dec 2026', change:'Jira ticket RE-12843 created with the walkthrough link in its description and Web links; the panel links back to it.', why:'Handover to engineering.', why:'Step 4 on the real requirement canvas.'}
   ]
 });

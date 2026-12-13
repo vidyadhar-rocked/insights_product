@@ -2,6 +2,11 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v6 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797179761-8a58
+- **What:** B1 marked ready for dev and handed over as Jira RE-12843. The ticket links to the walkthrough (description and Web links); the story panel shows RE-12843 as a link back to the ticket (`jiraBase` in the adapter, new player version).
+- **Why:** PM, 13 Dec: tickets and walkthroughs must link both ways so engineers can move between them.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v5 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797176418-76c8
 - **What:** Stores missing from the group mapping now show Unmapped in the Group column, and Filters › Group offers Unmapped while any store is unmapped. B1's story updated: its blocking questions are answered, and the last step now says the KPI cards recalculate with filters (it said they didn't).
 - **Why:** PM, 13 Dec: Group tab dropped; Hendrick provides the mapping; unmapped stores show as Unmapped; restricted users see only their groups; filters are dashboard-level.

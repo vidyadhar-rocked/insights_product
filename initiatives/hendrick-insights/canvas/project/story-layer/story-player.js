@@ -76,10 +76,13 @@ function pick(id,{st=0,sc=null}={}){cur=stories.find(s=>s.id===id);if(!cur)retur
   draw();
   if(scen){const f=scen.setup&&P().setups[scen.setup];if(f)f();apply(scen)}else if(cur.steps?.length)apply(cur.steps[step]);else spot(null)}
 
+/* Jira ticket of a story: a link in the panel header when the story has a key and the adapter gives PROTO.jiraBase */
+function jiraHref(s){return s.jira&&P().jiraBase?P().jiraBase+s.jira:''}
+function jiraChip(s){const h=jiraHref(s);return h?`<a class="sp-jira" href="${esc(h)}" target="_blank" rel="noopener" title="Open the Jira ticket">${esc(s.jira)} ↗</a>`:s.jira?`<span class="sp-jira off">${esc(s.jira)}</span>`:s.status!=='design'?'<span class="sp-jira off">No ticket yet</span>':''}
 function draw(){const el=root.querySelector('#sp-panel');
   if(!cur){const by=k=>stories.filter(s=>s.status===k);
     el.innerHTML=`<header class="sp-hd"><div><b>Stories</b><div class="sp-mut">${esc(P().name)} · ${stories.length} stories</div></div><button data-sp="close" title="Close">✕</button></header>
-    <div class="sp-body">${Object.keys(STATUS).map(k=>by(k).length?`<div class="sp-cap">${STATUS[k][0]} · ${by(k).length}</div>`+by(k).map(s=>`<button class="sp-row" data-sp="story" data-v="${esc(s.id)}"><span class="sp-id">${esc(s.id)}</span><span class="sp-grow">${esc(s.title)}${s.steps?.length?'':'<small class="sp-mut"> · not specified yet</small>'}${s.depends?.length?`<small class="sp-mut" style="display:block">needs ${s.depends.map(esc).join(', ')}</small>`:''}</span></button>`).join(''):'').join('')}</div>`;return}
+    <div class="sp-body">${Object.keys(STATUS).map(k=>by(k).length?`<div class="sp-cap">${STATUS[k][0]} · ${by(k).length}</div>`+by(k).map(s=>`<button class="sp-row" data-sp="story" data-v="${esc(s.id)}"><span class="sp-id">${esc(s.id)}</span><span class="sp-grow">${esc(s.title)}${s.jira?`<small class="sp-mut"> · ${esc(s.jira)}</small>`:''}${s.steps?.length?'':'<small class="sp-mut"> · not specified yet</small>'}${s.depends?.length?`<small class="sp-mut" style="display:block">needs ${s.depends.map(esc).join(', ')}</small>`:''}</span></button>`).join(''):'').join('')}</div>`;return}
   const s=cur,q=(s.questions||[]).filter(x=>!x.resolved),blocking=q.filter(x=>x.blocks!==false);
   const tabs=[['walk','Walkthrough'],['scen',`Scenarios · ${(s.scenarios||[]).length}`],['rules','Rules & AC'],['q',`Questions · ${q.length}`],['why','Why']];
   let body='';
@@ -92,7 +95,7 @@ function draw(){const el=root.querySelector('#sp-panel');
     <div class="sp-cap">Acceptance criteria</div>${(s.acceptance||[]).map((a,i)=>`<div class="sp-ac"><b>AC${i+1}</b> <span class="sp-mut">Given</span> ${esc(a.given)} <span class="sp-mut">when</span> ${esc(a.when)} <span class="sp-mut">then</span> ${esc(a.then)}</div>`).join('')||'<div class="sp-mut">None yet</div>'}`;
   if(tab==='q')body=q.length?q.map(x=>`<div class="sp-q"><b>${esc(x.q)}</b>${x.proposal?`<div class="sp-txt"><span class="sp-mut">Proposal:</span> ${esc(x.proposal)}</div>`:''}<div class="sp-mut">Owner: ${esc(x.owner||'—')}${x.blocks===false?' · does not block':' · blocks ready for dev'}</div></div>`).join(''):'<div class="sp-empty">No open questions.</div>';
   if(tab==='why')body=`${(s.why||[]).map(w=>`<div class="sp-q"><div class="sp-mut">${esc(w.date)} · ${esc(w.source)}</div>${esc(w.note)}</div>`).join('')}<div class="sp-cap">Version history</div>${(s.history||[]).map(h=>`<div class="sp-hist"><b>${esc(h.version)}</b> <span class="sp-mut">${esc(h.date)}</span><div>${esc(h.change)}</div><div class="sp-mut">Why: ${esc(h.why)}</div></div>`).join('')||'<div class="sp-mut">No versions recorded yet</div>'}`;
-  el.innerHTML=`<header class="sp-hd"><button data-sp="list" title="All stories">☰</button><div class="sp-grow"><div><span class="sp-id">${esc(s.id)}</span> ${chip(STATUS[s.status]||STATUS.design)}</div><b>${esc(s.title)}</b></div><button data-sp="close" title="Close">✕</button></header>
+  el.innerHTML=`<header class="sp-hd"><button data-sp="list" title="All stories">☰</button><div class="sp-grow"><div><span class="sp-id">${esc(s.id)}</span> ${chip(STATUS[s.status]||STATUS.design)} ${jiraChip(s)}</div><b>${esc(s.title)}</b></div><button data-sp="close" title="Close">✕</button></header>
    <div class="sp-sum">${esc(s.summary||'')}${s.depends?.length?`<div class="sp-mut" style="margin-top:6px">Needs: ${s.depends.map(esc).join(', ')}</div>`:''}${s.status==='design'&&blocking.length?`<div class="sp-warn">${blocking.length} open question${blocking.length>1?'s':''} must be settled before ready for dev</div>`:''}</div>
    <nav class="sp-tabs">${tabs.map(([k,l])=>`<button class="${tab===k?'on':''}" data-sp="tab" data-v="${k}">${l}</button>`).join('')}</nav><div class="sp-body">${body}</div>`}
 
@@ -102,7 +105,9 @@ window.StoryPlayer={
   async audit(){const out=[];for(const s of stories){const issues=[];for(let i=0;i<(s.steps||[]).length;i++){await apply(s.steps[i]);if(lastTarget.found===false)issues.push(`step ${i+1} "${s.steps[i].title}": ${lastTarget.selector} not found`)}
     for(const x of s.scenarios||[])if(x.setup&&!P().setups[x.setup])issues.push(`scenario "${x.id}": setup "${x.setup}" missing from adapter`);
     if(s.status!=='design'&&(s.questions||[]).some(x=>!x.resolved&&x.blocks!==false))issues.push(`status is ${s.status} but blocking questions are open`);
-    out.push({id:s.id,steps:(s.steps||[]).length,scenarios:(s.scenarios||[]).length,issues,links:[link(s.id),...(s.scenarios||[]).map(x=>link(s.id,x.id))]})}
+    if(s.status!=='design'&&!s.jira)issues.push(`status is ${s.status} but there is no Jira key`);
+    if(s.jira&&!P().jiraBase)issues.push(`has Jira key ${s.jira} but the adapter has no jiraBase, so the panel can't link to it`);
+    out.push({id:s.id,jira:s.jira||'',jiraHref:jiraHref(s),steps:(s.steps||[]).length,scenarios:(s.scenarios||[]).length,issues,links:[link(s.id),...(s.scenarios||[]).map(x=>link(s.id,x.id))]})}
     P().close();spot(null);return out}};
 
 waitProto().then(ok=>{if(!ok)return;load().then(()=>{mount();const p=parse()||(P().startStory?{id:P().startStory,st:0,sc:null}:null);if(p){open(true);pick(p.id,{st:p.st,sc:p.sc})}})});

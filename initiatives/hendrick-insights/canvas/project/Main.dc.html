@@ -2242,6 +2242,7 @@ window.PROTO = {
     if (S.dealer) S.dealer = DEALERS[S.dealer.i] || DEALERS[0];
     RR();
   },
+  jiraBase: 'https://rocked-team.atlassian.net/browse/',
   dock: ['#cpTab'],
   setups: {
     'unmapped-stores': () => { DEALERS.slice(-2).forEach(d => { d.grp = ''; }); },
