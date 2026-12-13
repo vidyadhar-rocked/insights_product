@@ -2,6 +2,11 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## Slice · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797168034-2ef3
+- **What:** Sliced v1 against baseline prod-2026-12-13: 44 changes → 21 candidate stories (status design), 1 change waiting on the PM, 13 drift items, 1 rendering bug. See `slice-report.md`.
+- **Why:** The design round has settled enough to break it into stories for spec and Jira.
+- **Canvas changed:** no
+
 ## v1 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797168034-2ef3
 - **What:** The requirement canvas moved into a RockED-owned canvas: an exact copy of Main.dc.html and canvas.json from Pen on Paper's canvas. No design changes.
 - **Why:** The RockED AI use policy approves only RockED's Claude workspace, and the PM needs to own the canvas that engineers will open.

@@ -1,0 +1,173 @@
+# Slice report: Hendrick Insights
+
+Run 13 Dec 2026. Requirement canvas `UCUHcKoc4d69BTx2mgZvT9` at version `1797168034-2ef3` compared with baseline `prod-2026-12-13` (canvas `5NPixtpJpBxnoLd3Mfwgdr`, version `1797170091-8b04`).
+The comparison covers what a user sees. Code and UI-string differences were only used to find the changes, and every change was confirmed on a screenshot of the canvas.
+
+**Result:** 44 changes. 43 are grouped into 21 candidate stories, and 1 needs your call. Separately, 13 places where the requirement canvas is behind production (drift), 1 rendering bug and 2 baseline questions.
+
+**The rule for engineers:** anything no story mentions stays as production has it. Drift items below are not removals.
+
+## Candidate stories, in suggested build order
+
+| # | Story | What | Covers | Needs | Size |
+|---|---|---|---|---|---|
+| 1 | E1 | Rename the main navigation | E1 (rename Content Library) | — | S |
+| 2 | TX1 | Use the content type names AI Role Plays and Quizzes everywhere | E3 (quizzes) | — | S |
+| 3 | B1 | View dealer performance by dealership group | B1 (dealership groups) | — | M |
+| 4 | OV1 | Explain each overview KPI in an info tooltip | (no request ID: design addition) | — | S |
+| 5 | G1 | Last Active column on a dealership's All Users | G1 (Last Active column) | — | S |
+| 6 | AS1 | Assign drawer: four steps with Review & Confirm | C1–C6 (assign drawer) | E1 | M |
+| 7 | AS2 | Mark an assignment as required | C1–C6 (assign drawer) | AS1 | S |
+| 8 | AS3 | Notify learners and send reminders until they complete | C3 (reminders) | AS1 | M |
+| 9 | TR1 | Assign & Track › Content: filter panel, Assigned by and search | E1 (rename Content Library), Training (assign + track) | E1 | M |
+| 10 | E2 | Journeys: explain that partner and category don't apply | E2 (Journeys filter bug) | TR1 | S |
+| 11 | LP1 | Learning Paths as an assignable content type | (no request ID: design addition) | TR1, TX1 | M |
+| 12 | TR2 | Assign & Track › People: one row per person | Training (assign + track) | E1 | L |
+| 13 | TR3 | Assign content to selected people | Training (assign + track) | TR2, AS1 | M |
+| 14 | TR4 | Learner's training: All Training and Assigned Training | Training (assign + track) | AS1, LP1, TX1 | M |
+| 15 | G2.1 | Bookmark content from anywhere | G2 (bookmarks) | E1 | S |
+| 16 | G2.2 | Assign & Track › Bookmarks: list, filter and tag | G2 (bookmarks) | G2.1 | M |
+| 17 | G2.3 | Assign from Bookmarks | G2 (bookmarks) | G2.2, AS1 | S |
+| 18 | F1 | Reports & Analytics › Content Analytics | F1 (content analytics), E1 (rename Content Library) | B1, TX1 | L |
+| 19 | F1.1 | Schedule and export Content Analytics | F1 (content analytics) | F1 | M |
+| 20 | F3 | Content item stats page | F3 (item stats) | F1 | L |
+| 21 | F2 | Content Consumption tab on a dealership | F2 (rooftop content view) | F1 | S |
+
+Size is a first guess for grooming: S ≈ under 3 days, M ≈ a sprint, L ≈ more than a sprint (it may need splitting again during spec).
+
+## Dependencies worth knowing
+
+- **AS1 is the hub of the assign work.** AS2, AS3, TR3, TR4 and G2.3 all build on its steps.
+- **F1 needs B1**, because Content Analytics filters by group, and **F2 and F3 reuse F1's definitions** (unique users, completions, time learned).
+- **TX1 goes early.** The new names show up in TR4, LP1 and F1, so renaming first avoids reworking them.
+- **G2.1 doesn't need G2.2.** Bookmarking can ship before the Bookmarks tab, but then bookmarks have nowhere to show. Ship them together unless the tab slips.
+
+## Change list by screen
+
+
+**Shell**
+
+1. Sidebar labels: Dashboard → Usage Dashboard, Booster Dashboard → Booster Training, Content Library → Assign & Track, Reports → Reports & Analytics (E1)
+2. Page titles follow the new names (Assign & Track, Reports & Analytics) (E1)
+
+**Everywhere**
+
+3. Content type names: AI Exercises → AI Role Plays, Challenge → Quizzes (chips, filters, Content Completion sub-tabs, reports) (TX1)
+
+**Usage Dashboard**
+
+4. Left panel: third tab Group (ALL Groups, Import, Domestic, Highline, Admin) (B1)
+5. Group rows show store count and a health badge (B1)
+6. Picking a group filters the Dealerships table (B1)
+7. Dealerships table: Group column (Manage Data now 9 columns) (B1)
+8. Filters flyout: Group submenu (B1)
+9. Info tooltip on each KPI card with its definition (Onboarded Dealerships, Active Users, Total Learning Units, Total Learning Time) (OV1)
+
+**Dealership Insights**
+
+10. New tab: Content Consumption (F2)
+11. All Users: Last Active column, sortable (Today, Yesterday, n days ago, Never) (G1)
+
+**User Completion Stats**
+
+12. Content Completion splits into All Training and Assigned Training; chips gain Learning Paths and Quizzes; failed exam scores marked Failed; Assigned Training shows Assigned By, Assigned On, Due Date (Overdue) and Progress, with an empty state (TR4)
+
+**Assign & Track › Content**
+
+13. Tabs: Content, People, Bookmarks (TR1)
+14. Pill filters become a left panel: Content Type, Partners and Categories, each with counts; content types have info tooltips (TR1)
+15. Assigned by filter (Anyone, Me, other assigners) with its own empty state (TR1)
+16. Search within the current type, partner and category (TR1)
+17. Row checkboxes always shown, with a bottom bar (n selected, Select All, Continue to Assign) instead of the Assign Content select mode; bookmark icon per row (TR1)
+18. Journeys ignore Partner and Category, with the note "Journeys aren't grouped by partner or category" (E2)
+19. New content type Learning Paths (also in learner stats and Content Analytics) (LP1)
+
+**Assign & Track › People**
+
+20. New tab: one row per person with Dealership, Role, Assigned, Completed, In Progress, Not Started, Overdue; sortable; "336 people · showing first 50" (TR2)
+21. Search plus Dealership, Department and Role filters (TR2)
+22. Select people (or all shown) → Continue to Assign (TR3)
+
+**Assign drawer (from People)**
+
+23. Steps: Select Content (type, partner, category, search) → Due Date & Reminders → Review & Confirm (TR3)
+
+**Assign drawer**
+
+24. Steps go from 3 to 4: Assign To → Select Dept/Role/User → Due Date & Reminders → Review & Confirm (AS1)
+25. Review & Confirm: summary (due date, reminders, notifications, learners), content list, dealerships table with departments, roles, learners and Remove (AS1)
+26. Mark as Required: per partner job code, or Required for chosen users (AS2)
+27. Notify learners when assigned (push and email), on by default; off assigns quietly (AS3)
+28. Reminders: repeating (None, Weekly, Monthly) until complete or due date passes; due-soon reminder 3 days before the due date, only with a due date (AS3)
+29. Preview Selection link with a running count at the bottom of every step (AS1)
+
+**Bookmarks**
+
+30. Bookmark icon on Content rows, Top Content rows and the item stats page; toast says where to find it (G2.1)
+31. Removing a bookmark asks for confirmation (G2.1)
+
+**Assign & Track › Bookmarks**
+
+32. New tab: Content, Type, Tags, Bookmarked By; search; Type and Tags filters; empty states (G2.2)
+33. Tags: pick tags per item, create a new tag, + Tag in the row (G2.2)
+34. Select bookmarks → Add Tags in bulk (G2.2)
+35. Select bookmarks → Continue to Assign (G2.3)
+
+**Reports & Analytics**
+
+36. New default tab Content Analytics, before One Time Exports and Scheduled Reports (F1)
+37. Left filter panel: Period, Content Type, Department, Dealership Scope (MAVP, Group, Dealership) (F1)
+38. KPIs Learning Units and Time Learned with change vs previous period (F1)
+39. Learning over time: dual-axis chart (F1)
+40. Top content: Unique Users, Unique Completions, Completion Rate, Time Spent, Rating; click a row for its stats (F1)
+41. Schedule and Export buttons on Content Analytics (new Content Analytics Report in Scheduled Reports) (F1.1)
+
+**Item stats**
+
+42. Page with breadcrumb, type, length, relevance, scope; KPIs Unique Users, Unique Completions, Completion Rate, Time Spent, Learning Units (F3)
+43. Engagement over time, drop-off curve (stories and guides), By department, By dealership with vs Group Avg (F3)
+
+**Shell**
+
+44. Settings item in the sidebar, disabled, tooltip "Settings (admin only)" (needs your call)
+
+## Needs your call
+
+1. **Change 44, Settings in the sidebar** (disabled, "admin only"). Is it a placeholder for A2 (admin tiers), which is parked? If so, leave it out of this initiative and ask the designers to remove it, or it will read as a requirement.
+2. **F1.1, Schedule and Export on Content Analytics.** I split it from F1 because it adds a report type to Scheduled Reports. Keep it separate, or fold it back into F1?
+3. **LP1, Learning Paths.** The canvas treats it as a real content type ("a set of certifications toward one goal") that can be assigned. Does the app have it, or is it planned? If neither, it needs a product decision before it can be ready.
+4. **TX1, AI Role Plays and Quizzes.** This settles the open questions "are roleplays = AI Exercises?" and E3 (quizzes) by renaming. Confirm that's the intent, and that Quizzes = production's Challenge.
+5. **E2 changed meaning.** The request was to make Journeys respect the Partner and Category filters. The canvas instead shows all journeys with a note that they aren't grouped that way. Confirm this is the agreed fix.
+6. **Dropped since the 8 Dec design** (no screen in this canvas, though some data is left in its code): recurring assignments and auto-assign for new learners (C5), relative due dates ("time from assignment"), the completion report email, bookmark folders and learning-path folders, and the Last Active column on People. Confirm they're out of this initiative and not just missing from this copy.
+7. **C8 (unassign)** is agreed in principle but not in the canvas, so it is not in this slice.
+
+## Requirement canvas behind production (drift)
+
+These exist in production and in the baseline but not in the requirement canvas. They are not stories. Ask Pen on Paper to bring the requirement canvas up to `prod-2026-12-13` where a story's screens touch them, so walkthroughs don't show old behaviour.
+
+1. "+ Custom Date" doesn't open the Select Date Range dialog.
+2. Schedule Report drawer is the old version (no weekly days or monthly options, start and end dates, send time, recipients, PDF or Excel, validation).
+3. Zero Activity: no Last Seen, per-platform push and app version, "Nudged for today" or Nudge All confirmation.
+4. Email Report has no success toast.
+5. View OTP has no Last Updated At column.
+6. User Completion Stats: no View More / View Less, no pencil menu (Disable User, Change Role), no Enrolled status.
+7. Content Completion Stats filters (MAVP, Dealerships, Departments & Roles, Completion Date, Assignment Status, Due Date) are not built out.
+8. Upload Excel to Assign is a toast, not production's drawer (User Identifier, Course Identifier).
+9. One Time Exports: no Generated On, Resend, search or filters.
+10. Scheduled Reports: no "Available after first run" or greyed Sent History.
+11. Usage Dashboard: 9 columns (8 + Group) against the baseline's 19. See baseline question 1 before treating this as drift.
+12. Dates on the Booster cards are the 7 Dec period, not 13 Dec.
+13. CoPilot panel content differs slightly from production.
+
+## Rendering bug in the requirement canvas
+
+The text `{{ x.s }}` shows next to every KPI value (Usage Dashboard, Content Analytics, item stats). It looks like an empty sub-label that isn't rendered. Pen on Paper should fix it. It is not a requirement.
+
+## Baseline questions
+
+1. **Columns on Hendrick - VP.** The baseline shows 19 columns because the walk was on RockED Internal. The 7 Dec inventory says Hendrick - VP shows 8. If that's right, the baseline needs a Hendrick override (8 columns), and drift item 11 goes away.
+2. **Content Library select mode.** Production's "Assign Content" button switches on checkboxes. Change 17 replaces that with always-on checkboxes. I've treated it as a design change in TR1. Tell me if production already works this way.
+
+## Coverage check
+
+Every change maps to exactly one story, except change 44, which waits for your call. Re-run this check after each design round. A change without a story means either an untracked decision or a missing story.
