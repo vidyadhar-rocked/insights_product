@@ -55,7 +55,7 @@ Size is a first guess for grooming: S ≈ under 3 days, M ≈ a sprint, L ≈ mo
 
 **Everywhere**
 
-3. Content type names: AI Exercises → AI Role Plays, Challenge → Quizzes (chips, filters, Content Completion sub-tabs, reports) (TX1)
+3. Content type names: AI Exercises → AI Role Plays, Challenge → Quizzes (chips, filters, Content Completion sub-tabs, reports) (TX1) — *13 Dec: Challenge keeps its name; only AI Exercises is renamed (PM, after the production check)*
 
 **Usage Dashboard**
 
@@ -168,6 +168,13 @@ These exist in production and in the baseline but not in the requirement canvas.
 10. Scheduled Reports: no "Available after first run" or greyed Sent History.
 11. Dates on the Booster cards are the 7 Dec period, not 13 Dec.
 12. CoPilot panel content differs slightly from production.
+13. Dealership Insights › Content Completion (found 13 Dec, second production walk; the baseline was also wrong and is now corrected):
+    - chips with a coloured icon, an info icon and a scroll arrow; the canvas has plain tabs;
+    - the Challenge tree ("Challenge Name/Quiz Name": challenges expand into quizzes, link to Challenge Details and a quiz side panel, Status filter); the canvas has a flat "Quizzes" list;
+    - the Latest Activity panel beside AI Exercises, and exercise names linking to an exercise page; missing;
+    - Topic of the Month as a table (Topic Name/Journey Name, Start Date, End Date, Completed, In Progress, Not Started); the canvas shows an empty state;
+    - Assigned Training's segmented control with Search and Filters; the canvas has pills.
+    TX1 is blocked until this is fixed in the canvas.
 
 ## Rendering bug in the requirement canvas
 

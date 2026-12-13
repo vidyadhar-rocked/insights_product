@@ -2,6 +2,15 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v11 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797183322-2b5d
+- **What:** TX1 is back to `design`, and Jira RE-12845 has a comment putting it on hold.
+  - **Production check:** a Challenge holds several quizzes. Challenge keeps its name and its inner rows stay "Quiz"; only AI Exercises → AI Role Plays remains.
+  - **Story:** the Quizzes step was removed, a Challenge rule was added, the Latest Activity panel is noted, and the title is now "Use the name AI Role Plays everywhere; Challenge keeps its name" (artboard retitled).
+  - **New blocking question:** bring the canvas's Content Completion up to production first (drift item 13 in the slice report).
+- **Also:** the baseline's Content Completion was rebuilt from production (canvas 1797183185-326d; see `baseline/sync-log.md`).
+- **Why:** The PM spotted that Content Completion didn't look like production. A read-only walk confirmed it, and the PM decided to keep Challenge.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v10 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797181665-6deb
 - **What:** The PM marked E1 and TX1 ready for dev, and both are handed over in Jira. Each ticket has the walkthrough link in its description and under Web links, and each story panel links back to its ticket.
   - **E1 (rename Content Library):** Jira RE-12844.

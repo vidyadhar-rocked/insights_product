@@ -1,5 +1,14 @@
 # Baseline sync log
 
+## 13 Dec 2026 · prod-2026-12-13 · correction 2 (canvas 1797183185-326d)
+- **Dealership Insights › Content Completion**, walked on RockED Internal › RockED Commercial Team at the PM's request, read-only (only chips were opened). The 7 Dec replica and the first walk had this tab wrong:
+  - **Chips:** a scroll arrow, then chips with a coloured icon, the name and an info icon. The server sends the chip list for each dashboard, and partner or OEM content can add its own chips.
+  - **Challenge:** a tree "Challenge Name/Quiz Name". Each challenge holds several quizzes. A challenge name opens a Challenge Details page (one card per quiz: Live or Yet To Start, Publish Date, No. of Questions, Total Time, users completed). A quiz opens a side panel; a quiz that hasn't started shows "Quiz is yet to start". It has an extra Status filter, and Email Report has a menu caret.
+  - **AI Exercises:** the tree "Category Name/Exercise Name (n)" with Completed by and Avg. Score. Exercise names link to an exercise page. A **Latest Activity** panel on the right shows cards ("<name> completed <exercise>", Score, a Fail badge, View Details).
+  - **Topic of the Month:** a table "Topic Name/Journey Name (n)" with Start Date, End Date, Completed, In Progress and Not Started. Each topic expands into its steps.
+  - **Assigned Training:** a segmented control (Journeys, Collections, Certifications, AI Exercises), Search, Filters and Email Report.
+- **Built with:** `tools/patch_baseline_content_completion.py`. People are placeholders, and content names avoid partner content.
+
 ## 13 Dec 2026 · prod-2026-12-13 · correction (canvas 1797173529-16f5)
 - **Dealer Performance Overview on Hendrick - VP:** 8 columns, not the 19 seen on RockED Internal: Dealership Name, MAVP, Field Rep, Enabled Users, Active Users, Active Users %, Learning Units, RockED Score.
 - **Manage Data on Hendrick - VP:** Select All plus the 8 columns. Dealership Name, MAVP, Field Rep, Active Users, Active Users % and Learning Units are greyed and can't be hidden. Only Enabled Users and RockED Score can be switched off, so Select All toggles only those two.
