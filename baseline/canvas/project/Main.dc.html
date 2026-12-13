@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Insights baseline – production replica</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./app/baseline.css">
+<link rel="stylesheet" href="./story-layer/story-player.css">
+<script src="./app/baseline-app.js"></script>
+<script src="./story-layer/story-player.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="app"><nav class="side" id="side"></nav><div class="page"><div id="main"></div></div></div>
+<div id="scrim"></div>
+<aside id="drawer"></aside>
+<div id="modal"></div>
+<div id="pop"></div>
+<div id="toast"></div>
+<button id="cpTab" data-act="copilot">RockED CoPilot</button>
+<div id="cp"></div>
+<div class="proto">Baseline · production replica, synced 13 Dec 2026 · people and per-person figures are placeholders</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"story":{"editor":null},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    if (!window.__baselineBooted) { window.__baselineBooted = true; window.__bootBaseline(); }
+    if (this.props.story && window.PROTO) window.PROTO.startStory = this.props.story;
+  }
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

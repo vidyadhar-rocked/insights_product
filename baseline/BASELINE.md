@@ -1,8 +1,23 @@
 # Baseline
 
-A Claude Design canvas that replicates production Insights (Hendrick - VP Dashboard). It receives no design changes, only corrections that make it match production.
+A Claude Design canvas that replicates production Insights, Hendrick - VP Dashboard flavour. It receives no design changes, only corrections that make it match production.
 
-- **Status:** not built yet. The HTML replica from 7 Dec 2026 (on branch `pilot-2026-12-13`) is incomplete and is not the baseline.
-- **First job:** run the baseline sync (prototype-spec step 1) against insights.rocked.us. Add the story-layer adapter while building it, so requirement canvases copied from it inherit it.
-- **Screen inventory to start from:** the Claude project note `claude/insights-hendrick-vp-screen-inventory.md` (7 Dec 2026). Its known gaps: admin-only sections, row ⋮ menu, Manage Config, View Users, View list targets, Custom Date picker, Group Leaderboard grid.
+- **Canvas:** [Insights baseline – production replica](https://claude.ai/artifact/5NPixtpJpBxnoLd3Mfwgdr), owned by Vidyadhar (RockED).
+- **Version:** `prod-2026-12-13`, canvas version 1797170091-8b04.
+- **Synced:** 13 Dec 2026, from insights.rocked.us. Walked on the **RockED Internal** dashboard; the Hendrick - VP Dashboard is never used for walks.
+- **Hendrick overrides applied on top of what was seen on RockED Internal:**
+  - "MAVP" in place of "Countries" (left tab, column, filter);
+  - Hendrick dealership names and aggregates;
+  - Hendrick's content partners.
 - **Data rule:** dealership names and aggregate numbers as in production. Learner and advisor names and per-person numbers are placeholders.
+- **What was compared:** `production-inventory-2026-12-13.md`.
+- **How it's built:**
+  - `tools/build_baseline.py` applies the corrections to the 7 Dec replica and produces `canvas/project/app/baseline-app.js`.
+  - `Main.dc.html` mounts the app inside the canvas.
+  - The story-layer adapter (`window.PROTO`) is included.
+- **Known gaps:**
+  - Config and Booster ops (admin only).
+  - The row ⋮ menu on employee rows.
+  - The Course Identifier options in Upload Excel to Assign.
+  - Preview Selection opens a dialog here; production expands it inline.
+  - Booster detail pages weren't re-walked this time.
