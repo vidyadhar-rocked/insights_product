@@ -2,6 +2,17 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v8 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797180993-195e
+- **What:** The blocking questions on E1 and TX1 are answered, so neither story has a blocking question open. Both stay `design` until the PM marks them ready.
+  - **E1:** 3 rules and 3 acceptance criteria added. The Booster title and breadcrumbs now say Booster Training, and the Dealership Insights breadcrumb starts with Usage Dashboard.
+  - **TX1:** 2 rules and 2 acceptance criteria added for exports and other accounts.
+  - **Canvas:** only the story files changed. The screens still show Booster Dashboard and Dashboard until Pen on Paper updates them.
+- **Why:** PM, 13 Dec:
+  - the new names apply to every account, not only Hendrick;
+  - page titles and breadcrumbs follow the new names;
+  - exports, scheduled reports and emails use the new names from the release, and existing schedules keep running.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v7 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797180715-eb03
 - **What:** E1 (rename Content Library) and TX1 (quizzes: AI Role Plays and Quizzes names) specified, each with 5 steps and 10 scenarios; both reviewed and still `design`, with 2 blocking questions each. Added story artboards `Story-E1` (`#play-Story-E1`) and `Story-TX1` (`#play-Story-TX1`) on the Stories page. No screens changed.
 - **Found while specifying:**

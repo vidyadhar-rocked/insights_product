@@ -21,9 +21,9 @@ STORY({
     {title:'Reports is now Reports & Analytics', route:'reports', state:{dr:null,pop:null,md:null,rTab:'one'}, target:'.top h1',
      body:'The Reports page is titled Reports & Analytics. One Time Exports and Scheduled Reports work as they do today. The Content Analytics tab comes with F1.'},
     {title:'Booster Training in the sidebar', route:'booster', state:{dr:null,pop:null,md:null}, target:'.side .nv.on',
-     body:'The Booster item is named Booster Training. Its page and every Booster detail page are unchanged. In this canvas the page is still titled Booster Dashboard (open question 2).'},
+     body:'The Booster item is named Booster Training. Its page and every Booster detail page are unchanged. Its page title and the start of every Booster breadcrumb also say Booster Training. (The canvas still shows Booster Dashboard; Pen on Paper is updating it.)'},
     {title:'Sub-pages keep their section highlighted', route:'dealership', state:{dr:null,pop:null,md:null,dTab:'Learning Activity'}, target:'.side .nv.on',
-     body:'Pages inside a section highlight that section, as production does today: Dealership Insights highlights Usage Dashboard. The breadcrumb still reads Dashboard › Dealership Insights (open question 2).'}
+     body:'Pages inside a section highlight that section, as production does today: Dealership Insights highlights Usage Dashboard. The breadcrumb reads Usage Dashboard › Dealership Insights. (The canvas still shows Dashboard; Pen on Paper is updating it.)'}
   ],
 
   scenarios:[
@@ -35,13 +35,13 @@ STORY({
      note:'On Assign & Track › People (TR2) the Assign & Track item stays highlighted. Bookmarks (G2.2) works the same way.'},
     {id:'booster-detail', kind:'alternative', decision:'designed', name:'Booster detail page',
      route:'booster-rocked', state:{dr:null,pop:null,md:null}, target:'.side .nv.on',
-     note:'RockED Booster’s detail page keeps Booster Training highlighted. Its breadcrumb starts with Booster Dashboard in this canvas (open question 2).'},
+     note:'RockED Booster’s detail page keeps Booster Training highlighted. Its breadcrumb starts with Booster Training. (The canvas still says Booster Dashboard until Pen on Paper updates it.)'},
     {id:'before-tr1-f1', kind:'config', decision:'rule', name:'E1 ships before TR1 and F1',
      route:'reports', state:{dr:null,pop:null,md:null,rTab:'one'}, target:'.top h1',
      note:'Rule: E1 changes names only. Until TR1 ships, Assign & Track shows production’s Content Library page under the new title; until F1 ships, Reports & Analytics has only One Time Exports and Scheduled Reports. (The canvas shows the later state.)'},
-    {id:'other-accounts', kind:'config', decision:'open', name:'Dashboards other than Hendrick',
+    {id:'other-accounts', kind:'config', decision:'rule', name:'Dashboards other than Hendrick',
      route:'overview', state:{dr:null,pop:null,md:null}, target:'nav.side',
-     note:'Do RockED Internal, Huffines, Zeigler and every other dashboard get the new names too? Proposal: yes, the navigation is the same for every account (open question 1).'},
+     note:'Rule: every dashboard and account gets the new names: RockED Internal, Huffines, Zeigler and the rest, as well as Hendrick. The navigation is the same for everyone.'},
     {id:'old-links', kind:'edge', decision:'open', name:'Saved bookmarks and links in emails',
      route:'content', state:{dr:null,pop:null,md:null}, target:'.top h1',
      note:'Browser bookmarks and links in sent emails point at /content and /reports. Proposal: keep every URL as it is, so nothing breaks (open question 3).'},
@@ -63,7 +63,10 @@ STORY({
     'The four sidebar items are renamed: Dashboard → Usage Dashboard, Booster Dashboard → Booster Training, Content Library → Assign & Track, Reports → Reports & Analytics. Their icons and order do not change.',
     'Each of the four items shows its name under its icon, centred, in at most two lines. The sidebar keeps its width. The name is also the item’s accessible label.',
     'The Content Library page is titled Assign & Track; the Reports page is titled Reports & Analytics.',
+    'The Booster page is titled Booster Training, and every Booster breadcrumb starts with Booster Training.',
+    'The Dealership Insights breadcrumb reads Usage Dashboard › Dealership Insights. Every other breadcrumb that names a section uses the new name.',
     'The Usage Dashboard page keeps its title, Dealer Performance Overview, as in production.',
+    'The new names apply to every dashboard and account, not only Hendrick.',
     'A section stays highlighted on its own sub-pages, as production does today: Dealership Insights under Usage Dashboard; Booster detail pages under Booster Training; People and Bookmarks under Assign & Track; content item stats under Reports & Analytics.',
     'E1 renames only. Tabs, filters and content inside these pages come with their own stories (TR1, TR2, G2.2, F1). Until those ship, each page shows what production shows today under its new title.',
     'Who can see or use each sidebar item does not change.',
@@ -77,13 +80,17 @@ STORY({
     {given:'I am on any page', when:'I click Reports & Analytics', then:'the reports page opens with the title Reports & Analytics, and One Time Exports and Scheduled Reports work as before'},
     {given:'I open a dealership from Usage Dashboard', when:'Dealership Insights loads', then:'Usage Dashboard stays highlighted in the sidebar'},
     {given:'I open a Booster program’s details', when:'the page loads', then:'Booster Training stays highlighted in the sidebar'},
+    {given:'I open a dealership from Usage Dashboard', when:'Dealership Insights loads', then:'the breadcrumb reads Usage Dashboard › Dealership Insights'},
+    {given:'I open the Booster page or a Booster program’s details', when:'it loads', then:'the title or breadcrumb says Booster Training, not Booster Dashboard'},
+    {given:'I switch to any other dashboard, such as RockED Internal', when:'a page loads', then:'the sidebar shows the same new names'},
     {given:'I use a screen reader', when:'I move through the sidebar', then:'each of the four items is announced by its new name'}
   ],
 
   questions:[
-    {q:'Do the new names apply to every dashboard and account (RockED Internal, Huffines, Zeigler…), or only to Hendrick?', owner:'Vidyadhar', blocks:true,
+    {q:'Do the new names apply to every dashboard and account (RockED Internal, Huffines, Zeigler…), or only to Hendrick?', owner:'Vidyadhar', blocks:true, resolved:true, answer:'Every account, not only Hendrick (PM, 13 Dec 2026).',
      proposal:'Every account. The sidebar is shared, and a per-account navigation would confuse support, help articles and anyone who switches dashboards. (Insights can already label things per dashboard, as with MAVP and Countries, so a Hendrick-only rename is possible; it just isn’t proposed.)'},
-    {q:'Do page titles and breadcrumbs follow the new names everywhere? The canvas still says Booster Dashboard (Booster page title and the start of every Booster breadcrumb) and Dashboard (the Dealership Insights breadcrumb).', owner:'Vidyadhar / Pen on Paper', blocks:true,
+    {q:'Do page titles and breadcrumbs follow the new names everywhere? The canvas still says Booster Dashboard (Booster page title and the start of every Booster breadcrumb) and Dashboard (the Dealership Insights breadcrumb).', owner:'Vidyadhar / Pen on Paper', blocks:true, resolved:true,
+     answer:'Yes, as proposed. Pen on Paper updates the Booster title and breadcrumbs and the Dealership Insights breadcrumb in the canvas (PM, 13 Dec 2026).',
      proposal:'Yes: Booster page title and breadcrumbs say Booster Training, and the Dealership Insights breadcrumb says Usage Dashboard › Dealership Insights. The Usage Dashboard page keeps the title Dealer Performance Overview. If agreed, Pen on Paper updates the canvas.'},
     {q:'Do the URLs change (/summary, /booster-dashboard, /content, /reports)?', owner:'Engineering (EM)', blocks:false,
      proposal:'No. Keep every URL, so browser bookmarks and links in emails already sent keep working.'},
@@ -103,6 +110,7 @@ STORY({
   ],
   history:[
     {version:'1797168034-2ef3', date:'2026-12-13', change:'Candidate story from the slice', why:'Slice 2026-12-13, updated with the PM’s calls'},
-    {version:'spec', date:'2026-12-13', change:'Specified on canvas 1797179761-8a58: 5 steps, 10 scenarios, 9 rules, 6 acceptance criteria, 6 questions (2 blocking) after the review gate. Added change 1a (visible labels), which the slice had missed.', why:'Step 4, first in build order'}
+    {version:'spec', date:'2026-12-13', change:'Specified on canvas 1797179761-8a58: 5 steps, 10 scenarios, 9 rules, 6 acceptance criteria, 6 questions (2 blocking) after the review gate. Added change 1a (visible labels), which the slice had missed.', why:'Step 4, first in build order'},
+    {version:'answers', date:'2026-12-13', change:'Both blocking questions answered: every account; Booster title and breadcrumbs say Booster Training, and Dealership Insights’ breadcrumb says Usage Dashboard. 3 rules and 3 acceptance criteria added.', why:'PM answers to the review gate'}
   ]
 });
