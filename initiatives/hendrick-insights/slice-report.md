@@ -3,7 +3,7 @@
 Run 13 Dec 2026. Requirement canvas `UCUHcKoc4d69BTx2mgZvT9` at version `1797168034-2ef3` compared with baseline `prod-2026-12-13` (canvas `5NPixtpJpBxnoLd3Mfwgdr`, version `1797170091-8b04`).
 The comparison covers what a user sees. Code and UI-string differences were only used to find the changes, and every change was confirmed on a screenshot of the canvas.
 
-**Result:** 45 changes. 44 are grouped into 22 candidate stories; 1 is a parked placeholder. Separately, 12 places where the requirement canvas is behind production (drift) and 1 rendering bug. Updated the same day with the PM's calls.
+**Result:** 47 changes. 46 are grouped into 22 candidate stories; 1 is a parked placeholder. Separately, 12 places where the requirement canvas is behind production (drift) and 1 rendering bug. Updated the same day with the PM's calls.
 
 **The rule for engineers:** anything no story mentions stays as production has it. Drift items below are not removals.
 
@@ -64,6 +64,7 @@ Size is a first guess for grooming: S ≈ under 3 days, M ≈ a sprint, L ≈ mo
 6. Picking a group filters the Dealerships table (B1)
 7. Dealerships table: Group column (Manage Data now 9 columns) (B1)
 8. Filters flyout: Group submenu (B1)
+47. Manage Data: Group can't be hidden; production's locked columns stay locked (B1; added 13 Dec)
 9. Info tooltip on each KPI card with its definition (Onboarded Dealerships, Active Users, Total Learning Units, Total Learning Time) (OV1)
 
 **Dealership Insights**
@@ -103,7 +104,8 @@ Size is a first guess for grooming: S ≈ under 3 days, M ≈ a sprint, L ≈ mo
 27. Notify learners when assigned (push and email), on by default; off assigns quietly (AS3)
 28. Reminders: repeating (None, Weekly, Monthly) until complete or due date passes; due-soon reminder 3 days before the due date, only with a due date (AS3)
 29. Preview Selection link with a running count at the bottom of every step (AS1)
-45. Review & Confirm says auto-assign is on for people who join later and match the selection, until the due date; not for specific users (AS4; added 13 Dec, canvas 1797173419-aa08)
+45. Review & Confirm says auto-assign is on for people who join later and match the selection, until the due date; not for specific users (AS4; added 13 Dec)
+46. Due date is required (production: optional) (AS1)
 
 **Bookmarks**
 
@@ -144,7 +146,9 @@ Size is a first guess for grooming: S ≈ under 3 days, M ≈ a sprint, L ≈ mo
 5. **E2** is agreed with Hendrick: partner and category don't make sense for journeys, so those filters are left out for them.
 6. **Recurring assignments** are on hold. That needs a bigger discussion and is out of this initiative.
 7. **Auto-assign to learners who join later (C5)** is in scope as AS4: always on, for selections (not specific users), and not after the due date. Review & Confirm now says so (canvas 1797173419-aa08).
-8. **Dashboard columns:** Hendrick - VP shows 8 columns, not RockED Internal's 19. The baseline gets a Hendrick override, including Hendrick's Manage Data dropdown. The requirement canvas (8 + Group) is right, so this is no longer drift.
+8. **Due date is mandatory** for every assignment (AS1), so auto-assign always stops at the due date. Joining later covers new and moved learners, who get the same notifications and reminders.
+9. **Group column** can't be hidden in Manage Data (B1).
+10. **Dashboard columns:** Hendrick - VP shows 8 columns, not RockED Internal's 19. The baseline gets a Hendrick override, including Hendrick's Manage Data dropdown. The requirement canvas (8 + Group) is right, so this is no longer drift.
 
 Still out of this initiative: relative due dates, the completion report email, bookmark folders, Last Active on People, and C8 (unassign, not in the canvas).
 

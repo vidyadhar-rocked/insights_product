@@ -12,7 +12,7 @@ STORY({
   "AS1"
  ],
  "changes": [
-  "45. Review & Confirm says auto-assign is on: people who join later and match the selection get the assignment automatically (until the due date, when there is one). For specific users it says people who join later are not added."
+  "45. Review & Confirm says auto-assign is on: people who join later and match the selection get the assignment automatically, until the due date. For specific users it says people who join later are not added."
  ],
  "steps": [],
  "scenarios": [],
@@ -20,30 +20,13 @@ STORY({
   "Auto-assign is always on. There is no toggle.",
   "It applies when the assignment targets dealerships, departments, roles or partner job roles. A person who joins later and matches the selection gets the assignment.",
   "It does not apply when the assignment targets specific users: that is a hand-picked list with nothing for a newcomer to match.",
-  "With a due date, auto-assign stops when the due date passes. Someone who joins after the due date is not assigned.",
-  "Assign from People is always specific people, so it never auto-assigns."
+  "Assign from People is always specific people, so it never auto-assigns.",
+  "Every assignment has a due date (see AS1), so auto-assign always ends: once the due date passes, nobody new is added.",
+  "'Joins later' means anyone who newly matches the selection: a newly enabled learner, or an existing learner who moves into it by changing dealership, department or role.",
+  "People added later get the same notifications and reminders as everyone else, following the assignment's Notify and Reminders settings, from the day they are added."
  ],
  "acceptance": [],
- "questions": [
-  {
-   "q": "With no due date (it's optional), does auto-assign carry on indefinitely?",
-   "owner": "Vidyadhar",
-   "blocks": true,
-   "proposal": "Yes, for as long as the assignment is active. Unassigning it (C8, later) would stop it."
-  },
-  {
-   "q": "Does 'joins later' include someone already enabled who moves into the selection (changes dealership, department or role), or only newly enabled learners?",
-   "owner": "Vidyadhar",
-   "blocks": true,
-   "proposal": "Both: anyone who newly matches the selection."
-  },
-  {
-   "q": "Is the newcomer notified and reminded like everyone else, following the assignment's Notify and Reminders settings?",
-   "owner": "Vidyadhar",
-   "blocks": false,
-   "proposal": "Yes, the same settings apply from the day they are added."
-  }
- ],
+ "questions": [],
  "why": [
   {
    "date": "Nov 2026",
@@ -54,6 +37,11 @@ STORY({
    "date": "13 Dec 2026",
    "source": "PM (Vidyadhar)",
    "note": "Always on; matches the selection; not for specific users; no auto-assign after the due date. The prototype only needs to say so on Review & Confirm."
+  },
+  {
+   "date": "13 Dec 2026",
+   "source": "PM (Vidyadhar)",
+   "note": "Due date is mandatory for every assignment; joins later covers new and moved learners; newcomers get the same notifications and reminders."
   }
  ],
  "history": [
@@ -68,6 +56,12 @@ STORY({
    "date": "2026-12-13",
    "change": "Review & Confirm states the auto-assign rule (added to the canvas by Claude at the PM's request)",
    "why": "AS4 was in scope but missing from the canvas, which said the opposite"
+  },
+  {
+   "version": "1797174002-49b1",
+   "date": "2026-12-13",
+   "change": "Note on Review & Confirm always says 'until the due date'; open questions answered",
+   "why": "Due date is mandatory"
   }
  ]
 });

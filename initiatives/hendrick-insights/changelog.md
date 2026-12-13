@@ -2,6 +2,11 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v3 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797174002-49b1
+- **What:** Manage Data now matches production's locks, with Group locked too: only Enabled Users and RockED Score can be hidden. The auto-assign note on Review & Confirm always ends "until the due date".
+- **Why:** PM, 13 Dec: people can't hide Group (B1); the due date is mandatory for every assignment (AS1, AS4). The canvas already required a due date; production doesn't.
+- **Snapshot:** no
+
 ## v2 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797173419-aa08
 - **What:** Review & Confirm in the assign drawer now states the auto-assign rule: on for people who join later and match the selection (until the due date, if there is one); for specific users, people who join later are not added. Two interim versions (1797173345-5817, 1797173370-8277) edited unused code and were reverted.
 - **Why:** AS4 (C5, auto-assign) is in scope per the PM, and the canvas said the opposite. The PM asked only for the rule to be stated, not a new control.
