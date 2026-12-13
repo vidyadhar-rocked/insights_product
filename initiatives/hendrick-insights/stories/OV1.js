@@ -1,7 +1,8 @@
 STORY({
   id:'OV1',
   title:'Explain each overview KPI in an info tooltip',
-  status:'design',
+  status:'ready',
+  jira:'RE-12846',
   size:'S',
   covers:['(no request ID: design addition)'],
   summary:'As a Hendrick VP, I want to see what each headline number on the Usage Dashboard means just by pointing at it, so that I can read the four KPI cards correctly without asking my RockED contact.',
@@ -108,6 +109,8 @@ STORY({
   history:[
     {version:'1797168034-2ef3', date:'2026-12-13', change:'Candidate story from the slice', why:'Slice 2026-12-13, updated with the PM’s calls'},
     {version:'spec', date:'2026-12-13', change:'Specified: 5 steps, 10 scenarios, 9 rules, 7 acceptance criteria. The canvas tooltips now carry production’s wording.', why:'Step 4, fourth in build order'},
-    {version:'click', date:'2026-12-13', change:'Clicking a KPI info icon opens CoPilot with the RockED Insights intro video. Added to the canvas (the page-title icon now does the same, as in production), one step, one scenario, one rule and one acceptance criterion.', why:'PM: clicking should still launch the CoPilot video'}
+    {version:'click', date:'2026-12-13', change:'Clicking a KPI info icon opens CoPilot with the RockED Insights intro video. Added to the canvas (the page-title icon now does the same, as in production), one step, one scenario, one rule and one acceptance criterion.', why:'PM: clicking should still launch the CoPilot video'},
+    {version:'ready', date:'2026-12-13', change:'Marked ready for dev by the PM.', why:'No blocking questions left'},
+    {version:'RE-12846', date:'2026-12-13', change:'Jira ticket RE-12846 created with the walkthrough link in its description and Web links; the panel links back to it.', why:'Handover to engineering'}
   ]
 });

@@ -2,6 +2,11 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v17 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797185225-8349
+- **What:** OV1 (KPI info tooltips) is marked ready for dev and handed over as Jira RE-12846. The ticket links to the walkthrough in its description and under Web links, and the story panel links back to the ticket.
+- **Why:** PM, 13 Dec: go.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v16 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797184514-933f
 - **What:** Clicking a KPI info icon now opens RockED CoPilot with the RockED Insights intro video at the top. The page-title info icon does the same, which matches production. Opening CoPilot from its side tab shows it without the video.
   - **Canvas:** `Main.dc.html` has a small markup addition (an onClick on the KPI info icon and the title icon), plus new styles that were copied into every story artboard.
