@@ -1391,10 +1391,10 @@ function overviewVM() {
     HDR('Dealer Performance Overview', { info: 1, refresh: 1 }),
     BX('tool', [KI([B('Filters', e => { S.fd = { ...JSON.parse(JSON.stringify(S.f)), period: S.period }; S.fsub = 'mavp'; openPop(e, 'filters'); }, 'fbtn', { ico: P.filt, cnt: String(fc) }), SPC, B('Export Data', e => openPop(e, 'export', {}, 'right'), 'btn', { ico: P.doc, car: P.down })], 'row')]),
     BX('band', [KH('Dashboard Overview'), { kpis: [
-      { l: 'Onboarded Dealerships', tip: 'Dealerships with at least one user set up on RockED, out of all dealerships on this dashboard', b: 'Good', bc: 'badge b-good', v: '117 of 119', s: '(98.3%)', ico: P.dash, ic: 'ic-blue' },
-      { l: 'Active Users', tip: 'Enabled users who completed at least one learning unit in the selected period', b: 'Below Average', bc: 'badge b-bad', v: '611 of 10612', s: '(5.8%)', ico: P.users, ic: 'ic-pink' },
-      { l: 'Total Learning Units', tip: 'Learning units earned across all dealerships in the selected period', v: '9713 LUs', ico: P.lu, ic: 'ic-purple' },
-      { l: 'Total Learning Time', tip: 'Total time learners spent in RockED content in the selected period', v: '323.8 Hours', ico: P.clock, ic: 'ic-purple' }], kcls: '', cls: '' }, KN('Period: ' + S.period, '', 'mt8')]),
+      { l: 'Onboarded Dealerships', tip: 'A dealership is considered onboarded if it has at least one user who created a RockED account.', b: 'Good', bc: 'badge b-good', v: '117 of 119', s: '(98.3%)', ico: P.dash, ic: 'ic-blue' },
+      { l: 'Active Users', tip: 'Active Users represents the number of users who used RockED in the selected period, compared against the total enabled users across all dealerships.', b: 'Below Average', bc: 'badge b-bad', v: '611 of 10612', s: '(5.8%)', ico: P.users, ic: 'ic-pink' },
+      { l: 'Total Learning Units', tip: 'The total number of guides, stories and capstones watched by all users in the selected period.', v: '9713 LUs', ico: P.lu, ic: 'ic-purple' },
+      { l: 'Total Learning Time', tip: 'The total time spent by all users engaging with RockED content during the selected period.', v: '323.8 Hours', ico: P.clock, ic: 'ic-purple' }], kcls: '', cls: '' }, KN('Period: ' + S.period, '', 'mt8')]),
     BX('split', [
       TABS([['MAVP', 'MAVP'], ['Field Representatives', 'Field Representatives']], S.left, k => { S.left = k; S.lsel = 'ALL'; }, 'k-l1'),
       KI(left, 'll', 'k-l2'),

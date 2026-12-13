@@ -2,6 +2,15 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v15 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ (this publish)
+- **What:** OV1 (KPI info tooltips) is specified: 5 steps, 10 scenarios, 9 rules, 7 acceptance criteria. Its walkthrough is at `#play-Story-OV1`.
+  - **Production check:** production already explains three KPI cards in click popovers, and its Total Learning Units icon opens the Learning Time definition.
+  - **PM decisions:** use the design's hover tooltip, use production's wording with typos fixed, and give each card its own definition.
+  - **Canvas:** the four tooltip texts now carry the agreed wording. No other screen changed.
+  - **Questions:** no blocking ones. Three non-blocking questions go to engineering and the PM: which Active Users calculation applies, what the Learning Units total counts, and the Terminology panel.
+- **Why:** Step 4, next in build order.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v14 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797183995-c511
 - **What:** TX1 is ready again.
   - RE-12845: the description was rewritten and the summary changed to "use the name AI Role Plays everywhere; Challenge keeps its name". Comments say it's back on, plus a later correction.
