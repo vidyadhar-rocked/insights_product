@@ -8,6 +8,8 @@ STORY({
   summary:'As a Hendrick VP, I want to see what each headline number on the Usage Dashboard means just by pointing at it, so that I can read the four KPI cards correctly without asking my RockED contact.',
   depends:[],
   screens:['Usage Dashboard › Dealer Performance Overview › Dashboard Overview (KPI cards)'],
+  description:["Each of the four KPI cards on Dealer Performance Overview gets an info icon after its label. It replaces production’s check-circle icon and click popover.", "Pointing at the icon or focusing it shows the definition in a dark tooltip (about 240 px wide, wrapping). Moving away, blurring or Esc hides it.", "Clicking the icon, or pressing Enter or Space, opens RockED CoPilot with the RockED Insights intro video at the top, as the page-title info icon already does.", "Definitions, word for word. Onboarded Dealerships: “A dealership is considered onboarded if it has at least one user who created a RockED account.” Active Users: “Active Users represents the number of users who used RockED in the selected period, compared against the total enabled users across all dealerships.” Total Learning Units: “The total number of guides, stories and capstones watched by all users in the selected period.” Total Learning Time: “The total time spent by all users engaging with RockED content during the selected period.”", "This fixes production’s bug where the Total Learning Units icon showed the Learning Time definition and Total Learning Time had no icon.", "The text is static and the same on every dashboard. Badges, numbers and card order don’t change. The icon’s accessible description is the definition."],
+  outOfScope:["KPI cards on other pages (Content Analytics, item stats, Booster).", "Production’s Terminology glossary panel."],
   changes:[
     '9. Info tooltip on each KPI card with its definition (Onboarded Dealerships, Active Users, Total Learning Units, Total Learning Time). Production already explains three cards in click popovers; OV1 replaces them with hover tooltips, keeps production’s wording, and fixes the two gaps. Clicking an info icon opens RockED CoPilot with the RockED Insights intro video, as production’s page-title icon does (PM, 13 Dec 2026)'
   ],
@@ -78,7 +80,7 @@ STORY({
 
   acceptance:[
     {given:'I am on Dealer Performance Overview', when:'the KPI cards load', then:'each of the four cards shows an info icon after its label'},
-    {given:'the KPI cards are shown', when:'I point at the Active Users icon', then:'a tooltip shows “Active Users represents the number of users who used RockED in the selected period, compared against the total enabled users across all dealerships.”'},
+    {given:'the KPI cards are shown', when:'I point at the Active Users icon', then:'a tooltip shows the Active Users definition above'},
     {given:'the KPI cards are shown', when:'I point at the Total Learning Units icon', then:'the tooltip explains learning units (guides, stories and capstones watched), not learning time'},
     {given:'the KPI cards are shown', when:'I point at the Total Learning Time icon', then:'the tooltip shows the Learning Time definition'},
     {given:'a tooltip is showing', when:'I move the pointer away or press Esc', then:'it disappears'},
@@ -92,7 +94,7 @@ STORY({
      proposal:'PM chose production’s popover wording (13 Dec 2026). Engineering confirms the calculation in refinement; if it is “at least one learning unit”, the tooltip is updated to say so before release.'},
     {q:'Total Learning Units had no definition in production; the wording is adapted from production’s Terminology entry for Learning Units. Does it match how the total is counted (for example, are quizzes or AI role plays excluded)?', owner:'Engineering', blocks:false,
      proposal:'Engineering confirms in refinement; the wording changes only if the count includes other content.'},
-    {q:'Does production’s Terminology panel (glossary of Active Users, % Active, Enabled Users, RockED Score, Learning Units and others) still open anywhere? If not, should it?', owner:'Vidyadhar', blocks:false,
+    {q:'Does production’s Terminology panel (glossary of Active Users, % Active, Enabled Users, RockED Score, Learning Units and others) still open anywhere? If not, should it?', owner:'Vidyadhar', blocks:false, resolved:true, answer:'Out of OV1; listed under Out of scope.',
      proposal:'Out of OV1. Note it for a later story if Hendrick asks for a glossary.'},
     {q:'Click popover (production) or hover tooltip (design)?', owner:'Vidyadhar', blocks:true, resolved:true, answer:'Hover tooltip, as in the design (PM, 13 Dec 2026).'},
     {q:'What does clicking the info icon do?', owner:'Vidyadhar', blocks:true, resolved:true, answer:'It opens RockED CoPilot with the intro video, as production’s page-title info icon does today (PM, 13 Dec 2026).'},
@@ -111,6 +113,7 @@ STORY({
     {version:'spec', date:'2026-12-13', change:'Specified: 5 steps, 10 scenarios, 9 rules, 7 acceptance criteria. The canvas tooltips now carry production’s wording.', why:'Step 4, fourth in build order'},
     {version:'click', date:'2026-12-13', change:'Clicking a KPI info icon opens CoPilot with the RockED Insights intro video. Added to the canvas (the page-title icon now does the same, as in production), one step, one scenario, one rule and one acceptance criterion.', why:'PM: clicking should still launch the CoPilot video'},
     {version:'ready', date:'2026-12-13', change:'Marked ready for dev by the PM.', why:'No blocking questions left'},
-    {version:'RE-12846', date:'2026-12-13', change:'Jira ticket RE-12846 created with the walkthrough link in its description and Web links; the panel links back to it.', why:'Handover to engineering'}
+    {version:'RE-12846', date:'2026-12-13', change:'Jira ticket RE-12846 created with the walkthrough link in its description and Web links; the panel links back to it.', why:'Handover to engineering'},
+    {version:'ticket-format', date:'2026-12-14', change:'Description and out-of-scope fields added; Jira description rewritten in the new ticket format.', why:'PM: rewrite all tickets in the new format'}
   ]
 });

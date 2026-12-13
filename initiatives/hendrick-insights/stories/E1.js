@@ -8,6 +8,8 @@ STORY({
   summary:'As a Hendrick VP or manager, I want the main sections named for the job they do (Usage Dashboard, Assign & Track, Reports & Analytics, alongside Booster Dashboard), with the name visible under each icon, so that I can find where to assign training or pull a report without guessing what an icon means.',
   depends:[],
   screens:['Sidebar (every page)', 'Assign & Track page header', 'Reports & Analytics page header'],
+  description:["Rename three sidebar items: Dashboard → Usage Dashboard, Content Library → Assign & Track, Reports → Reports & Analytics. Booster Dashboard keeps its name. Icons and order don’t change.", "Show each item’s name under its icon, centred, in at most two lines. The sidebar keeps its width, and the name is the item’s accessible label.", "Page titles: the Content Library page becomes Assign & Track, and Reports becomes Reports & Analytics. Dealer Performance Overview and Booster Dashboard keep their titles.", "The Dealership Insights breadcrumb reads Usage Dashboard › Dealership Insights.", "Sub-pages keep their section highlighted, as they do today.", "This applies to every dashboard and account. Permissions don’t change, and the Rocket app isn’t affected."],
+  outOfScope:["Tabs, filters and content inside these pages (TR1, TR2, G2.2, F1). Until those ship, each page shows what production shows today under its new title.", "The items below the sidebar divider (Settings or Config, Help, Support, Logout)."],
   changes:[
     '1. Sidebar labels: Dashboard → Usage Dashboard, Content Library → Assign & Track, Reports → Reports & Analytics. Booster Dashboard keeps its name (PM, 13 Dec 2026; the design had Booster Training)',
     '1a. Each sidebar icon shows its name under it (production shows icons only). Found while specifying; the slice listed only the new names.',
@@ -117,6 +119,7 @@ STORY({
     {version:'answers', date:'2026-12-13', change:'Both blocking questions answered: every account; Booster title and breadcrumbs say Booster Training, and Dealership Insights’ breadcrumb says Usage Dashboard. 3 rules and 3 acceptance criteria added.', why:'PM answers to the review gate'},
     {version:'booster', date:'2026-12-13', change:'Booster keeps the name Booster Dashboard. Canvas updated directly: sidebar label Booster Dashboard; Dealership Insights breadcrumb Usage Dashboard. Step 4 retitled; rules and acceptance criteria updated.', why:'PM, 13 Dec 2026: update the requirement prototype ourselves, and use Booster Dashboard instead of Booster Training'},
     {version:'ready', date:'2026-12-13', change:'Marked ready for dev by the PM.', why:'No blocking questions left'},
-    {version:'RE-12844', date:'2026-12-13', change:'Jira ticket RE-12844 created with the walkthrough link in its description and Web links; the panel links back to it.', why:'Handover to engineering'}
+    {version:'RE-12844', date:'2026-12-13', change:'Jira ticket RE-12844 created with the walkthrough link in its description and Web links; the panel links back to it.', why:'Handover to engineering'},
+    {version:'ticket-format', date:'2026-12-14', change:'Description and out-of-scope fields added; Jira description rewritten in the new ticket format.', why:'PM: rewrite all tickets in the new format'}
   ]
 });

@@ -8,6 +8,8 @@ STORY({
   summary:'As a Hendrick VP, I want to see dealer performance by group (Import, Domestic, Highline, Admin) so that I can compare and act on a whole brand group instead of one store or one MAVP at a time.',
   depends:[],
   screens:['Usage Dashboard › Dealer Performance Overview'],
+  description:["Dealer Performance Overview › Dealerships table: add a Group column after Field Rep. It sorts A–Z by group name, with Unmapped last in both directions. It can’t be hidden: Manage Data shows it greyed and locked and now lists 9 columns, and production’s other locks stay as they are.", "Filters: add a Group submenu between Field Representatives and Period. It is multi-select (OR within the filter), combines with every other filter and with the left-panel selection (AND), counts toward the Filters badge and is cleared by Reset. Otherwise it behaves exactly like the MAVP filter, including the KPI cards, the left-panel lists, persistence across pages and scheduled reports.", "Groups come from each client’s store → group mapping, with one group per store; Hendrick’s are Import, Domestic, Highline and Admin. A store missing from the mapping shows Unmapped, and the filter offers Unmapped while any store is unmapped. If the mapping can’t be loaded, every store shows Unmapped.", "Filters › Group lists only groups with at least one store on the dashboard. A restricted user sees only groups that contain at least one of their stores.", "Only dashboards whose account has a group mapping get the Group column, filter and Manage Data entry. Everywhere else, and in the left panel (MAVP and Field Representatives), nothing changes."],
+  outOfScope:["A Group tab in the left panel (dropped from the 8 Dec design).", "Changes to Export Data › Dealer Engagement Report (open question)."],
   changes:[
     '7. Dealerships table: Group column (Manage Data now 9 columns)',
     '8. Filters flyout: Group submenu',
@@ -114,7 +116,7 @@ STORY({
     {q:'Does a scheduled Dealer Engagement Report keep the Group filter that was applied when it was scheduled?', owner:'Vidyadhar', blocks:false, resolved:true, answer:'Same as the other filters today (proposal accepted by the PM).'},
     {q:'Should Filters › Group list a group with no stores on this dashboard?', owner:'Vidyadhar / Pen on Paper', blocks:false, resolved:true, answer:'No: only groups with at least one store (proposal accepted by the PM).',
      proposal:'List only groups that have at least one store on this dashboard, the same way restricted users see only their groups.'},
-    {q:'How often does Hendrick send an updated mapping, and who loads it?', owner:'Engineering (EM)', blocks:false,
+    {q:'How often does Hendrick send an updated mapping, and who loads it?', owner:'Engineering (EM)', blocks:false, resolved:true, answer:'Covered by the question on how the mapping reaches Insights.',
      proposal:'Hendrick sends changes when rooftops open or move; RockED CS loads them. Until then the store shows Unmapped.'},
     {q:'What do the Group column and filter show if the mapping fails to load?', owner:'Pen on Paper', blocks:false, resolved:true, answer:'Unmapped for every store; the filter stays available (proposal accepted by the PM).',
      proposal:'Show Unmapped for every store and keep the filter available.'},
@@ -134,6 +136,7 @@ STORY({
     {version:'review-gate', date:'13 Dec 2026', change:'rocked-prd-review: Needs revision. 1 blocker (how the mapping is loaded) and 3 majors (group names per account, past periods, scope of dashboard-level filters) added as blocking questions; 2 minor questions and 1 acceptance criterion added.', why:'Review gate before ready.'},
     {version:'answers', date:'13 Dec 2026', change:'Group names per client; filter behaves like MAVP; mapping ingestion and past-period membership handed to the EM as non-blocking; remaining proposals accepted.', why:'PM answers to the review gate.'},
     {version:'ready', date:'13 Dec 2026', change:'Marked ready for dev by the PM; empty-group and load-fail scenarios recorded as rules.', why:'No blocking questions left.'},
-    {version:'RE-12843', date:'13 Dec 2026', change:'Jira ticket RE-12843 created with the walkthrough link in its description and Web links; the panel links back to it.', why:'Handover to engineering.', why:'Step 4 on the real requirement canvas.'}
+    {version:'RE-12843', date:'13 Dec 2026', change:'Jira ticket RE-12843 created with the walkthrough link in its description and Web links; the panel links back to it.', why:'Handover to engineering.', why:'Step 4 on the real requirement canvas.'},
+    {version:'ticket-format', date:'2026-12-14', change:'Description and out-of-scope fields added; Jira description rewritten in the new ticket format.', why:'PM: rewrite all tickets in the new format'}
   ]
 });

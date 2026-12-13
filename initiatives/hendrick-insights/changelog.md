@@ -2,6 +2,16 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v19 · 14 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797187010-a3b3
+- **What:**
+  - G1 (Last Active column) is ready and in Jira as RE-12847. It is the first ticket created in the new format, it went straight into Groomed Items, and it is linked both ways.
+  - RE-12843 (B1), RE-12844 (E1), RE-12845 (TX1) and RE-12846 (OV1) were rewritten in the new format. Each got a short comment, and the scope is unchanged.
+  - All five are in Groomed Items (sprint 58): RE-12846 was moved, and the rest were already there.
+  - B1, E1, TX1 and OV1 now carry `description` and `outOfScope` fields.
+  - Two small cleanups: B1's duplicate mapping question is folded into the other one, and OV1's glossary question is moved to Out of scope.
+- **Why:** PM, 14 Dec: rewrite every ticket worked on so far in the new format and move them to the Groomed Items sprint.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v18 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797186052-7318
 - **What:** G1 (Last Active column) is specified: 3 steps, 9 scenarios, 5 rules and 5 acceptance criteria. Its walkthrough is at `#play-Story-G1`.
   - **Canvas:** the All Users column is renamed Last Activity and now follows production's convention: YYYY-MM-DD, and "--" when there is none (it showed Today, Yesterday, n days ago or Never). People with "--" sort last.

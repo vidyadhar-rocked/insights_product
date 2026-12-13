@@ -1,7 +1,8 @@
 STORY({
   id:'G1',
   title:'Last Activity column on a dealership’s All Users',
-  status:'design',
+  status:'ready',
+  jira:'RE-12847',
   size:'S',
   covers:['G1 (Last Active column)'],
   summary:'As a Hendrick manager, I want to see when each person at a store was last active, on the All Users tab, so that I can spot who has gone quiet without exporting a report.',
@@ -83,6 +84,8 @@ STORY({
   ],
   history:[
     {version:'1797168034-2ef3', date:'2026-12-13', change:'Candidate story from the slice', why:'Slice 2026-12-13, updated with the PM’s calls'},
-    {version:'spec', date:'2026-12-13', change:'Specified in the new ticket format: 3 steps, 9 scenarios, 5 rules, 5 acceptance criteria. Canvas column renamed Last Activity and switched to YYYY-MM-DD and “--”, with “--” sorted last.', why:'Step 4, fifth in build order; PM: follow production’s convention'}
+    {version:'spec', date:'2026-12-13', change:'Specified in the new ticket format: 3 steps, 9 scenarios, 5 rules, 5 acceptance criteria. Canvas column renamed Last Activity and switched to YYYY-MM-DD and “--”, with “--” sorted last.', why:'Step 4, fifth in build order; PM: follow production’s convention'},
+    {version:'ready', date:'2026-12-14', change:'Marked ready for dev by the PM.', why:'No blocking questions left'},
+    {version:'RE-12847', date:'2026-12-14', change:'Jira ticket RE-12847 created in the new format, in Groomed Items, with the walkthrough under Reference link and Web links; the panel links back to it.', why:'Handover to engineering'}
   ]
 });
