@@ -58,7 +58,7 @@ const sorted=rows=>{const {k,d}=S.sort;if(!k)return rows;return [...rows].sort((
 const tfoot=(n,total)=>`<div class="tf"><span>Rows per page: 30</span><span>1–${Math.min(n,30)} of ${total??n}</span><span class="pg">${ic('back','width:16px')}${ic('right','width:16px')}</span></div>`;
 
 /* ---------- overview ---------- */
-const COLS=[['mavp','MAVP'],['rep','Field Rep'],['en','Enabled Users',1],['act','Active Users',1],['pct','Active Users %',1],['gw','Guides Watched',1],['cw','Capstones Watched',1],['sw','Stories Watched',1],['lu','Learning Units',1],['as','Activity Score',1],['cs','Consistency Score',1],['ms','Management Score',1],['score','RockED Score',1],['tlt','Total Learning Time',1],['h','Health'],['qz','Quizzes Completed',1],['ax','AI Exercises Completed',1],['ex','Exams Completed',1]];
+const COLS=[['mavp','MAVP',0,1],['rep','Field Rep',0,1],['en','Enabled Users',1],['act','Active Users',1,1],['pct','Active Users %',1,1],['lu','Learning Units',1,1],['score','RockED Score',1]];
 function rowsOv(){let r=DEALERS;const f=S.f;
   if(S.lsel!=='ALL'){r=r.filter(d=>S.left==='MAVP'?d.mavp===S.lsel:S.left==='Field Representatives'?d.rep===S.lsel:d.name===S.lsel)}
   if(f.mavp.length)r=r.filter(d=>f.mavp.includes(d.mavp));if(f.rep.length)r=r.filter(d=>f.rep.includes(d.rep));if(f.health.length)r=r.filter(d=>f.health.includes(d.h));
@@ -360,7 +360,7 @@ const A={
  unsched:e=>{S.scheds.splice(+e.dataset.v,1);rr()},
  manage:e=>{S.hd=[...S.hide];openPop(e,manPop(),'right')},
  mchk:e=>{const v=e.dataset.v;e.checked?S.hd.splice(S.hd.indexOf(v),1):S.hd.push(v);pop.innerHTML=manPop()},
- mall:e=>{S.hd=e.checked?[]:COLS.map(c=>c[0]);pop.innerHTML=manPop()},
+ mall:e=>{S.hd=e.checked?[]:COLS.filter(c=>!c[3]).map(c=>c[0]);pop.innerHTML=manPop()},
  msave:()=>{S.hide=S.hd;closePop();rr()},
  left:e=>{S.left=e.dataset.v;S.lsel='ALL';rr()},lsel:e=>{S.lsel=e.dataset.v;rr()},
  sort:e=>{const k=e.dataset.v;S.sort=S.sort.k===k?{k,d:-S.sort.d}:{k,d:-1};rr()},
@@ -386,7 +386,7 @@ const A={
  afGo,
  rtab:e=>{S.rTab=e.dataset.v;rr()}
 };
-function manPop(){return `<div style="width:260px"><label class="chk"><input type="checkbox" data-act="mall" ${S.hd.length?'':'checked'}> <b>Select All</b></label><label class="chk" style="opacity:.6"><input type="checkbox" checked disabled> Dealership Name</label>${COLS.map(c=>`<label class="chk"><input type="checkbox" data-act="mchk" data-v="${c[0]}" ${S.hd.includes(c[0])?'':'checked'}> ${c[1]}</label>`).join('')}<div class="pf"><button class="btn sm" data-act="closepop">Cancel</button><button class="btn sm pri" data-act="msave">Save</button></div></div>`}
+function manPop(){return `<div style="width:260px"><label class="chk"><input type="checkbox" data-act="mall" ${S.hd.length?'':'checked'}> <b>Select All</b></label><label class="chk" style="opacity:.6"><input type="checkbox" checked disabled> Dealership Name</label>${COLS.map(c=>c[3]?`<label class="chk" style="opacity:.6"><input type="checkbox" checked disabled> ${c[1]}</label>`:`<label class="chk"><input type="checkbox" data-act="mchk" data-v="${c[0]}" ${S.hd.includes(c[0])?'':'checked'}> ${c[1]}</label>`).join('')}<div class="pf"><button class="btn sm" data-act="closepop">Cancel</button><button class="btn sm pri" data-act="msave">Save</button></div></div>`}
 A.closepop=closePop;
 Object.assign(A,AF_SHARED_ACTIONS);
 Object.assign(A,{

@@ -171,7 +171,7 @@ The text `{{ x.s }}` shows next to every KPI value (Usage Dashboard, Content Ana
 
 ## Baseline follow-ups
 
-1. **Hendrick columns:** set the baseline's Dealerships table to Hendrick's 8 columns and copy Hendrick's Manage Data dropdown (pending a read-only look at the Hendrick - VP Dashboard, or a screenshot from the PM).
+1. **Hendrick columns (done 13 Dec):** the baseline now shows Hendrick's 8 columns and its Manage Data dropdown, where 6 columns are locked and only Enabled Users and RockED Score can be hidden (baseline canvas 1797173529-16f5).
 2. **Content Library select mode.** Production's "Assign Content" button switches on checkboxes. Change 17 replaces that with always-on checkboxes. I've treated it as a design change in TR1.
 
 ## Coverage check

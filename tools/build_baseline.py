@@ -39,10 +39,16 @@ css += """
 .cbx{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--bd);border-radius:6px;padding:8px 10px;font-size:12px;margin:0 8px 8px 0;cursor:pointer;background:#fff}
 """
 
-# ---------- Dealer Performance Overview: production's 19 columns ----------
+# ---------- Dealer Performance Overview: Hendrick - VP's 8 columns ----------
 rep("h:health(pct)}});", "h:health(pct)}});\n/* production columns added 13 Dec 2026 (sample values) */\nDEALERS.forEach(d=>{const f=n=>((d.i*9301+n*49297)%233280)/233280;Object.assign(d,{gw:Math.round(d.act*(2+f(1)*14)),cw:Math.round(d.act*f(2)*.3),sw:Math.round(d.act*f(3)*6),as:d.act?Math.round(20+f(4)*60):0,cs:d.act?Math.round(5+f(5)*40):0,ms:Math.round(f(6)*20),tlt:+(d.lu*.033).toFixed(1),qz:Math.round(d.act*f(7)*1.5),ax:Math.round(d.act*f(8)),ex:Math.round(d.act*f(9)*.4)})});")
 rep("const COLS=[['mavp','MAVP'],['rep','Field Rep'],['en','Enabled Users',1],['act','Active Users',1],['pct','Active Users %',1],['lu','Learning Units',1],['score','RockED Score',1]];",
-    "const COLS=[['mavp','MAVP'],['rep','Field Rep'],['en','Enabled Users',1],['act','Active Users',1],['pct','Active Users %',1],['gw','Guides Watched',1],['cw','Capstones Watched',1],['sw','Stories Watched',1],['lu','Learning Units',1],['as','Activity Score',1],['cs','Consistency Score',1],['ms','Management Score',1],['score','RockED Score',1],['tlt','Total Learning Time',1],['h','Health'],['qz','Quizzes Completed',1],['ax','AI Exercises Completed',1],['ex','Exams Completed',1]];")
+    # Hendrick - VP shows 8 columns (seen 13 Dec 2026). Index 3 = locked in Manage Data (greyed, can't be hidden).
+    # RockED Internal shows 19; those extra values stay on DEALERS but are not shown on the Hendrick flavour.
+    "const COLS=[['mavp','MAVP',0,1],['rep','Field Rep',0,1],['en','Enabled Users',1],['act','Active Users',1,1],['pct','Active Users %',1,1],['lu','Learning Units',1,1],['score','RockED Score',1]];")
+# Manage Data: locked columns render greyed and disabled, Select All only toggles the free ones
+rep("${COLS.map(c=>`<label class=\"chk\"><input type=\"checkbox\" data-act=\"mchk\" data-v=\"${c[0]}\" ${S.hd.includes(c[0])?'':'checked'}> ${c[1]}</label>`).join('')}",
+    "${COLS.map(c=>c[3]?`<label class=\"chk\" style=\"opacity:.6\"><input type=\"checkbox\" checked disabled> ${c[1]}</label>`:`<label class=\"chk\"><input type=\"checkbox\" data-act=\"mchk\" data-v=\"${c[0]}\" ${S.hd.includes(c[0])?'':'checked'}> ${c[1]}</label>`).join('')}")
+rep("mall:e=>{S.hd=e.checked?[]:COLS.map(c=>c[0]);", "mall:e=>{S.hd=e.checked?[]:COLS.filter(c=>!c[3]).map(c=>c[0]);")
 rep(":esc(d[c[0]])}</td>", ":c[0]==='h'?badge(d.h):esc(d[c[0]])}</td>")
 rep("<span>${allL}</span>${badge(grpHealth(DEALERS))}", "<span>${allL} ${ic('info','width:14px;color:var(--mut)')}</span>${badge(grpHealth(DEALERS))}")
 rep("""tab on">Dealerships</span>""", """tab on">Dealerships ${ic('info','width:14px;color:var(--mut)')}</span>""")

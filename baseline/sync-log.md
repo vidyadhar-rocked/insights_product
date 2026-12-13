@@ -1,5 +1,10 @@
 # Baseline sync log
 
+## 13 Dec 2026 · prod-2026-12-13 · correction (canvas 1797173529-16f5)
+- **Dealer Performance Overview on Hendrick - VP:** 8 columns, not the 19 seen on RockED Internal: Dealership Name, MAVP, Field Rep, Enabled Users, Active Users, Active Users %, Learning Units, RockED Score.
+- **Manage Data on Hendrick - VP:** Select All plus the 8 columns. Dealership Name, MAVP, Field Rep, Active Users, Active Users % and Learning Units are greyed and can't be hidden. Only Enabled Users and RockED Score can be switched off, so Select All toggles only those two.
+- **How it was seen:** with the PM's permission, switched to Hendrick - VP, opened Manage Data, pressed Cancel and switched back to RockED Internal. Nothing was saved.
+
 ## 13 Dec 2026 · prod-2026-12-13
 Rebuilt the baseline as a Claude Design canvas from a production walk. The 7 Dec HTML replica was incomplete. Corrections:
 - **Dealer Performance Overview:**
