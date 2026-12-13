@@ -2,7 +2,7 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
-## v14 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ (see git log; TX1 story file only)
+## v14 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797183995-c511
 - **What:** TX1 is ready again.
   - RE-12845: the description was rewritten and the summary changed to "use the name AI Role Plays everywhere; Challenge keeps its name". Comments say it's back on, plus a later correction.
   - The 19-column Dealerships table already says "AI Role Play Completed" in production, so that column is out of TX1 (one rule, one scenario and one acceptance criterion corrected). The scope only shrank, so the story stayed ready.
