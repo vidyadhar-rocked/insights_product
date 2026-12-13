@@ -1350,7 +1350,7 @@ function grpHealth(list) { const en = list.reduce((s, d) => s + d.en, 0), a = li
 function rowsOv() {
   let r = DEALERS; const f = S.f;
   if (S.lsel !== 'ALL') r = r.filter(d => S.left === 'MAVP' ? d.mavp === S.lsel : S.left === 'Field Representatives' ? d.rep === S.lsel : d.grp === S.lsel);
-  if (f.mavp.length) r = r.filter(d => f.mavp.includes(d.mavp)); if (f.rep.length) r = r.filter(d => f.rep.includes(d.rep)); if (f.grp.length) r = r.filter(d => f.grp.includes(d.grp)); if (f.health.length) r = r.filter(d => f.health.includes(d.h));
+  if (f.mavp.length) r = r.filter(d => f.mavp.includes(d.mavp)); if (f.rep.length) r = r.filter(d => f.rep.includes(d.rep)); if (f.grp.length) r = r.filter(d => f.grp.includes(d.grp || 'Unmapped')); if (f.health.length) r = r.filter(d => f.health.includes(d.h));
   if (S.q) r = r.filter(d => d.name.toLowerCase().includes(S.q.toLowerCase()));
   const { k, d } = S.sort; if (k) r = [...r].sort((a, b) => (a[k] > b[k] ? 1 : a[k] < b[k] ? -1 : 0) * d);
   return r;
@@ -1365,7 +1365,7 @@ function overviewVM() {
   const left = [B(allL, () => { S.lsel = 'ALL'; }, 'li ' + (S.lsel === 'ALL' ? 'on' : ''), { tag: grpHealth(DEALERS), tagc: badgeC(grpHealth(DEALERS)) })]
     .concat(items.map(n => { const g = DEALERS.filter(d => d[key] === n); const h = g.length ? grpHealth(g) : 'Below Average'; return B(n, () => { S.lsel = n; }, 'li ' + (S.lsel === n ? 'on' : ''), { sub: key === 'grp' ? `· ${g.length} stores` : '', tag: h, tagc: badgeC(h) }); }));
   const head = [SH('name', 'Dealership Name', S.sort, sortFn)].concat(vis.map(c => SH(c[0], c[1], S.sort, sortFn, c[2])));
-  const body = rows.map(d => ({ c: d.h === 'Below Average' ? 'flag' : '', cells: [C({ a: d.name, go: A(() => { S.dealer = d; S.dTab = 'Learning Activity'; S.backTo = 'overview'; go('dealership'); }), w: 'nm' })].concat(vis.map(c => c[0] === 'rep' && d.rep.includes('Field Rep') ? C({ a: d.rep, go: A(() => toast('2 field representatives cover this store')) }) : C({ t: String(d[c[0]]), c: c[2] ? 'n' : '' }))) }));
+  const body = rows.map(d => ({ c: d.h === 'Below Average' ? 'flag' : '', cells: [C({ a: d.name, go: A(() => { S.dealer = d; S.dTab = 'Learning Activity'; S.backTo = 'overview'; go('dealership'); }), w: 'nm' })].concat(vis.map(c => c[0] === 'rep' && d.rep.includes('Field Rep') ? C({ a: d.rep, go: A(() => toast('2 field representatives cover this store')) }) : C({ t: c[0] === 'grp' && !d.grp ? 'Unmapped' : String(d[c[0]]), c: c[2] ? 'n' : '' }))) }));
   return [
     HDR('Dealer Performance Overview', { info: 1, refresh: 1 }),
     BX('tool', [KI([B('Filters', e => { S.fd = { ...JSON.parse(JSON.stringify(S.f)), period: S.period }; S.fsub = 'mavp'; openPop(e, 'filters'); }, 'fbtn', { ico: P.filt, cnt: String(fc) }), SPC, B('Export Data', e => openPop(e, 'export', {}, 'right'), 'btn', { ico: P.doc, car: P.down })], 'row')]),
@@ -1401,7 +1401,7 @@ function popVM() {
   }
   if (p.kind === 'filters') {
     const sub = S.fsub, fd = S.fd;
-    const src = k => k === 'mavp' ? MAVPS : k === 'rep' ? REPS : k === 'grp' ? GROUPS : ['Below Average', 'Average', 'Good'];
+    const src = k => k === 'mavp' ? MAVPS : k === 'rep' ? REPS : k === 'grp' ? (DEALERS.some(d => !d.grp) ? GROUPS.concat('Unmapped') : GROUPS) : ['Below Average', 'Average', 'Good'];
     const menu = [TX('Filter by', 'fhd')]
       .concat([['mavp', 'Select MAVP'], ['rep', 'Field Representatives'], ['grp', 'Group'], ['period', 'Period'], ['health', 'Health']].map(([k, l]) => B(l, () => { S.fsub = k; S.fsq = ''; }, 'mi ' + (sub === k ? 'on' : ''), { cnt: k === 'period' ? '1' : (fd[k] && fd[k].length ? String(fd[k].length) : ''), car: P.right })));
     kids = [KI(menu, 'fmenu', 'k-fl'), KI([B('Reset', () => { S.fd = { mavp: [], rep: [], grp: [], health: [], period: 'This Month (MTD)' }; }, 'btn sm'), B('Apply', () => { const { period, ...f } = S.fd; S.f = f; S.period = period; closePop(); toast('Filters applied'); }, 'btn sm pri')], 'row pf fpf', 'k-fb')];

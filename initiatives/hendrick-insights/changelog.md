@@ -2,6 +2,11 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v5 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797176418-76c8
+- **What:** Stores missing from the group mapping now show Unmapped in the Group column, and Filters › Group offers Unmapped while any store is unmapped. B1's story updated: its blocking questions are answered, and the last step now says the KPI cards recalculate with filters (it said they didn't).
+- **Why:** PM, 13 Dec: Group tab dropped; Hendrick provides the mapping; unmapped stores show as Unmapped; restricted users see only their groups; filters are dashboard-level.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v4 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797174478-f3b3
 - **What:** Added the story layer (Layer 2): the story player, all 22 story files, a Stories launcher on the prototype, and the B1 walkthrough artboard on a new Stories page. Main.dc.html gained only the adapter (`window.PROTO`), script tags and a `story` prop; no screens changed. B1 specified: 5 steps, 10 scenarios, 0 missing targets in the check.
 - **Why:** Step 4 of the process. Engineers open a story from its artboard: `#play-Story-B1`.
