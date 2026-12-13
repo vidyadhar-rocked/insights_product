@@ -1,7 +1,8 @@
 STORY({
   id:'TX1',
   title:'Use the content type names AI Role Plays and Quizzes everywhere',
-  status:'design',
+  status:'ready',
+  jira:'RE-12845',
   size:'S',
   covers:['E3 (quizzes)'],
   summary:'As a Hendrick manager, I want Insights to call content by the names my people see in the Rocket app (AI Role Plays and Quizzes, not AI Exercises and Challenge), so that I can match what I read in Insights to what my team is asked to do.',
@@ -106,6 +107,8 @@ STORY({
   history:[
     {version:'1797168034-2ef3', date:'2026-12-13', change:'Candidate story from the slice', why:'Slice 2026-12-13, updated with the PM’s calls'},
     {version:'spec', date:'2026-12-13', change:'Specified on canvas 1797179761-8a58: 5 steps, 10 scenarios, 9 rules, 7 acceptance criteria, 5 questions (2 blocking) after the review gate.', why:'Step 4, second in build order'},
-    {version:'answers', date:'2026-12-13', change:'Both blocking questions answered: every account; exports, scheduled reports and emails use the new names. 2 rules and 2 acceptance criteria added.', why:'PM answers to the review gate'}
+    {version:'answers', date:'2026-12-13', change:'Both blocking questions answered: every account; exports, scheduled reports and emails use the new names. 2 rules and 2 acceptance criteria added.', why:'PM answers to the review gate'},
+    {version:'ready', date:'2026-12-13', change:'Marked ready for dev by the PM.', why:'No blocking questions left'},
+    {version:'RE-12845', date:'2026-12-13', change:'Jira ticket RE-12845 created with the walkthrough link in its description and Web links; the panel links back to it.', why:'Handover to engineering'}
   ]
 });

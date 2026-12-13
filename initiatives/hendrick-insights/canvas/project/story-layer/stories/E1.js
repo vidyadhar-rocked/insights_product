@@ -1,7 +1,8 @@
 STORY({
   id:'E1',
   title:'Rename the main navigation',
-  status:'design',
+  status:'ready',
+  jira:'RE-12844',
   size:'S',
   covers:['E1 (rename Content Library)'],
   summary:'As a Hendrick VP or manager, I want the main sections named for the job they do (Usage Dashboard, Assign & Track, Reports & Analytics, alongside Booster Dashboard), with the name visible under each icon, so that I can find where to assign training or pull a report without guessing what an icon means.',
@@ -84,13 +85,13 @@ STORY({
     {given:'I open a dealership from Usage Dashboard', when:'Dealership Insights loads', then:'the breadcrumb reads Usage Dashboard › Dealership Insights'},
     {given:'I open the Booster page or a Booster program’s details', when:'it loads', then:'the sidebar item, page title and breadcrumb all say Booster Dashboard, as in production'},
     {given:'I switch to any other dashboard, such as RockED Internal', when:'a page loads', then:'the sidebar shows the same new names'},
-    {given:'I use a screen reader', when:'I move through the sidebar', then:'each of the four items is announced by its new name'}
+    {given:'I use a screen reader', when:'I move through the sidebar', then:'each of the four items is announced by the name shown under its icon'}
   ],
 
   questions:[
     {q:'Do the new names apply to every dashboard and account (RockED Internal, Huffines, Zeigler…), or only to Hendrick?', owner:'Vidyadhar', blocks:true, resolved:true, answer:'Every account, not only Hendrick (PM, 13 Dec 2026).',
      proposal:'Every account. The sidebar is shared, and a per-account navigation would confuse support, help articles and anyone who switches dashboards. (Insights can already label things per dashboard, as with MAVP and Countries, so a Hendrick-only rename is possible; it just isn’t proposed.)'},
-    {q:'Do page titles and breadcrumbs follow the new names everywhere? The canvas still says Booster Dashboard (Booster page title and the start of every Booster breadcrumb) and Dashboard (the Dealership Insights breadcrumb).', owner:'Vidyadhar / Pen on Paper', blocks:true, resolved:true,
+    {q:'Do page titles and breadcrumbs follow the new names everywhere (the Booster page title and breadcrumbs, and the Dealership Insights breadcrumb)?', owner:'Vidyadhar / Pen on Paper', blocks:true, resolved:true,
      answer:'Changed by the PM on 13 Dec 2026: Booster keeps the name Booster Dashboard everywhere (sidebar, title, breadcrumbs). The Dealership Insights breadcrumb says Usage Dashboard › Dealership Insights. We updated the canvas ourselves instead of waiting for Pen on Paper.',
      proposal:'Yes: Booster page title and breadcrumbs say Booster Training, and the Dealership Insights breadcrumb says Usage Dashboard › Dealership Insights. The Usage Dashboard page keeps the title Dealer Performance Overview. If agreed, Pen on Paper updates the canvas.'},
     {q:'Do the URLs change (/summary, /booster-dashboard, /content, /reports)?', owner:'Engineering (EM)', blocks:false,
@@ -98,7 +99,7 @@ STORY({
     {q:'Do the browser tab titles follow the new page names?', owner:'Engineering', blocks:false,
      proposal:'Yes, wherever a tab title uses a section name today.'},
     {q:'Help-centre articles, onboarding material and email templates that say Content Library or Reports: who updates them, and when?', owner:'PX', blocks:false,
-     proposal:'PX updates them for the release that ships E1, and tells every Insights client in the release note (if the rename applies to all accounts).'},
+     proposal:'PX updates them for the release that ships E1, and tells every Insights client in the release note.'},
     {q:'Does RockED CoPilot (the assistant tab on every Insights page) need the new section names in its prompts or help content, so it doesn’t send people to Content Library?', owner:'Engineering', blocks:false,
      proposal:'Yes: update whatever CoPilot uses to describe the sections in the same release.'}
   ],
@@ -114,6 +115,8 @@ STORY({
     {version:'1797168034-2ef3', date:'2026-12-13', change:'Candidate story from the slice', why:'Slice 2026-12-13, updated with the PM’s calls'},
     {version:'spec', date:'2026-12-13', change:'Specified on canvas 1797179761-8a58: 5 steps, 10 scenarios, 9 rules, 6 acceptance criteria, 6 questions (2 blocking) after the review gate. Added change 1a (visible labels), which the slice had missed.', why:'Step 4, first in build order'},
     {version:'answers', date:'2026-12-13', change:'Both blocking questions answered: every account; Booster title and breadcrumbs say Booster Training, and Dealership Insights’ breadcrumb says Usage Dashboard. 3 rules and 3 acceptance criteria added.', why:'PM answers to the review gate'},
-    {version:'booster', date:'2026-12-13', change:'Booster keeps the name Booster Dashboard. Canvas updated directly: sidebar label Booster Dashboard; Dealership Insights breadcrumb Usage Dashboard. Step 4 retitled; rules and acceptance criteria updated.', why:'PM, 13 Dec 2026: update the requirement prototype ourselves, and use Booster Dashboard instead of Booster Training'}
+    {version:'booster', date:'2026-12-13', change:'Booster keeps the name Booster Dashboard. Canvas updated directly: sidebar label Booster Dashboard; Dealership Insights breadcrumb Usage Dashboard. Step 4 retitled; rules and acceptance criteria updated.', why:'PM, 13 Dec 2026: update the requirement prototype ourselves, and use Booster Dashboard instead of Booster Training'},
+    {version:'ready', date:'2026-12-13', change:'Marked ready for dev by the PM.', why:'No blocking questions left'},
+    {version:'RE-12844', date:'2026-12-13', change:'Jira ticket RE-12844 created with the walkthrough link in its description and Web links; the panel links back to it.', why:'Handover to engineering'}
   ]
 });

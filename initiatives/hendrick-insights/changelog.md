@@ -2,6 +2,14 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v10 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797181665-6deb
+- **What:** The PM marked E1 and TX1 ready for dev, and both are handed over in Jira. Each ticket has the walkthrough link in its description and under Web links, and each story panel links back to its ticket.
+  - **E1 (rename Content Library):** Jira RE-12844.
+  - **TX1 (quizzes):** Jira RE-12845.
+  - **Fix:** E1's screen-reader acceptance criterion said "its new name" for all four sidebar items, but Booster keeps its name. It now says "the name shown under its icon".
+- **Why:** PM, 13 Dec 2026: go.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v9 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797181377-0d35
 - **What:** Two screen changes in the requirement canvas, both in `Main.dc.html`:
   - the sidebar label Booster Training is back to **Booster Dashboard**, production's name; the Booster page title and breadcrumbs already said Booster Dashboard, so Booster now matches production everywhere;
