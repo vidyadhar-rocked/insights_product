@@ -2,6 +2,13 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v16 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797184514-933f
+- **What:** Clicking a KPI info icon now opens RockED CoPilot with the RockED Insights intro video at the top. The page-title info icon does the same, which matches production. Opening CoPilot from its side tab shows it without the video.
+  - **Canvas:** `Main.dc.html` has a small markup addition (an onClick on the KPI info icon and the title icon), plus new styles that were copied into every story artboard.
+  - **OV1:** one step, one scenario, one rule and one acceptance criterion added, and the click question is recorded as resolved. The walkthrough has 6 steps and 11 scenarios, with no issues.
+- **Why:** PM, 13 Dec: clicking the icons should still launch the CoPilot video, as production does today.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v15 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797184310-205f
 - **What:** OV1 (KPI info tooltips) is specified: 5 steps, 10 scenarios, 9 rules, 7 acceptance criteria. Its walkthrough is at `#play-Story-OV1`.
   - **Production check:** production already explains three KPI cards in click popovers, and its Total Learning Units icon opens the Learning Time definition.

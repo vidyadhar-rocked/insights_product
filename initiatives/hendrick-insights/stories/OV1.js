@@ -8,12 +8,14 @@ STORY({
   depends:[],
   screens:['Usage Dashboard › Dealer Performance Overview › Dashboard Overview (KPI cards)'],
   changes:[
-    '9. Info tooltip on each KPI card with its definition (Onboarded Dealerships, Active Users, Total Learning Units, Total Learning Time). Production already explains three cards in click popovers; OV1 replaces them with hover tooltips, keeps production’s wording, and fixes the two gaps (PM, 13 Dec 2026)'
+    '9. Info tooltip on each KPI card with its definition (Onboarded Dealerships, Active Users, Total Learning Units, Total Learning Time). Production already explains three cards in click popovers; OV1 replaces them with hover tooltips, keeps production’s wording, and fixes the two gaps. Clicking an info icon opens RockED CoPilot with the RockED Insights intro video, as production’s page-title icon does (PM, 13 Dec 2026)'
   ],
 
   steps:[
     {title:'An info icon on every KPI card', route:'overview', state:{dr:null,pop:null,md:null}, target:'.kpis',
-     body:'Each of the four KPI cards has an info icon after its label. Pointing at it (or focusing it with the keyboard) shows the definition in a dark tooltip; nothing needs to be clicked or closed. Today production shows a small check-circle icon on three cards that opens a popover with a title and a close button. That popover goes; the health badges stay as they are.'},
+     body:'Each of the four KPI cards has an info icon after its label. Pointing at it (or focusing it with the keyboard) shows the definition in a dark tooltip. Today production shows a small check-circle icon on three cards that opens a popover with a title and a close button. That popover goes; the health badges stay as they are.'},
+    {title:'Clicking an icon opens the intro video', route:'overview', state:{dr:null,pop:null,md:null,cp:true,cpv:true}, target:'.cpx',
+     body:'Clicking any KPI info icon opens RockED CoPilot with the RockED Insights intro video (about 20 seconds) at the top, exactly as clicking the info icon next to the page title does in production today. Closing CoPilot closes the video. The walkthroughs and how-to videos below it are unchanged.'},
     {title:'Onboarded Dealerships', route:'overview', state:{dr:null,pop:null,md:null}, target:'.kpis .kpi:nth-child(1) .tipi',
      body:'Tooltip: “A dealership is considered onboarded if it has at least one user who created a RockED account.” Production’s wording, with its typos fixed.'},
     {title:'Active Users', route:'overview', state:{dr:null,pop:null,md:null}, target:'.kpis .kpi:nth-child(2) .tipi',
@@ -28,9 +30,12 @@ STORY({
     {id:'happy', kind:'happy', decision:'designed', name:'Point at a KPI’s info icon',
      route:'overview', state:{dr:null,pop:null,md:null}, target:'.kpis .kpi:nth-child(2) .tipi',
      note:'Hovering the Active Users icon shows its definition above the icon; moving away hides it.'},
+    {id:'click-video', kind:'alternative', decision:'designed', name:'Click an info icon',
+     route:'overview', state:{dr:null,pop:null,md:null,cp:true,cpv:true}, target:'.cpx',
+     note:'Clicking a KPI info icon (or the page title’s) opens CoPilot with the RockED Insights intro video on top.'},
     {id:'keyboard', kind:'alternative', decision:'rule', name:'Keyboard and screen reader',
      route:'overview', state:{dr:null,pop:null,md:null}, target:'.kpis .kpi:nth-child(1) .tipi',
-     note:'Rule: the icon can be reached with Tab; focus shows the tooltip and Esc hides it. Screen readers read the definition as the icon’s description.'},
+     note:'Rule: the icon can be reached with Tab; focus shows the tooltip, Esc hides it, and Enter or Space opens the intro video like a click. Screen readers read the definition as the icon’s description.'},
     {id:'filters', kind:'alternative', decision:'rule', name:'With filters or another period applied',
      route:'overview', state:{dr:null,pop:null,md:null,f:{mavp:[],rep:[],grp:['Highline'],health:[]}}, target:'.kpis',
      note:'Rule: the definitions are fixed text. They say “the selected period” and don’t change with the period, Group or other filters, even though the numbers do.'},
@@ -59,7 +64,8 @@ STORY({
 
   rules:[
     'Each of the four KPI cards on Dealer Performance Overview (Onboarded Dealerships, Active Users, Total Learning Units, Total Learning Time) has an info icon after its label.',
-    'Pointing at the icon or focusing it shows the definition in a dark tooltip (about 240 px wide, wrapping); moving away, blurring or Esc hides it. There is nothing to click or close.',
+    'Pointing at the icon or focusing it shows the definition in a dark tooltip (about 240 px wide, wrapping); moving away, blurring or Esc hides it.',
+    'Clicking the icon (or Enter / Space when it has focus) opens RockED CoPilot with the RockED Insights intro video at the top, the same video and panel production opens from the info icon next to the page title. The page-title icon keeps doing that. Closing CoPilot closes the video; opening CoPilot from its side tab shows it without the video.',
     'Production’s check-circle icon and its click popover (title plus close button) are replaced by this tooltip on all four cards.',
     'Definitions, word for word: Onboarded Dealerships: “A dealership is considered onboarded if it has at least one user who created a RockED account.” Active Users: “Active Users represents the number of users who used RockED in the selected period, compared against the total enabled users across all dealerships.” Total Learning Units: “The total number of guides, stories and capstones watched by all users in the selected period.” Total Learning Time: “The total time spent by all users engaging with RockED content during the selected period.”',
     'Production’s bug where the Total Learning Units icon shows the Learning Time definition is fixed: each card explains its own number.',
@@ -74,7 +80,8 @@ STORY({
     {given:'the KPI cards are shown', when:'I point at the Active Users icon', then:'a tooltip shows “Active Users represents the number of users who used RockED in the selected period, compared against the total enabled users across all dealerships.”'},
     {given:'the KPI cards are shown', when:'I point at the Total Learning Units icon', then:'the tooltip explains learning units (guides, stories and capstones watched), not learning time'},
     {given:'the KPI cards are shown', when:'I point at the Total Learning Time icon', then:'the tooltip shows the Learning Time definition'},
-    {given:'a tooltip is showing', when:'I move the pointer away or press Esc', then:'it disappears without any click'},
+    {given:'a tooltip is showing', when:'I move the pointer away or press Esc', then:'it disappears'},
+    {given:'the KPI cards are shown', when:'I click any KPI info icon', then:'RockED CoPilot opens with the RockED Insights intro video, as it does from the page title’s info icon'},
     {given:'I use only the keyboard', when:'I tab to a KPI info icon', then:'its tooltip appears, and a screen reader reads the definition'},
     {given:'I change the period or apply a filter', when:'I point at an icon', then:'the definition text is the same as before'}
   ],
@@ -87,6 +94,7 @@ STORY({
     {q:'Does production’s Terminology panel (glossary of Active Users, % Active, Enabled Users, RockED Score, Learning Units and others) still open anywhere? If not, should it?', owner:'Vidyadhar', blocks:false,
      proposal:'Out of OV1. Note it for a later story if Hendrick asks for a glossary.'},
     {q:'Click popover (production) or hover tooltip (design)?', owner:'Vidyadhar', blocks:true, resolved:true, answer:'Hover tooltip, as in the design (PM, 13 Dec 2026).'},
+    {q:'What does clicking the info icon do?', owner:'Vidyadhar', blocks:true, resolved:true, answer:'It opens RockED CoPilot with the intro video, as production’s page-title info icon does today (PM, 13 Dec 2026).'},
     {q:'Whose wording: production’s, the design’s, or engineering to confirm?', owner:'Vidyadhar', blocks:true, resolved:true, answer:'Production’s wording, with typos fixed (PM, 13 Dec 2026).'},
     {q:'Fix production’s bug (Total Learning Units opens the Learning Time definition; Total Learning Time has no icon) in OV1?', owner:'Vidyadhar', blocks:true, resolved:true, answer:'Yes, in OV1: each card explains its own number (PM, 13 Dec 2026).'}
   ],
@@ -99,6 +107,7 @@ STORY({
   ],
   history:[
     {version:'1797168034-2ef3', date:'2026-12-13', change:'Candidate story from the slice', why:'Slice 2026-12-13, updated with the PM’s calls'},
-    {version:'spec', date:'2026-12-13', change:'Specified: 5 steps, 10 scenarios, 9 rules, 7 acceptance criteria. The canvas tooltips now carry production’s wording.', why:'Step 4, fourth in build order'}
+    {version:'spec', date:'2026-12-13', change:'Specified: 5 steps, 10 scenarios, 9 rules, 7 acceptance criteria. The canvas tooltips now carry production’s wording.', why:'Step 4, fourth in build order'},
+    {version:'click', date:'2026-12-13', change:'Clicking a KPI info icon opens CoPilot with the RockED Insights intro video. Added to the canvas (the page-title icon now does the same, as in production), one step, one scenario, one rule and one acceptance criterion.', why:'PM: clicking should still launch the CoPilot video'}
   ]
 });
