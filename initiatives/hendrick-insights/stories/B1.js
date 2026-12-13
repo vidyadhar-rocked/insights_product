@@ -78,6 +78,7 @@ STORY({
     {given:'I open Manage Data', when:'I look at Group', then:'it is greyed out and cannot be unticked'},
     {given:'I open Filters', when:'I pick Group › Highline and Apply', then:'only Highline stores are listed, the KPI cards recalculate for Highline stores and the Filters badge goes up by one'},
     {given:'Group = Domestic and Health = Below Average are applied', when:'the table loads', then:'it lists only Domestic stores that are Below Average'},
+    {given:'I can see only some rooftops', when:'I open Filters › Group', then:'I see only groups that contain at least one of my stores'},
     {given:'a store is not in Hendrick’s group mapping', when:'the table loads', then:'its Group cell says Unmapped, and Filters › Group offers Unmapped'},
     {given:'Group filters are applied', when:'I press Reset in Filters and Apply', then:'the Group filter is cleared and every store is listed again'},
     {given:'I am on a dashboard without a group mapping', when:'I open Dealer Performance Overview', then:'there is no Group column, filter or Manage Data entry'}
@@ -94,6 +95,16 @@ STORY({
      answer:'Yes (PM, 13 Dec 2026).'},
     {q:'Do dashboards without a group mapping show the Group column and filter?', owner:'Vidyadhar', blocks:true, resolved:true,
      answer:'No. The Group additions apply only where an account has a group mapping, not for all clients (PM, 13 Dec 2026).'},
+    {q:'How does Hendrick’s mapping reach Insights and stay current: file format, the key that matches a store (dealership ID, not name), who loads it, and how often?', owner:'PX / Engineering', blocks:true,
+     proposal:'Hendrick sends a CSV of dealership ID → group; RockED CS loads it through Config (or engineering seeds it at first); Hendrick sends changes when rooftops open or move. Stores not in the file show Unmapped.'},
+    {q:'Are the group names fixed (Import, Domestic, Highline, Admin) or do they come from each account’s mapping?', owner:'Vidyadhar', blocks:true,
+     proposal:'They come from the account’s mapping, so another client can have its own groups without code changes. Filters › Group lists them in the mapping’s order, then Unmapped.'},
+    {q:'When a store moves to another group, which group do past periods use (e.g. Last Quarter)?', owner:'Vidyadhar / Engineering', blocks:true,
+     proposal:'Always the current mapping, for every period. No group history is kept.'},
+    {q:'“Dashboard-level” filters: with Group applied, do the left-panel lists (MAVP, Field Representatives) and their health badges recalculate, and does the Group filter carry to other pages (Dealership Insights, Reports, Booster) as the other filters do?', owner:'Vidyadhar', blocks:true,
+     proposal:'It behaves exactly like the existing MAVP and Field Representatives filters on every count: same scope, same recalculation, same persistence.'},
+    {q:'Where do Unmapped stores sort when sorting by Group?', owner:'Pen on Paper', blocks:false, proposal:'Last, in both directions.'},
+    {q:'Does a scheduled Dealer Engagement Report keep the Group filter that was applied when it was scheduled?', owner:'Vidyadhar', blocks:false, proposal:'Same as the other filters today.'},
     {q:'Should Filters › Group list a group with no stores on this dashboard?', owner:'Vidyadhar / Pen on Paper', blocks:false,
      proposal:'List only groups that have at least one store on this dashboard, the same way restricted users see only their groups.'},
     {q:'How often does Hendrick send an updated mapping, and who loads it?', owner:'PX / Engineering', blocks:false,
@@ -112,6 +123,7 @@ STORY({
     {version:'v1', date:'by 8 Dec 2026', change:'Group added as a third left-panel tab, a filter and a table column.', why:'First design of B1 from the Hendrick request.'},
     {version:'pilot', date:'13 Dec 2026', change:'Specified in the HTML pilot against the old prototype copy.', why:'Pilot of the prototype-as-spec process.'},
     {version:'1797174002-49b1', date:'13 Dec 2026', change:'Re-specified on the RockED-owned canvas: 5 steps, 10 scenarios, rules, 7 acceptance criteria. This canvas has no left-panel Group tab, so the story is the column, the filter and the Manage Data lock; the tab is an open question.'},
-    {version:'1797176345-2a6b', date:'13 Dec 2026', change:'Blocking questions answered; KPI cards follow filters (the earlier step said they did not); Unmapped added to the Group column and filter in the prototype.', why:'PM review of the walkthrough.', why:'Step 4 on the real requirement canvas.'}
+    {version:'1797176345-2a6b', date:'13 Dec 2026', change:'Blocking questions answered; KPI cards follow filters (the earlier step said they did not); Unmapped added to the Group column and filter in the prototype.', why:'PM review of the walkthrough.'},
+    {version:'review-gate', date:'13 Dec 2026', change:'rocked-prd-review: Needs revision. 1 blocker (how the mapping is loaded) and 3 majors (group names per account, past periods, scope of dashboard-level filters) added as blocking questions; 2 minor questions and 1 acceptance criterion added.', why:'Review gate before ready.', why:'Step 4 on the real requirement canvas.'}
   ]
 });
