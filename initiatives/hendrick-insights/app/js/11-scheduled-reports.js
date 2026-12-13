@@ -1,0 +1,36 @@
+/* ---------- reports ---------- */
+/* ---------- Reports › Scheduled Reports (matches production): Report Name · Report files · Schedule · Recipients · Next Run · Status · Sent History | Edit ---------- */
+const SCH_NOW=new Date(2026,11,7,9,0);
+const DAYN={Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6,Sun:0},DAYL={Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday',Sat:'Saturday',Sun:'Sunday'};
+const fmtD2=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const tm=([h,m])=>`${String((h+11)%12+1).padStart(2,'0')}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`;
+function schNext(r,from){if(!r.on&&!from)return null;const base=from||SCH_NOW;const [h,m]=r.time;let d;
+  if(r.freq==='w'){d=new Date(base);d.setHours(h,m,0,0);d.setDate(d.getDate()+(DAYN[r.day]-d.getDay()+7)%7);if(d<=base)d.setDate(d.getDate()+7)}
+  else{d=new Date(base.getFullYear(),base.getMonth(),+r.day,h,m);if(d<=base)d=new Date(base.getFullYear(),base.getMonth()+1,+r.day,h,m)}
+  return r.until&&d>r.until?null:d}
+const schTxt=r=>(r.freq==='w'?`Every ${DAYL[r.day]} at ${tm(r.time)}`:`Every month on day ${r.day} at ${tm(r.time)}`)+(r.until?`<small class="note" style="display:block">until ${fmtD2(r.until)}</small>`:'');
+const mkSched=o=>({id:(S.schSeq=(S.schSeq||0)+1),on:true,fmts:['xls'],rec:1,time:[19,0],freq:'w',day:'Mon',until:null,created:SCH_NOW,...o});
+S.scheds=[mkSched({n:'Dealer Engagement Report',rep:'Dealer Engagement',fmts:['xls','pdf'],created:new Date(2026,9,1)}),mkSched({n:'Dealer Engagement Report',rep:'Dealer Engagement',time:[20,0],on:false,created:new Date(2026,9,20)}),mkSched({n:'Dealer Engagement Report',rep:'Dealer Engagement',time:[19,30],on:false,created:new Date(2026,10,2)})];
+const fileIco=f=>`<svg width="15" height="18" viewBox="0 0 15 18" style="flex:none"><path d="M2 0h7.5L15 5.5V16a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z" fill="${f==='pdf'?'#E5484D':'#4CAF50'}"/><path d="M9.5 0v4a1.5 1.5 0 0 0 1.5 1.5h4" fill="${f==='pdf'?'#F7A1A3':'#A5D6A7'}"/><text x="7.5" y="14" font-size="4.6" font-weight="800" fill="#fff" text-anchor="middle" font-family="Arial">${f==='pdf'?'PDF':'XLS'}</text></svg>`;
+function schView(){const q=(S.schQ||'').toLowerCase(),d=S.schSort||1;
+  const L=S.scheds.filter(r=>!q||(r.n+' '+r.rep).toLowerCase().includes(q)).slice().sort((a,b)=>{const x=schNext(a),y=schNext(b);if(!x&&!y)return 0;if(!x)return 1;if(!y)return -1;return (x-y)*d});
+  const body=L.map(r=>{const nx=schNext(r);return `<tr><td style="white-space:nowrap">${ic('bars','width:16px;color:var(--ink2);margin-right:8px')}${esc(r.n)}</td>
+    <td>${r.fmts.map(f=>`<div style="display:flex;align-items:center;gap:8px;margin:4px 0">${fileIco(f)}<a data-act="toast" data-v="Downloads are disabled in the prototype" style="text-decoration:underline">${esc(r.rep)}</a></div>`).join('')}</td>
+    <td style="white-space:nowrap">${schTxt(r)}</td><td style="white-space:nowrap">${ic('users','width:16px;color:var(--ink2);margin-right:6px')}${r.rec}</td>
+    <td style="white-space:nowrap">${nx?`${fmtD2(nx)} | ${tm([nx.getHours(),nx.getMinutes()])}`:'-'}</td>
+    <td><button class="sw ${r.on?'on':''}" data-act="schToggle" data-v="${r.id}" aria-label="Turn this schedule ${r.on?'off':'on'}"></button></td>
+    <td style="white-space:nowrap"><a data-act="schHist" data-v="${r.id}">Sent History</a><span style="display:inline-block;width:1px;height:18px;background:var(--bd);margin:0 12px;vertical-align:middle"></span><a data-act="schEdit" data-v="${r.id}">Edit</a></td></tr>`}).join('');
+  return `<div class="srch" style="background:#fff;border:1px solid var(--bd);width:360px;max-width:100%;margin-bottom:16px">${ic('srch')}<input data-in="schQ" placeholder="Search Report" value="${esc(S.schQ||'')}"></div>
+   <div class="card" style="overflow:hidden">${L.length?tbl(`<th>Report Name</th><th>Report</th><th>Schedule</th><th>Recipients</th><th class="s" data-act="schSort">Next Run <span style="color:var(--p);font-size:15px">${d>0?'↑':'↓'}</span></th><th>Status</th><th>Action</th>`,body)+
+    `<div class="tf"><span>Rows per page: &nbsp;10 ▾</span><span>1–${L.length} of ${L.length}</span><span class="pg">${ic('back','width:16px')}${ic('right','width:16px')}</span></div>`:
+    `<div class="empty" style="padding:80px 20px"><b>${q?'No reports match your search':'No scheduled reports'}</b>${q?'Try another name':'Your schedules will appear here'}</div>`}</div>`}
+function schHistory(r){const sent=[];if(r.created<SCH_NOW){let d=schNext({...r,on:true,until:null},r.created);while(d&&d<SCH_NOW&&sent.length<50){sent.push(d);d=schNext({...r,on:true,until:null},d)}}
+  const L=sent.reverse().slice(0,8);
+  modal(`Sent History`,`<p class="note" style="margin-top:0">${esc(r.n)} · ${schTxt(r).replace(/<[^>]+>/g,' ')}</p>${L.length?tbl('<th>Sent On</th><th>Recipients</th><th>Files</th><th>Status</th>',L.map((d,i)=>`<tr><td style="white-space:nowrap">${fmtD2(d)} | ${tm([d.getHours(),d.getMinutes()])}</td><td>${r.rec}</td><td>${r.fmts.map(f=>f.toUpperCase()).join(', ')}</td><td><span class="badge ${i===2&&!r.on?'b-grey':'b-good'}">Delivered</span></td></tr>`).join('')):'<div class="empty" style="padding:30px"><b>Nothing sent yet</b>The first report goes out on the next run.</div>'}`)}
+function reports(){const L=S.rTab==='one'?S.exports:S.scheds;
+  const tabsH=`<div style="background:#fff;border-bottom:1px solid var(--bd)"><div class="tabs" style="padding:0 18px;border:0">${[['ca','Content Analytics'],['one','One Time Exports'],['sch','Scheduled Reports']].map(([k,l])=>`<button class="tab ${S.rTab===k?'on':''}" data-act="rtab" data-v="${k}">${l}</button>`).join('')}</div></div>`;
+  if(S.rTab==='ca')return hdr('Reports &amp; Analytics',{search:false,refresh:1})+tabsH+`<div class="band">${caView()}</div>`;
+  if(S.rTab==='sch')return hdr('Reports &amp; Analytics',{search:false,refresh:1})+tabsH+`<div class="band">${schView()}</div>`;
+  return hdr('Reports &amp; Analytics',{search:false,refresh:1})+`<div style="background:#fff">${`<div class="tabs" style="padding:0 18px">${[['ca','Content Analytics'],['one','One Time Exports'],['sch','Scheduled Reports']].map(([k,l])=>`<button class="tab ${S.rTab===k?'on':''}" data-act="rtab" data-v="${k}">${l}</button>`).join('')}</div>`}</div>
+  <div class="band">${L.length?`<div class="card" style="overflow:hidden">${S.rTab==='one'?tbl('<th>Report</th><th>Dashboard</th><th>Period</th><th>Requested</th><th>Status</th><th></th>',L.map(r=>`<tr><td><b>${esc(r.n)}</b></td><td>${esc(r.d)}</td><td>${esc(r.p)}</td><td>${r.t}</td><td><span class="badge b-good">Ready</span></td><td><a data-act="toast" data-v="Downloads are disabled in the prototype">Download</a></td></tr>`).join('')):tbl('<th>Report</th><th>Frequency</th><th>Dashboard</th><th>Created</th><th></th>',L.map((r,k)=>`<tr><td><b>${esc(r.n)}</b></td><td>${esc(r.f)}</td><td>${esc(r.d)}</td><td>${r.t}</td><td><a data-act="unsched" data-v="${k}" style="color:var(--red)">Delete</a></td></tr>`).join(''))}</div>`:
+  `<div class="empty" style="padding-top:110px"><svg width="64" height="64" viewBox="0 0 24 24" fill="#EAECF0" stroke="#D0D5DD"><path d="M6 3h8l4 4v14H6z"/></svg><b>${S.rTab==='one'?'No exports yet':'No scheduled reports'}</b>${S.rTab==='one'?'Your downloads will appear here':'Your schedules will appear here'}</div>`}</div>`}
