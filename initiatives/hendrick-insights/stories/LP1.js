@@ -19,12 +19,23 @@ STORY({
  "scenarios": [],
  "rules": [],
  "acceptance": [],
- "questions": [],
+ "questions": [
+  {
+   "q": "The Learning Paths content type doesn't exist in the app yet; the PM is designing it. What it contains, how completion is counted and how it's assigned must be settled before LP1 can be ready.",
+   "owner": "Vidyadhar",
+   "blocks": true
+  }
+ ],
  "why": [
   {
    "date": "Nov 2026",
    "source": "Hendrick · RockED Insights Dev Requests; Pen on Paper design rounds",
    "note": "The design adds Learning Paths (a set of certifications toward one goal) wherever content types are listed."
+  },
+  {
+   "date": "13 Dec 2026",
+   "source": "PM (Vidyadhar), 13 Dec 2026",
+   "note": "Planned content type, in design by the PM (13 Dec 2026). Insights support ships with or after the app type."
   }
  ],
  "history": [
@@ -32,7 +43,7 @@ STORY({
    "version": "1797168034-2ef3",
    "date": "2026-12-13",
    "change": "Candidate story from the slice",
-   "why": "Slice 2026-12-13"
+   "why": "Slice 2026-12-13, updated with the PM's calls"
   }
  ]
 });

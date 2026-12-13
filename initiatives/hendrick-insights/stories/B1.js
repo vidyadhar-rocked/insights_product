@@ -33,7 +33,7 @@ STORY({
    "version": "1797168034-2ef3",
    "date": "2026-12-13",
    "change": "Candidate story from the slice",
-   "why": "Slice 2026-12-13"
+   "why": "Slice 2026-12-13, updated with the PM's calls"
   }
  ]
 });

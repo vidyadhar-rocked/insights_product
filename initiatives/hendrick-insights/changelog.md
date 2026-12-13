@@ -5,6 +5,7 @@ Newest first. One entry per saved version: what changed, why, and the canvas ver
 ## Slice · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797168034-2ef3
 - **What:** Sliced v1 against baseline prod-2026-12-13: 44 changes → 21 candidate stories (status design), 1 change waiting on the PM, 13 drift items, 1 rendering bug. See `slice-report.md`.
 - **Why:** The design round has settled enough to break it into stories for spec and Jira.
+- **Updated the same day with the PM's calls:** 45 changes → 22 stories (new AS4, auto-assign to learners who join later, not yet in the canvas). Settings stays as the A2 placeholder. Recurring assignments are on hold. Hendrick shows 8 dashboard columns, so that is a baseline fix, not drift.
 - **Canvas changed:** no
 
 ## v1 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797168034-2ef3

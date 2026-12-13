@@ -3,7 +3,7 @@
 Run 13 Dec 2026. Requirement canvas `UCUHcKoc4d69BTx2mgZvT9` at version `1797168034-2ef3` compared with baseline `prod-2026-12-13` (canvas `5NPixtpJpBxnoLd3Mfwgdr`, version `1797170091-8b04`).
 The comparison covers what a user sees. Code and UI-string differences were only used to find the changes, and every change was confirmed on a screenshot of the canvas.
 
-**Result:** 44 changes. 43 are grouped into 21 candidate stories, and 1 needs your call. Separately, 13 places where the requirement canvas is behind production (drift), 1 rendering bug and 2 baseline questions.
+**Result:** 45 changes. 44 are grouped into 22 candidate stories; 1 is a parked placeholder. Separately, 12 places where the requirement canvas is behind production (drift) and 1 rendering bug. Updated the same day with the PM's calls.
 
 **The rule for engineers:** anything no story mentions stays as production has it. Drift items below are not removals.
 
@@ -19,25 +19,28 @@ The comparison covers what a user sees. Code and UI-string differences were only
 | 6 | AS1 | Assign drawer: four steps with Review & Confirm | C1–C6 (assign drawer) | E1 | M |
 | 7 | AS2 | Mark an assignment as required | C1–C6 (assign drawer) | AS1 | S |
 | 8 | AS3 | Notify learners and send reminders until they complete | C3 (reminders) | AS1 | M |
-| 9 | TR1 | Assign & Track › Content: filter panel, Assigned by and search | E1 (rename Content Library), Training (assign + track) | E1 | M |
-| 10 | E2 | Journeys: explain that partner and category don't apply | E2 (Journeys filter bug) | TR1 | S |
-| 11 | LP1 | Learning Paths as an assignable content type | (no request ID: design addition) | TR1, TX1 | M |
-| 12 | TR2 | Assign & Track › People: one row per person | Training (assign + track) | E1 | L |
-| 13 | TR3 | Assign content to selected people | Training (assign + track) | TR2, AS1 | M |
-| 14 | TR4 | Learner's training: All Training and Assigned Training | Training (assign + track) | AS1, LP1, TX1 | M |
-| 15 | G2.1 | Bookmark content from anywhere | G2 (bookmarks) | E1 | S |
-| 16 | G2.2 | Assign & Track › Bookmarks: list, filter and tag | G2 (bookmarks) | G2.1 | M |
-| 17 | G2.3 | Assign from Bookmarks | G2 (bookmarks) | G2.2, AS1 | S |
-| 18 | F1 | Reports & Analytics › Content Analytics | F1 (content analytics), E1 (rename Content Library) | B1, TX1 | L |
-| 19 | F1.1 | Schedule and export Content Analytics | F1 (content analytics) | F1 | M |
-| 20 | F3 | Content item stats page | F3 (item stats) | F1 | L |
-| 21 | F2 | Content Consumption tab on a dealership | F2 (rooftop content view) | F1 | S |
+| 9 | AS4 | Auto-assign to learners who join later | C5 (auto-assign new learners) | AS1 | M |
+| 10 | TR1 | Assign & Track › Content: filter panel, Assigned by and search | E1 (rename Content Library), Training (assign + track) | E1 | M |
+| 11 | E2 | Journeys: explain that partner and category don't apply | E2 (Journeys filter bug) | TR1 | S |
+| 12 | LP1 | Learning Paths as an assignable content type | (no request ID: design addition) | TR1, TX1 | M |
+| 13 | TR2 | Assign & Track › People: one row per person | Training (assign + track) | E1 | L |
+| 14 | TR3 | Assign content to selected people | Training (assign + track) | TR2, AS1 | M |
+| 15 | TR4 | Learner's training: All Training and Assigned Training | Training (assign + track) | AS1, LP1, TX1 | M |
+| 16 | G2.1 | Bookmark content from anywhere | G2 (bookmarks) | E1 | S |
+| 17 | G2.2 | Assign & Track › Bookmarks: list, filter and tag | G2 (bookmarks) | G2.1 | M |
+| 18 | G2.3 | Assign from Bookmarks | G2 (bookmarks) | G2.2, AS1 | S |
+| 19 | F1 | Reports & Analytics › Content Analytics | F1 (content analytics), E1 (rename Content Library) | B1, TX1 | L |
+| 20 | F1.1 | Schedule and export Content Analytics | F1 (content analytics) | F1 | M |
+| 21 | F3 | Content item stats page | F3 (item stats) | F1 | L |
+| 22 | F2 | Content Consumption tab on a dealership | F2 (rooftop content view) | F1 | S |
 
 Size is a first guess for grooming: S ≈ under 3 days, M ≈ a sprint, L ≈ more than a sprint (it may need splitting again during spec).
 
 ## Dependencies worth knowing
 
-- **AS1 is the hub of the assign work.** AS2, AS3, TR3, TR4 and G2.3 all build on its steps.
+- **AS1 is the hub of the assign work.** AS2, AS3, AS4, TR3, TR4 and G2.3 all build on its steps.
+- **AS4 isn't in the canvas yet.** It's in scope, but Pen on Paper needs to design it before it can be specified.
+- **LP1 waits for the app.** Learning Paths is a planned content type, still in design.
 - **F1 needs B1**, because Content Analytics filters by group, and **F2 and F3 reuse F1's definitions** (unique users, completions, time learned).
 - **TX1 goes early.** The new names show up in TR4, LP1 and F1, so renaming first avoids reworking them.
 - **G2.1 doesn't need G2.2.** Bookmarking can ship before the Bookmarks tab, but then bookmarks have nowhere to show. Ship them together unless the tab slips.
@@ -100,6 +103,7 @@ Size is a first guess for grooming: S ≈ under 3 days, M ≈ a sprint, L ≈ mo
 27. Notify learners when assigned (push and email), on by default; off assigns quietly (AS3)
 28. Reminders: repeating (None, Weekly, Monthly) until complete or due date passes; due-soon reminder 3 days before the due date, only with a due date (AS3)
 29. Preview Selection link with a running count at the bottom of every step (AS1)
+45. Assignments made to dealerships, departments or roles also reach people who join them later (AS4; not in the canvas yet)
 
 **Bookmarks**
 
@@ -129,17 +133,20 @@ Size is a first guess for grooming: S ≈ under 3 days, M ≈ a sprint, L ≈ mo
 
 **Shell**
 
-44. Settings item in the sidebar, disabled, tooltip "Settings (admin only)" (needs your call)
+44. Settings item in the sidebar, disabled, tooltip "Settings (admin only)" (parked: A2 admin tiers)
 
-## Needs your call
+## Decisions (PM, 13 Dec 2026)
 
-1. **Change 44, Settings in the sidebar** (disabled, "admin only"). Is it a placeholder for A2 (admin tiers), which is parked? If so, leave it out of this initiative and ask the designers to remove it, or it will read as a requirement.
-2. **F1.1, Schedule and Export on Content Analytics.** I split it from F1 because it adds a report type to Scheduled Reports. Keep it separate, or fold it back into F1?
-3. **LP1, Learning Paths.** The canvas treats it as a real content type ("a set of certifications toward one goal") that can be assigned. Does the app have it, or is it planned? If neither, it needs a product decision before it can be ready.
-4. **TX1, AI Role Plays and Quizzes.** This settles the open questions "are roleplays = AI Exercises?" and E3 (quizzes) by renaming. Confirm that's the intent, and that Quizzes = production's Challenge.
-5. **E2 changed meaning.** The request was to make Journeys respect the Partner and Category filters. The canvas instead shows all journeys with a note that they aren't grouped that way. Confirm this is the agreed fix.
-6. **Dropped since the 8 Dec design** (no screen in this canvas, though some data is left in its code): recurring assignments and auto-assign for new learners (C5), relative due dates ("time from assignment"), the completion report email, bookmark folders and learning-path folders, and the Last Active column on People. Confirm they're out of this initiative and not just missing from this copy.
-7. **C8 (unassign)** is agreed in principle but not in the canvas, so it is not in this slice.
+1. **Settings in the sidebar** stays greyed out as the placeholder for A2 (admin tiers, parked). It isn't a story in this initiative and gets no ticket.
+2. **F1.1** stays separate from F1: scheduling and exporting are independent of the Content Analytics screen.
+3. **LP1 (Learning Paths)** is a planned content type that the PM is designing for the app. LP1 stays in the initiative, blocked until the app's content type is defined.
+4. **TX1** is the fix for E3: AI Role Plays = production's AI Exercises, Quizzes = production's Challenge.
+5. **E2** is agreed with Hendrick: partner and category don't make sense for journeys, so those filters are left out for them.
+6. **Recurring assignments** are on hold. That needs a bigger discussion and is out of this initiative.
+7. **Auto-assign to learners who join later (C5)** is in scope. New story AS4. It isn't in the canvas yet, and the canvas's Review & Confirm currently says people who join later are not included, so Pen on Paper needs to add it.
+8. **Dashboard columns:** Hendrick - VP shows 8 columns, not RockED Internal's 19. The baseline gets a Hendrick override, including Hendrick's Manage Data dropdown. The requirement canvas (8 + Group) is right, so this is no longer drift.
+
+Still out of this initiative: relative due dates, the completion report email, bookmark folders, Last Active on People, and C8 (unassign, not in the canvas).
 
 ## Requirement canvas behind production (drift)
 
@@ -155,19 +162,18 @@ These exist in production and in the baseline but not in the requirement canvas.
 8. Upload Excel to Assign is a toast, not production's drawer (User Identifier, Course Identifier).
 9. One Time Exports: no Generated On, Resend, search or filters.
 10. Scheduled Reports: no "Available after first run" or greyed Sent History.
-11. Usage Dashboard: 9 columns (8 + Group) against the baseline's 19. See baseline question 1 before treating this as drift.
-12. Dates on the Booster cards are the 7 Dec period, not 13 Dec.
-13. CoPilot panel content differs slightly from production.
+11. Dates on the Booster cards are the 7 Dec period, not 13 Dec.
+12. CoPilot panel content differs slightly from production.
 
 ## Rendering bug in the requirement canvas
 
 The text `{{ x.s }}` shows next to every KPI value (Usage Dashboard, Content Analytics, item stats). It looks like an empty sub-label that isn't rendered. Pen on Paper should fix it. It is not a requirement.
 
-## Baseline questions
+## Baseline follow-ups
 
-1. **Columns on Hendrick - VP.** The baseline shows 19 columns because the walk was on RockED Internal. The 7 Dec inventory says Hendrick - VP shows 8. If that's right, the baseline needs a Hendrick override (8 columns), and drift item 11 goes away.
-2. **Content Library select mode.** Production's "Assign Content" button switches on checkboxes. Change 17 replaces that with always-on checkboxes. I've treated it as a design change in TR1. Tell me if production already works this way.
+1. **Hendrick columns:** set the baseline's Dealerships table to Hendrick's 8 columns and copy Hendrick's Manage Data dropdown (pending a read-only look at the Hendrick - VP Dashboard, or a screenshot from the PM).
+2. **Content Library select mode.** Production's "Assign Content" button switches on checkboxes. Change 17 replaces that with always-on checkboxes. I've treated it as a design change in TR1.
 
 ## Coverage check
 
-Every change maps to exactly one story, except change 44, which waits for your call. Re-run this check after each design round. A change without a story means either an untracked decision or a missing story.
+Every change maps to exactly one story, except change 44, which is a parked placeholder. Re-run this check after each design round. A change without a story means either an untracked decision or a missing story.
