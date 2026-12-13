@@ -2,6 +2,11 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v2 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797173419-aa08
+- **What:** Review & Confirm in the assign drawer now states the auto-assign rule: on for people who join later and match the selection (until the due date, if there is one); for specific users, people who join later are not added. Two interim versions (1797173345-5817, 1797173370-8277) edited unused code and were reverted.
+- **Why:** AS4 (C5, auto-assign) is in scope per the PM, and the canvas said the opposite. The PM asked only for the rule to be stated, not a new control.
+- **Snapshot:** no
+
 ## Slice · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797168034-2ef3
 - **What:** Sliced v1 against baseline prod-2026-12-13: 44 changes → 21 candidate stories (status design), 1 change waiting on the PM, 13 drift items, 1 rendering bug. See `slice-report.md`.
 - **Why:** The design round has settled enough to break it into stories for spec and Jira.

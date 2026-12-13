@@ -39,7 +39,7 @@ Size is a first guess for grooming: S ≈ under 3 days, M ≈ a sprint, L ≈ mo
 ## Dependencies worth knowing
 
 - **AS1 is the hub of the assign work.** AS2, AS3, AS4, TR3, TR4 and G2.3 all build on its steps.
-- **AS4 isn't in the canvas yet.** It's in scope, but Pen on Paper needs to design it before it can be specified.
+- **AS4 is a rule more than a screen.** The canvas only states it on Review & Confirm; the behaviour lives in the story's rules.
 - **LP1 waits for the app.** Learning Paths is a planned content type, still in design.
 - **F1 needs B1**, because Content Analytics filters by group, and **F2 and F3 reuse F1's definitions** (unique users, completions, time learned).
 - **TX1 goes early.** The new names show up in TR4, LP1 and F1, so renaming first avoids reworking them.
@@ -103,7 +103,7 @@ Size is a first guess for grooming: S ≈ under 3 days, M ≈ a sprint, L ≈ mo
 27. Notify learners when assigned (push and email), on by default; off assigns quietly (AS3)
 28. Reminders: repeating (None, Weekly, Monthly) until complete or due date passes; due-soon reminder 3 days before the due date, only with a due date (AS3)
 29. Preview Selection link with a running count at the bottom of every step (AS1)
-45. Assignments made to dealerships, departments or roles also reach people who join them later (AS4; not in the canvas yet)
+45. Review & Confirm says auto-assign is on for people who join later and match the selection, until the due date; not for specific users (AS4; added 13 Dec, canvas 1797173419-aa08)
 
 **Bookmarks**
 
@@ -143,7 +143,7 @@ Size is a first guess for grooming: S ≈ under 3 days, M ≈ a sprint, L ≈ mo
 4. **TX1** is the fix for E3: AI Role Plays = production's AI Exercises, Quizzes = production's Challenge.
 5. **E2** is agreed with Hendrick: partner and category don't make sense for journeys, so those filters are left out for them.
 6. **Recurring assignments** are on hold. That needs a bigger discussion and is out of this initiative.
-7. **Auto-assign to learners who join later (C5)** is in scope. New story AS4. It isn't in the canvas yet, and the canvas's Review & Confirm currently says people who join later are not included, so Pen on Paper needs to add it.
+7. **Auto-assign to learners who join later (C5)** is in scope as AS4: always on, for selections (not specific users), and not after the due date. Review & Confirm now says so (canvas 1797173419-aa08).
 8. **Dashboard columns:** Hendrick - VP shows 8 columns, not RockED Internal's 19. The baseline gets a Hendrick override, including Hendrick's Manage Data dropdown. The requirement canvas (8 + Group) is right, so this is no longer drift.
 
 Still out of this initiative: relative due dates, the completion report email, bookmark folders, Last Active on People, and C8 (unassign, not in the canvas).
