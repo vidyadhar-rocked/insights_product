@@ -46,10 +46,10 @@ with sync_playwright() as p:
                     pg.goto(base + '#' + link); pg.reload(); pg.wait_for_timeout(900)
                     t = pg.evaluate("StoryPlayer.lastTarget()")
                     if t['found'] is False: problems.append(f"{s['id']} scenario {link}: {t['selector']} not found")
-                    if shots and s['scenarios'] and 'story=B1' in link:
-                        pg.screenshot(path=str(shots / ('scenario-' + link.split('scenario=')[1] + '.png')))
+                    if shots and s['scenarios'] and link.startswith('story-b1--'):
+                        pg.screenshot(path=str(shots / ('scenario-' + link.split('--')[1] + '.png')))
         if shots:
-            pg.goto(base + '#overview?story=B1'); pg.wait_for_timeout(900)
+            pg.goto(base + '#story-b1'); pg.reload(); pg.wait_for_timeout(900)
             pg.screenshot(path=str(shots / 'story-B1.png'))
     b.close()
 srv.shutdown()

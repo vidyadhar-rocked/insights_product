@@ -7,7 +7,7 @@ The design record for RockED Insights. Prototypes here are the spec: engineering
 ```
 baseline/                  what production looks like today. Changed ONLY by a production sync.
 initiatives/<name>/        one requirement prototype per initiative, started from a baseline tag
-  index.html               opens Layer 1 (the full design). Add #<route>?story=<id> for Layer 2.
+  index.html               opens Layer 1 (the full design). Add #story-<id> for Layer 2.
   app/                     Layer 1: styles, one script per screen area, adapter.js
   stories/                 Layer 2 content: one file per story + manifest.js (build order)
   player/                  copy of the shared story player

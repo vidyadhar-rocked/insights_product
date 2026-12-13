@@ -25,7 +25,11 @@ Prefer a selector that won't change when the screen is restyled: `data-v`, `data
 
 ## Deep links
 
-- `index.html#overview?story=B1&step=2` opens step 3 of B1.
-- `index.html#overview?story=B1&scenario=unmapped` opens a scenario.
+A claude.ai artifact link only passes a plain `#name` into the page, so deep links are hash names:
 
-Jira tickets link to these.
+- `#story-b1` opens B1 at its first step.
+- `#story-b1--step-3` opens step 3.
+- `#story-b1--unmapped` opens a scenario.
+- `#story-g2-1` opens G2.1. Story IDs are lower-cased, and anything other than a letter or digit becomes `-`.
+
+Jira tickets link to `<artifact URL>#story-…`.

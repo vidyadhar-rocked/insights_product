@@ -3,7 +3,8 @@
 
    Reads:  window.STORY_FILES   list of story ids, from stories/manifest.js
            stories/<id>.js       each calls STORY({...}); format in player/STORY-FORMAT.md
-   Deep links (in the hash, after the route):  #overview?story=B1&step=2   #overview?story=B1&scenario=empty-group
+   Deep links are plain hash names, because a claude.ai artifact link passes nothing else into the page:
+     #story-b1   #story-b1--step-3   #story-b1--empty-group   #story-g2-1   (story id lower-cased, other characters → '-')
    Scenarios reload the page so data setups never stack. Steps never reload. */
 (()=>{
 const STATUS={design:['Design','#B54708','#FFFAEB'],ready:['Ready for dev','#175CD3','#EFF8FF'],shipped:['Shipped','#027A48','#ECFDF3']};
@@ -15,11 +16,13 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const chip=([l,c,bg])=>`<span class="sp-chip" style="color:${c};background:${bg}">${esc(l)}</span>`;
 const P=()=>window.PROTO;
 
-/* ---- deep-link params live in the hash after '?' ---- */
-function params(){const q=new URLSearchParams((location.hash.split('?')[1]||'')+'&'+location.search.slice(1));return Object.fromEntries(q)}
-function setParams(o,{reload=false}={}){const route=location.hash.slice(1).split('?')[0]||P().route();const q=new URLSearchParams();
-  Object.entries(o).forEach(([k,v])=>v!=null&&v!==''&&q.set(k,v));const h='#'+route+(q.toString()?'?'+q:'');
-  if(reload){location.hash=h;location.reload()}else history.replaceState(null,'',h)}
+/* ---- deep links ---- */
+const slug=id=>String(id).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const link=(id,rest)=>'story-'+slug(id)+(rest?'--'+rest:'');
+function parse(){const m=/^#story-([a-z0-9-]+?)(?:--([a-z0-9-]+))?$/i.exec(location.hash);if(!m)return null;
+  const s=stories.find(x=>slug(x.id)===m[1].toLowerCase());if(!s)return null;const r=m[2]||'';const st=/^step-(\d+)$/.exec(r);
+  return {id:s.id,st:st?Math.max(0,+st[1]-1):0,sc:st?null:(r||null)}}
+function jump(h){location.hash=h;location.reload()}
 
 /* ---- load story files ---- */
 function load(){const ids=window.STORY_FILES||[];let n=0;return new Promise(res=>{if(!ids.length)return res();
@@ -28,7 +31,8 @@ function load(){const ids=window.STORY_FILES||[];let n=0;return new Promise(res=
 /* ---- apply a step or scenario: route, state, clicks, then spotlight ---- */
 let lastTarget={selector:null,found:null};
 async function apply(x){const pr=P();
-  if(x.route&&x.route!==pr.route()){const q=location.hash.split('?')[1];location.hash=x.route+(q?'?'+q:'');await sleep(80)}
+  if(/^#story-/.test(location.hash))history.replaceState(null,'','#'+(x.route||pr.route()));
+  if(x.route&&x.route!==pr.route()){location.hash=x.route;await sleep(80)}
   pr.close();
   if(x.state)Object.entries(x.state).forEach(([k,v])=>{pr.state()[k]=JSON.parse(JSON.stringify(v))});
   pr.refresh();await sleep(60);
@@ -49,19 +53,19 @@ function mount(){root=document.createElement('div');root.id='sp-root';
   root.querySelector('#sp-launch').textContent=`Stories · ${stories.length}`;
   addEventListener('keydown',e=>{if(!document.body.classList.contains('sp-on')||!cur||tab!=='walk'||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
     if(e.key==='ArrowRight')act('next');if(e.key==='ArrowLeft')act('prev')})}
-function open(on){document.body.classList.toggle('sp-on',on);(P().dock||[]).forEach(sel=>document.querySelectorAll(sel).forEach(el=>el.style.right=on?'400px':''));if(!on){spot(null);setParams({})}}
+function open(on){document.body.classList.toggle('sp-on',on);(P().dock||[]).forEach(sel=>document.querySelectorAll(sel).forEach(el=>el.style.right=on?'400px':''));if(!on)spot(null)}
 function act(a,v){
   if(a==='open'){open(true);draw()}
   if(a==='close'){open(false);cur=null}
-  if(a==='list'){cur=null;scen=null;setParams({});spot(null);draw()}
+  if(a==='list'){cur=null;scen=null;spot(null);draw()}
   if(a==='story')pick(v)
   if(a==='tab'){tab=v;draw()}
-  if(a==='next'||a==='prev'||a==='step'){if(scen){scen=null;setParams({story:cur.id,step}, {reload:true});return}
-    const n=a==='step'?+v:step+(a==='next'?1:-1);if(n<0||n>=cur.steps.length)return;step=n;setParams({story:cur.id,step});draw();apply(cur.steps[step])}
-  if(a==='scen'){setParams({story:cur.id,scenario:v},{reload:true})}
-  if(a==='restart'){setParams({story:cur.id,step:0},{reload:true})}}
+  if(a==='next'||a==='prev'||a==='step'){if(scen){jump(link(cur.id));return}
+    const n=a==='step'?+v:step+(a==='next'?1:-1);if(n<0||n>=cur.steps.length)return;step=n;draw();apply(cur.steps[step])}
+  if(a==='scen')jump(link(cur.id,v));
+  if(a==='restart')jump(link(cur.id))}
 function pick(id,{st=0,sc=null}={}){cur=stories.find(s=>s.id===id);if(!cur)return draw();step=st;scen=sc?(cur.scenarios||[]).find(x=>x.id===sc):null;tab=scen?'scen':'walk';
-  setParams({story:id,...(scen?{scenario:scen.id}:{step})});draw();
+  draw();
   if(scen){const f=scen.setup&&P().setups[scen.setup];if(f)f();apply(scen)}else if(cur.steps?.length)apply(cur.steps[step]);else spot(null)}
 
 function draw(){const el=root.querySelector('#sp-panel');
@@ -86,12 +90,12 @@ function draw(){const el=root.querySelector('#sp-panel');
 
 /* ---- checks used by tools/check_prototype.py ---- */
 window.StoryPlayer={
-  stories,lastTarget:()=>lastTarget,
+  stories,link,lastTarget:()=>lastTarget,
   async audit(){const out=[];for(const s of stories){const issues=[];for(let i=0;i<(s.steps||[]).length;i++){await apply(s.steps[i]);if(lastTarget.found===false)issues.push(`step ${i+1} "${s.steps[i].title}": ${lastTarget.selector} not found`)}
     for(const x of s.scenarios||[])if(x.setup&&!P().setups[x.setup])issues.push(`scenario "${x.id}": setup "${x.setup}" missing from adapter`);
     if(s.status!=='design'&&(s.questions||[]).some(x=>!x.resolved&&x.blocks!==false))issues.push(`status is ${s.status} but blocking questions are open`);
-    out.push({id:s.id,steps:(s.steps||[]).length,scenarios:(s.scenarios||[]).length,issues,links:(s.scenarios||[]).map(x=>`${x.route||'overview'}?story=${s.id}&scenario=${x.id}`)})}
+    out.push({id:s.id,steps:(s.steps||[]).length,scenarios:(s.scenarios||[]).length,issues,links:[link(s.id),...(s.scenarios||[]).map(x=>link(s.id,x.id))]})}
     P().close();spot(null);return out}};
 
-load().then(()=>{mount();const p=params();if(p.story){open(true);pick(p.story,{st:+(p.step||0),sc:p.scenario})}});
+load().then(()=>{mount();const p=parse();if(p){open(true);pick(p.id,{st:p.st,sc:p.sc})}});
 })();
