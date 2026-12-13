@@ -1,0 +1,43 @@
+/* Story player (Layer 2). Scoped under #sp-root and .sp-on so it never restyles the prototype. */
+#sp-root{font:13px/1.45 Lato,system-ui,sans-serif;color:#10182B}
+#sp-launch{position:fixed;right:16px;bottom:16px;z-index:200;background:#622FEE;color:#fff;border:0;border-radius:20px;padding:9px 16px;font-weight:700;font-size:13px;box-shadow:0 6px 18px rgba(98,47,238,.35);cursor:pointer}
+body.sp-on #sp-launch{display:none}
+#sp-panel{position:fixed;top:0;right:0;bottom:0;width:400px;z-index:200;background:#fff;border-left:1px solid #EAECF0;box-shadow:-8px 0 24px rgba(16,24,40,.08);display:none;flex-direction:column}
+body.sp-on #sp-panel{display:flex}
+body.sp-on{padding-right:400px}
+#sp-spot{position:fixed;z-index:150;pointer-events:none;border:2px solid #622FEE;border-radius:8px;box-shadow:0 0 0 4px rgba(98,47,238,.18),0 0 0 9999px rgba(16,24,40,.28);display:none;transition:all .18s ease}
+#sp-root button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+.sp-hd{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;border-bottom:1px solid #EAECF0}
+.sp-hd>button{font-size:16px!important;color:#667085!important;padding:2px 4px!important}
+.sp-hd b{font-size:15px}
+.sp-grow{flex:1;min-width:0}
+.sp-mut{color:#667085;font-size:12px}
+.sp-id{display:inline-block;font-weight:800;font-size:11px;color:#622FEE;background:#F4F3FF;border:1px solid #EBE9FE;border-radius:4px;padding:1px 6px;margin-right:2px}
+.sp-chip{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.sp-sum{padding:12px 16px;border-bottom:1px solid #EAECF0;color:#344054}
+.sp-warn{margin-top:8px;background:#FEF3F2;color:#B42318;border-radius:6px;padding:6px 10px;font-weight:600;font-size:12px}
+.sp-tabs{display:flex;gap:2px;border-bottom:1px solid #EAECF0;padding:0 8px;overflow-x:auto}
+.sp-tabs button{padding:10px 8px!important;font-weight:600;color:#344054!important;border-bottom:2px solid transparent!important;white-space:nowrap;font-size:12px}
+.sp-tabs button.on{color:#622FEE!important;border-bottom-color:#622FEE!important}
+.sp-body{flex:1;overflow:auto;padding:8px 16px 20px}
+.sp-cap{font-size:11px;font-weight:700;color:#667085;letter-spacing:.04em;text-transform:uppercase;margin:14px 0 6px}
+.sp-row{display:flex!important;gap:10px;align-items:flex-start;width:100%;padding:10px!important;border-radius:8px;border:1px solid #EAECF0!important;margin-bottom:6px}
+.sp-row:hover,.sp-row.on{border-color:#622FEE!important;background:#F4F3FF!important}
+.sp-steps{list-style:none;margin:8px 0;padding:0;counter-reset:s}
+.sp-steps li{counter-increment:s;position:relative;padding-left:34px;margin-bottom:4px}
+.sp-steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:50%;border:1px solid #D0D5DD;display:grid;place-items:center;font-size:11px;font-weight:700;color:#344054;background:#fff}
+.sp-steps li.on::before{background:#622FEE;border-color:#622FEE;color:#fff}
+.sp-steps button{width:100%;padding:9px 10px!important;border-radius:8px}
+.sp-steps li.on button{background:#F4F3FF!important}
+.sp-txt{margin-top:4px;color:#344054;font-size:13px}
+.sp-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+.sp-nav button{border:1px solid #D0D5DD!important;border-radius:6px;padding:7px 12px!important;font-weight:600}
+.sp-nav button:disabled{opacity:.4;cursor:default}
+.sp-nav .sp-pri{background:#622FEE!important;border-color:#622FEE!important;color:#fff!important}
+.sp-list{margin:0;padding-left:18px}.sp-list li{margin:4px 0;color:#344054}
+.sp-ac{border:1px solid #EAECF0;border-radius:8px;padding:8px 10px;margin-bottom:6px;color:#344054}
+.sp-q{border:1px solid #EAECF0;border-radius:8px;padding:10px;margin:8px 0}
+.sp-hist{border-left:2px solid #EBE9FE;padding:4px 0 8px 10px;margin-bottom:4px}
+.sp-now{background:#F4F3FF;border:1px solid #EBE9FE;border-radius:8px;padding:10px;margin:10px 0}
+.sp-link{color:#622FEE!important;font-weight:700;margin-top:6px;padding:0!important}
+.sp-empty{padding:24px 6px;color:#667085;text-align:center}
