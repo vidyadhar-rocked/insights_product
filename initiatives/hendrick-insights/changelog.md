@@ -2,7 +2,7 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
-## v15 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ (this publish)
+## v15 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797184310-205f
 - **What:** OV1 (KPI info tooltips) is specified: 5 steps, 10 scenarios, 9 rules, 7 acceptance criteria. Its walkthrough is at `#play-Story-OV1`.
   - **Production check:** production already explains three KPI cards in click popovers, and its Total Learning Units icon opens the Learning Time definition.
   - **PM decisions:** use the design's hover tooltip, use production's wording with typos fixed, and give each card its own definition.
