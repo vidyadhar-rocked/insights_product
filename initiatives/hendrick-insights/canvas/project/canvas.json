@@ -21,6 +21,26 @@
       "w": 1440,
       "x": 0,
       "y": 0
+    },
+    "Story-E1.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "page": "stories",
+      "title": "E1 \u00b7 Rename the main navigation",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "Story-TX1.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "page": "stories",
+      "title": "TX1 \u00b7 Use the content type names AI Role Plays and Quizzes everywhere",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
     }
   },
   "createdOnFiles": {
@@ -34,7 +54,9 @@
   "notes": {},
   "order": [
     "Main.dc.html",
-    "Story-B1.dc.html"
+    "Story-B1.dc.html",
+    "Story-E1.dc.html",
+    "Story-TX1.dc.html"
   ],
   "pages": [
     {

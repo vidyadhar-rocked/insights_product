@@ -2,6 +2,15 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v7 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797180715-eb03
+- **What:** E1 (rename Content Library) and TX1 (quizzes: AI Role Plays and Quizzes names) specified, each with 5 steps and 10 scenarios; both reviewed and still `design`, with 2 blocking questions each. Added story artboards `Story-E1` (`#play-Story-E1`) and `Story-TX1` (`#play-Story-TX1`) on the Stories page. No screens changed.
+- **Found while specifying:**
+  - The sidebar now shows each section's name under its icon; production shows icons only. The slice listed only the new names, so this is now change 1a in E1.
+  - The canvas still says Booster Dashboard (Booster page title and breadcrumbs) and Dashboard (Dealership Insights breadcrumb). This is E1's open question 2.
+  - The learner drawer's AI Role Plays table changed more than the name: "No. of Times Attempted" became Attempts, "Last Completed On" became "Last Attempted On", and Last Activity was dropped from every chip. The slice didn't list these changes; they belong with TR4 when it is specified.
+- **Why:** Step 4 in build order: E1 and TX1 are first, and AS1, TR1, TR2, G2.1, TR4, LP1 and F1 build on their names.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v6 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797179761-8a58
 - **What:** B1 marked ready for dev and handed over as Jira RE-12843. The ticket links to the walkthrough (description and Web links); the story panel shows RE-12843 as a link back to the ticket (`jiraBase` in the adapter, new player version).
 - **Why:** PM, 13 Dec: tickets and walkthroughs must link both ways so engineers can move between them.
