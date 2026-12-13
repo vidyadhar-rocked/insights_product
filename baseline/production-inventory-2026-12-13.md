@@ -131,3 +131,11 @@ Config, Booster ops (admin only); global search and CoPilot (unchanged per the 7
   - LU per active user.
   - Guide, Journey, Capstones.
 - The baseline shows the icons but not the popovers (known gap).
+
+## Addendum: assign drawer (seen 14 Dec 2026, RockED Internal, read-only, nothing assigned)
+- **Preview Selection:** a panel docked above the buttons, with no dimming.
+  - **Header:** "Preview Selection" (purple, 14px, weight 500), then the summary ("1 Certification · 2 dealerships") and a ✕.
+  - **Then:** "1 Certification" as a heading, and a content card with a thumbnail, the name, "Certification ID: 45 • 4.79 Rating" and a ⋮ menu.
+  - **Then:** "2 Dealerships" as a heading, and dealership cards with the name, "Dealership Id: n", "n employees" and "Enabled" in green.
+  - **Across steps:** it stays open on step 2. No department or role chips were seen.
+- **Step 2:** after a department is picked, an "Apply to all" link appears under that dealership's Department picker.

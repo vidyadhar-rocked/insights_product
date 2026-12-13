@@ -2,6 +2,22 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v22 · 14 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797190798-aaef
+- **What:** The assign drawer's Preview Selection now matches production. Production was checked read-only on RockED Internal, and nothing was assigned.
+  - **Layout:** it is a panel docked above the buttons, with no dimming.
+  - **Header:** it reads like a link, followed by the running summary and a close icon.
+  - **Cards:** content cards read "<Type> ID: n • r Rating" and keep the ⋮ menu. Dealership cards show the name, "Dealership Id", employees and Enabled.
+  - **Removed:** the department and role chips, which production doesn't show.
+  - **Code:** the styles were copied into every story artboard, and two walkthrough presets were added (`who-pv`, `due-pv`).
+- **AS1:**
+  - Apply to All already exists in production, so it is no longer listed as a change.
+  - People who already have the content are reassigned with the new due date, as production does.
+  - Learners removed on Review are never auto-assigned later, because auto-assign only adds people who join after the assignment date.
+  - No questions are left open.
+- **Baseline:** still shows Preview Selection as a dialog (known gap); its look is now recorded here.
+- **Why:** PM, 14 Dec: bring the review bottom panel to parity with production, plus answers on reassignment and auto-assign.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v21 · 14 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797189983-7322
 - **What:** AS1's two blocking questions are answered:
   - The four extras found while specifying (Select Group, Apply to All, removing single learners, Assigned Successfully) are in AS1.

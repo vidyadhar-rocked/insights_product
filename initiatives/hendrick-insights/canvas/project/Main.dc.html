@@ -1051,6 +1051,18 @@ p.note.ipad,.ipad>p{margin-top:16px}
 .cpintro{cursor:pointer}
 .cpintro .cpiv{background:linear-gradient(135deg,#2C2F7A,#101323);color:#fff;height:180px;display:grid;place-items:center;border-radius:8px;font-size:22px;font-weight:700}
 .kpi .tipi{cursor:pointer}
+
+/* Preview Selection: parity with production (14 Dec 2026): docked panel, no dimming, link-style header with summary */
+.drw>.db>.pvsheet.pvprod{border-radius:0;box-shadow:none;border-top:1px solid #EAECF0;padding:0 24px 16px;animation:none}
+.pvsheet.pvprod .pvhd{margin:0 -24px 8px;padding:12px 24px;border-bottom:1px solid #EAECF0;gap:8px;align-items:center}
+.pvsheet.pvprod .pvt2{color:#622FEE;font-size:14px;font-weight:500}
+.pvsheet.pvprod .pvsum{font-size:12px;color:#667085}
+.pvsheet.pvprod .pvhc .chd{font-size:14px;font-weight:700;margin:8px 0 0}
+.pvsheet.pvprod .pvc,.pvsheet.pvprod .pvd{padding:10px 12px;border-radius:6px;box-shadow:0 1px 2px rgba(16,24,40,.06)}
+.pvsheet.pvprod .pvc .chd,.pvsheet.pvprod .pvd .chd{font-size:13px;font-weight:600;margin-bottom:2px}
+.pvsheet.pvprod .pvc .note,.pvsheet.pvprod .pvd .note{font-size:11px;margin-top:1px}
+.pvsheet.pvprod .pvd .en{font-size:12px;font-weight:500;color:#027A48;align-self:flex-end}
+.pvsheet.pvprod .pvg{grid-template-columns:repeat(3,minmax(0,300px))}
 </style>
 </helmet>
 <div class="app">
@@ -1769,7 +1781,7 @@ function afPrevKids_old() { const a = S.af; const who = a.who === 'roles' ? afKe
   return [{ kv: [{ k: `${a.items.length} content item${a.items.length === 1 ? '' : 's'}`, v: a.items.map(x => ({ t: x.n })) }, { k: a.who === 'roles' ? 'Dealerships and roles' : a.who === 'users' ? 'Users' : 'Partner job roles', v: who.length ? who : [{ t: 'Nothing selected yet' }] }] }]; }
 function afPrevKids() { const a = S.af, st = a.step, out = [];
   const cardC = x => { let ct = null, c = null; for (const [k, arr] of Object.entries(CONTENT)) { const f = arr.find(y => y.n === x.n); if (f) { ct = k; c = f; break; } }
-    const code = c && ct === 'Certifications' ? `CC${3900 + c.id} - ` : ''; return { c: 'pvc', av: ' ', avc: 'thumb ' + (THC[ct] || THC[x.t + 's'] || ''), h: code + x.n, hplain: 1, lines: [{ t: `${c ? c.r : 4.5} Rating • ${200 + hh(x.n) % 400} Users Completed`, c: 'note' }], right: '⋮', rc: 'pvk' }; };
+    /* parity with production's Preview Selection (14 Dec 2026) */ return { c: 'pvc', av: ' ', avc: 'thumb ' + (THC[ct] || THC[x.t + 's'] || ''), h: x.n, hplain: 1, lines: [{ t: `${x.t} ID: ${c ? c.id : hh(x.n) % 900} • ${c ? c.r : 4.5} Rating`, c: 'note' }], right: '⋮', rc: 'pvk' }; };
   const tl = it => { const ts = [...new Set(it.map(x => x.t))]; if (ts.length !== 1) return `${it.length} Content Items`; const t = ts[0]; return `${it.length} ${it.length === 1 ? t : t === 'Story' ? 'Stories' : t + 's'}`; };
   const showContent = () => { out.push(KH(tl(a.items), 'pvh'), a.items.length ? KC(a.items.map(cardC), 'pvg') : KE('No content selected yet')); };
   if (a.mode === 'people') { const ps = [...a.users].map(byKey); out.push(KH(`${ps.length} ${ps.length === 1 ? 'Person' : 'People'}`, 'pvh'), KC(ps.map(q => ({ c: 'pvd', av: q.name.split(' ').map(w => w[0]).join(''), avc: 'uav', h: q.name, hplain: 1, lines: [{ t: q.role, c: 'note' }, { t: q.store, c: 'note' }] })), 'pvg')); if (st >= 1) showContent(); return out; }
@@ -1778,8 +1790,8 @@ function afPrevKids() { const a = S.af, st = a.step, out = [];
     const chipsFor = (name, key) => { if (!tags) return []; if (a.who === 'roles') { const p = afPer(a, key); const dp = ADEPTS.filter(x => p.deps.has(x)); return [{ t: `${dp.length} Dept${dp.length === 1 ? '' : 's'}. selected`, tip: dp.join('\n') || 'None' }, { t: `${p.roles.size} Role${p.roles.size === 1 ? '' : 's'} selected`, tip: [...p.roles].join('\n') || 'None' }]; }
       if (a.who === 'users') { const us = [...a.users].map(byKey).filter(q => key === '*' || q.store === name); return [{ t: `${us.length} User${us.length === 1 ? '' : 's'} selected`, tip: us.map(q => q.name).join('\n') || 'None' }]; }
       return [{ t: `${a.pjr.size} Job Role${a.pjr.size === 1 ? '' : 's'} selected`, tip: [...a.pjr].join('\n') || 'None' }]; };
-    const cards = a.all ? [{ c: 'pvd', h: 'All accessible dealerships', hplain: 1, lines: [{ t: `${ACC_N} dealerships`, c: 'note' }, { t: '10,612 employees', c: 'note' }], right: 'Enabled', rc: 'en', chips: chipsFor('*', '*') }]
-      : afStores(a).map(d => ({ c: 'pvd', h: d.name, hplain: 1, lines: [{ t: 'Dealership ID: ' + d.id, c: 'note' }, { t: d.en + ' employees', c: 'note' }], right: 'Enabled', rc: 'en', chips: chipsFor(d.name, d.name) }));
+    const cards = a.all ? [{ c: 'pvd', h: 'All accessible dealerships', hplain: 1, lines: [{ t: `${ACC_N} dealerships`, c: 'note' }, { t: '10,612 employees', c: 'note' }], right: 'Enabled', rc: 'en' }]
+      : afStores(a).map(d => ({ c: 'pvd', h: d.name, hplain: 1, lines: [{ t: 'Dealership Id: ' + d.id, c: 'note' }, { t: d.en + ' employees', c: 'note' }], right: 'Enabled', rc: 'en' }));
     out.push(KH(`${a.all ? ACC_N : cards.length} Dealership${(a.all ? ACC_N : cards.length) === 1 ? '' : 's'}`, 'pvh'), cards.length ? KC(cards, 'pvg') : KE('No dealerships selected yet'));
   }
   return out; }
@@ -1878,7 +1890,7 @@ function assignDrawer() {
   const title = a.mode === 'folder' ? (a.fedit ? 'Edit Bookmark Folder' : 'Create Bookmark Folder') : 'Assign';
   const lastL = a.mode === 'folder' ? (a.fedit ? 'Save Folder' : 'Create Folder') : 'Assign';
   const footer = KI((last || a.pv ? [] : [LK(a.pv ? 'Hide Preview' : 'Preview Selection', () => { a.pv = !a.pv; }, 'b6'), TX(afPreview(), 'note'), { txt: ' ', cls: 'brk' }]).concat(st ? [B('Back', () => { closePop(); a.pv = false; a.step--; }, 'btn')] : [], [SPC, B('Cancel', () => closeDrawer(), 'btn'), last ? B(lastL, () => afGo(), 'btn pri', { dis: !valid }) : B(st === K.length - 2 ? 'Review' : 'Next', () => { closePop(); a.pv = false; a.step++; }, 'btn pri', { dis: !valid })]), 'row afoot', 'dfk');
-  let pvk = null; if (a.pv && !last) { const cs = []; afPrevKids().forEach(x => { if (x.cards) cs.push(...x.cards); else if (x.h) cs.push({ c: 'pvhc', h: x.h, hplain: 1 }); else if (x.empty) cs.push({ c: 'pvhc pve', lines: [{ t: x.empty, c: 'note' }] }); }); pvk = { cls: 'pvsheet', items: [TX('Preview Selection', 'pvt'), SPC, B('', () => { a.pv = false; }, 'xb', { ico: P.x, aria: 'Close preview' })], icls: 'row pvhd', cards: cs, gc: 'pvg' }; }
+  let pvk = null; if (a.pv && !last) { const cs = []; afPrevKids().forEach(x => { if (x.cards) cs.push(...x.cards); else if (x.h) cs.push({ c: 'pvhc', h: x.h, hplain: 1 }); else if (x.empty) cs.push({ c: 'pvhc pve', lines: [{ t: x.empty, c: 'note' }] }); }); pvk = { cls: 'pvsheet pvprod', items: [TX('Preview Selection', 'pvt2'), TX(afPreview(), 'note pvsum'), SPC, B('', () => { a.pv = false; }, 'xb', { ico: P.x, aria: 'Close preview' })], icls: 'row pvhd', cards: cs, gc: 'pvg' }; }
   return { title, sub, kids: (K.length > 1 ? [{ ...steps, cls: 'dbk stpband' }] : []).concat(body.map(x => ({ ...x, cls: (x.cls || '') + ' dbk' })), pvk ? [pvk] : [], [footer]) };
 }
 function afTo(a) { const U = () => [...a.users].map(k => { const q = byKey(k); return { name: q.name, store: q.store, role: q.role }; });
@@ -2269,6 +2281,8 @@ function __spAssign(p) {
   if (p === 'to-non') { a.dtab = 'non'; return; }
   pick();
   if (p === 'who') { a.step = 1; return; }
+  if (p === 'who-pv') { a.step = 1; a.pv = true; return; }
+  if (p === 'due-pv') { a.step = 2; a.dd = ymd(addD(TODAY, 21)); a.pv = true; return; }
   if (p === 'who-users') { a.step = 1; a.who = 'users'; const d = DEALERS[0]; staff(d).active.slice(0, 3).forEach(q => a.users.add(q.name + '|' + d.name)); return; }
   if (p === 'due') { a.step = 2; return; }
   a.step = 2; a.dd = ymd(addD(TODAY, 21));
