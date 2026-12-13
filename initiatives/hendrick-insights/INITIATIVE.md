@@ -4,7 +4,6 @@
 - **Last saved version:** v5, canvas 1797176418-76c8 (story files last published 1797177337-47df) (13 Dec 2026). See `changelog.md`.
 - **Started from baseline:** none recorded. It was built before the baseline canvas existed. After the first baseline sync, slice against that baseline.
 - **Source requests:** Hendrick · RockED Insights Dev Requests (Nov 2026). Design decisions so far are in the Claude project note `claude/hendrick-insights-requests-analysis.md`.
-- **Jira:** project key and issue type not recorded yet.
 - **Next steps:**
   1. Baseline sync.
   2. Add the story-layer adapter to the requirement canvas.
