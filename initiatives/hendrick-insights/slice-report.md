@@ -50,7 +50,7 @@ Size is a first guess for grooming: S ≈ under 3 days, M ≈ a sprint, L ≈ mo
 
 **Shell**
 
-1. Sidebar labels: Dashboard → Usage Dashboard, Booster Dashboard → Booster Training, Content Library → Assign & Track, Reports → Reports & Analytics (E1)
+1. Sidebar labels: Dashboard → Usage Dashboard, Booster Dashboard → Booster Training, Content Library → Assign & Track, Reports → Reports & Analytics (E1) — *13 Dec: Booster keeps the name Booster Dashboard (PM); the Dealership Insights breadcrumb now says Usage Dashboard*
 2. Page titles follow the new names (Assign & Track, Reports & Analytics) (E1)
 
 **Everywhere**

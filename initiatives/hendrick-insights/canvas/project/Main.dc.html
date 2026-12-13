@@ -1337,7 +1337,7 @@ const HDR = (title, o) => ({ cls: 'hdrb', bcls: 'none', kids: [], hdr: { title, 
 const CRUMB = (path, here, title, meta, right) => ({ cls: 'crumbb', bcls: 'none', kids: [], crumb: { back: A(() => { const b = S.backTo || 'overview'; go(b); }), path: path.map(([t, r]) => ({ t, go: A(() => go(r)) })), here, title, meta: meta || [], right } });
 
 /* ================= shell ================= */
-const NAVS = [['overview', 'dash', 'Usage Dashboard'], ['booster', 'chart', 'Booster Training'], ['content', 'book', 'Assign & Track'], ['reports', 'file', 'Reports & Analytics']];
+const NAVS = [['overview', 'dash', 'Usage Dashboard'], ['booster', 'chart', 'Booster Dashboard'], ['content', 'book', 'Assign & Track'], ['reports', 'file', 'Reports & Analytics']];
 const SEC = { dealership: 'overview', 'booster-rocked': 'booster', 'booster-product': 'booster', 'booster-dealer': 'booster', people: 'content', folders: 'content', 'content-stats': 'reports' };
 function navVM() {
   const sec = SEC[S.route] || S.route;
@@ -1483,7 +1483,7 @@ function dealershipVM() {
       KH('Top 3 Guide Badges Unlocked', 'rw-h', 'ipad'), tb(['Employee Name', 'Role', 'Guide Badge Name', HD('Guides Completed', { c: 'n' })], g.map((p, k) => ({ cells: [wh(p), C(p.role), C(['Committed Learner', 'Century Club', '75 Guides'][k]), C({ t: String([150, 100, 75][k]), c: 'n' })] }))),
       KH('Top 3 Story Badges Unlocked', 'rw-h', 'ipad'), tb(['Employee Name', 'Role', 'Story Badge Name', HD('Stories Completed', { c: 'n' })], s2.map((p, k) => ({ cells: [wh(p), C(p.role), C(['Story Seeker', 'Story Explorer', 'Story Starter'][k]), C({ t: String([60, 40, 25][k]), c: 'n' })] }))));
   }
-  return [CRUMB([['Dashboard', 'overview']], 'Dealership Insights', d.name, [{ t: 'Dealership ID: ' + d.id, c: '' }, { t: 'Source: ' + d.src, c: '' }, { t: 'View OTP', c: 'ml', go: A(() => openModal('otp')) }, { t: 'Invite Code', c: 'ml', go: A(() => openModal('invite')) }]), BX('ins', kids)];
+  return [CRUMB([['Usage Dashboard', 'overview']], 'Dealership Insights', d.name, [{ t: 'Dealership ID: ' + d.id, c: '' }, { t: 'Source: ' + d.src, c: '' }, { t: 'View OTP', c: 'ml', go: A(() => openModal('otp')) }, { t: 'Invite Code', c: 'ml', go: A(() => openModal('invite')) }]), BX('ins', kids)];
 }
 
 /* ================= learner / person drawer ================= */

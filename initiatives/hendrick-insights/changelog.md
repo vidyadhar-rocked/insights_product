@@ -2,6 +2,17 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v9 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797181377-0d35
+- **What:** Two screen changes in the requirement canvas, both in `Main.dc.html`:
+  - the sidebar label Booster Training is back to **Booster Dashboard**, production's name; the Booster page title and breadcrumbs already said Booster Dashboard, so Booster now matches production everywhere;
+  - the Dealership Insights breadcrumb reads **Usage Dashboard** › Dealership Insights (it said Dashboard).
+- **E1 updated to match:**
+  - change 1 now renames three sections, not four, and change 2a covers the breadcrumb;
+  - step 4 is now "Booster Dashboard keeps its name";
+  - the rules and acceptance criteria are updated, and the answer to question 2 is revised.
+- **Why:** PM, 13 Dec 2026: Booster keeps its name, and we fix the discrepancy in the canvas ourselves instead of waiting for Pen on Paper.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v8 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797180993-195e
 - **What:** The blocking questions on E1 and TX1 are answered, so neither story has a blocking question open. Both stay `design` until the PM marks them ready.
   - **E1:** 3 rules and 3 acceptance criteria added. The Booster title and breadcrumbs now say Booster Training, and the Dealership Insights breadcrumb starts with Usage Dashboard.
