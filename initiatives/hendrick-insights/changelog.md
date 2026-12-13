@@ -2,6 +2,11 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v4 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797174478-f3b3
+- **What:** Added the story layer (Layer 2): the story player, all 22 story files, a Stories launcher on the prototype, and the B1 walkthrough artboard on a new Stories page. Main.dc.html gained only the adapter (`window.PROTO`), script tags and a `story` prop; no screens changed. B1 specified: 5 steps, 10 scenarios, 0 missing targets in the check.
+- **Why:** Step 4 of the process. Engineers open a story from its artboard: `#play-Story-B1`.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v3 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797174002-49b1
 - **What:** Manage Data now matches production's locks, with Group locked too: only Enabled Users and RockED Score can be hidden. The auto-assign note on Review & Confirm always ends "until the due date".
 - **Why:** PM, 13 Dec: people can't hide Group (B1); the due date is mandatory for every assignment (AS1, AS4). The canvas already required a due date; production doesn't.
