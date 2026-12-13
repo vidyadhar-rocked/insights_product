@@ -9,7 +9,7 @@ The process is run with the `prototype-spec` skill. Start a session with "where 
 | What | Canvas | Owner |
 |---|---|---|
 | Baseline (production replica) | not built yet: run the baseline sync | — |
-| Hendrick Insights requests (requirement) | [Insights Prototype – Hendrick VP (left filter panel)](https://claude.ai/artifact/6sM9GimjvjV5uvEjfuAJPK) | Pen on Paper, outside RockED's organization |
+| Hendrick Insights requests (requirement) | [Insights Prototype – Hendrick VP (left filter panel)](https://claude.ai/artifact/UCUHcKoc4d69BTx2mgZvT9) | Vidyadhar (RockED). Copied 13 Dec 2026 from Pen on Paper's canvas 6sM9GimjvjV5uvEjfuAJPK, which designers should stop editing |
 
 ## Layout
 
