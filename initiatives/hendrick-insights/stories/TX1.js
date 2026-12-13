@@ -1,7 +1,7 @@
 STORY({
   id:'TX1',
   title:'Use the name AI Role Plays everywhere; Challenge keeps its name',
-  status:'design',
+  status:'ready',
   jira:'RE-12845',
   size:'S',
   covers:['E3 (quizzes)'],
@@ -47,7 +47,7 @@ STORY({
      note:'Rule: AI Role Plays on chips, pills and filters; AI Role Play in column headers and type tags; “AI role plays” inside sentences.'},
     {id:'other-accounts', kind:'config', decision:'rule', name:'Dashboards other than Hendrick',
      route:'dealership', state:{dr:null,pop:null,md:null,dTab:'Content Completion',cc:'AI Role Plays'}, target:'.cchips',
-     note:'Rule: every dashboard and account gets the new name. On dashboards that show 19 columns, production’s AI Exercises Completed column becomes AI Role Plays Completed.'},
+     note:'Rule: every dashboard and account gets the new name. On dashboards that show 19 columns, production’s Dealerships table already labels that column AI Role Play Completed, so it doesn’t change.'},
     {id:'exports', kind:'config', decision:'rule', name:'Exports, scheduled reports and emails',
      route:'reports', state:{dr:null,pop:null,md:null,rTab:'sch'}, target:'.top h1',
      note:'Rule: from the release, every file and email Insights generates says AI Role Plays, not AI Exercises. Schedules set up before the release keep running unchanged; their next file uses the new name.'},
@@ -66,7 +66,7 @@ STORY({
     'Only type labels change. Content titles, descriptions and partner names never change.',
     'Internal type keys, API fields and stored filter values do not change, so saved filters and existing scheduled reports keep working.',
     'Empty states keep production’s wording.',
-    'The new name applies to every dashboard and account, not only Hendrick. On dashboards that show it, the AI Exercises Completed column becomes AI Role Plays Completed.',
+    'The new name applies to every dashboard and account, not only Hendrick. The 19-column Dealerships table already says AI Role Play Completed in production and is not changed by this story.',
     'From the release, every file and email Insights generates uses AI Role Plays: Email Report, One Time Exports and Scheduled Reports (report names, sheet names, column headers). Schedules set up before the release keep running unchanged, and their next file uses the new name.',
     'Who can see what does not change.'
   ],
@@ -78,7 +78,7 @@ STORY({
     {given:'I open a learner’s completion stats', when:'I look at the chips', then:'the role plays chip reads AI Role Plays (n) and its table starts with AI Role Play Name; the Challenge chip is unchanged'},
     {given:'I filter content by type on Assign & Track', when:'I look at the type list', then:'it offers AI Role Plays, not AI Exercises, and filtering by it returns the same items as AI Exercises did'},
     {given:'a report was scheduled before the release', when:'it next runs', then:'it is sent on its usual schedule, and its file says AI Role Plays, not AI Exercises'},
-    {given:'I switch to another dashboard, such as RockED Internal', when:'I open Content Completion or the Dealerships table', then:'it uses AI Role Plays too'},
+    {given:'I switch to another dashboard, such as RockED Internal', when:'I open Content Completion', then:'it uses AI Role Plays too'},
     {given:'a filter or scheduled report was saved with AI Exercises before the release', when:'it is used after the release', then:'it returns the same content, shown under the name AI Role Plays'}
   ],
 
@@ -114,6 +114,8 @@ STORY({
     {version:'ready', date:'2026-12-13', change:'Marked ready for dev by the PM.', why:'No blocking questions left'},
     {version:'RE-12845', date:'2026-12-13', change:'Jira ticket RE-12845 created with the walkthrough link in its description and Web links; the panel links back to it.', why:'Handover to engineering'},
     {version:'back-to-design', date:'2026-12-13', change:'Back to design. Challenge keeps its name; only AI Exercises is renamed. Quiz step and scenarios removed, Challenge rule added, Latest Activity panel noted. New blocking question: bring the canvas’s Content Completion up to production first.', why:'Production check: the canvas and baseline did not match production, and a Challenge holds several quizzes'},
-    {version:'canvas', date:'2026-12-13', change:'Requirement canvas’s Content Completion brought up to production (chips with icons, Challenge tree, Latest Activity, Topic of the Month table, segmented Assigned Training), with AI Role Plays. Steps and scenarios repointed; Challenge scenario now designed. No blocking question left.', why:'PM: update the requirement canvas'}
+    {version:'canvas', date:'2026-12-13', change:'Requirement canvas’s Content Completion brought up to production (chips with icons, Challenge tree, Latest Activity, Topic of the Month table, segmented Assigned Training), with AI Role Plays. Steps and scenarios repointed; Challenge scenario now designed. No blocking question left.', why:'PM: update the requirement canvas'},
+    {version:'ready-2', date:'2026-12-13', change:'Marked ready for dev again by the PM; RE-12845 description rewritten from this file.', why:'No blocking questions left'},
+    {version:'correction', date:'2026-12-13', change:'The 19-column Dealerships table already says AI Role Play Completed in production, so that column is out of scope. One rule, one scenario note and one acceptance criterion corrected. Scope only shrank, so the story stays ready.', why:'Found in production code while specifying OV1'}
   ]
 });

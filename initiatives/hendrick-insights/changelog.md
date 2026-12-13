@@ -2,6 +2,13 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v14 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ (see git log; TX1 story file only)
+- **What:** TX1 is ready again.
+  - RE-12845: the description was rewritten and the summary changed to "use the name AI Role Plays everywhere; Challenge keeps its name". Comments say it's back on, plus a later correction.
+  - The 19-column Dealerships table already says "AI Role Play Completed" in production, so that column is out of TX1 (one rule, one scenario and one acceptance criterion corrected). The scope only shrank, so the story stayed ready.
+- **Why:** PM, 13 Dec: TX1 ready, move on. The correction comes from production's code, read while specifying OV1.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v12 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797183633-9409
 - **What:** Dealership Insights › Content Completion in the requirement canvas now matches production. The only change from production is TX1's: AI Exercises is called AI Role Plays.
   - Chips with an icon, an info icon and a scroll arrow.

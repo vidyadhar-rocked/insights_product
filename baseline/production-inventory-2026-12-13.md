@@ -113,3 +113,21 @@ Config, Booster ops (admin only); global search and CoPilot (unchanged per the 7
 ## Side effects during the walk (RockED Internal only)
 - One single-user Nudge sent to an internal test account (a row Nudge sends with no confirmation).
 - One Email Report sent from Dealership Insights (sends to the signed-in user with no confirmation).
+
+## Addendum: KPI definitions (seen 13 Dec 2026, second walk, RockED Internal)
+- Each KPI label has a small check-circle icon. Clicking it opens a popover with a title and a ✕:
+  - **Onboarded Dealerships:** "What are Onboarded Dealerships?" A dealership counts as onboarded if at least one of its users has created a RockED account. Production's text has typos.
+  - **Active Users:** "Active Users Explained". The number of users who used RockED in the selected period, compared with the total enabled users across all dealerships.
+  - **Total Learning Units:** its icon opens "What is total Learning Time?": the total time all users spent on RockED content in the selected period. This looks like a production bug.
+  - **Total Learning Time:** no icon.
+- The info icon next to the page title opens RockED CoPilot with a 20-second "RockED Insights" intro video. It does not open a definitions list.
+- Production's code also has a "Terminology" panel with glossary definitions:
+  - Active Users: completed at least one learning unit.
+  - % Active.
+  - Enabled Users.
+  - RockED Score: a weighted average of Activity, Consistency and Management, out of 300.
+  - Learning Units: guides, stories and capstones watched.
+  - Learning Time.
+  - LU per active user.
+  - Guide, Journey, Capstones.
+- The baseline shows the icons but not the popovers (known gap).
