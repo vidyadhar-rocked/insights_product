@@ -1503,9 +1503,9 @@ function dealershipVM() {
   }
   if (T === 'All Users') {
     let all = [...st.active, ...st.zero].sort((a, b) => a.name.localeCompare(b.name));
-    if (S.auSort) { all = all.slice().sort((a, b) => (lastDays(a) ?? 1e9) - (lastDays(b) ?? 1e9) || a.name.localeCompare(b.name)); if (S.auSort < 0) all.reverse(); }
-    const la = p => { const n = lastDays(p); if (n == null) return C({ t: 'Never', tc: 'note' }); const dd = new Date(2026, 11, 7 - n); return C({ t: dd.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }), sub: n === 0 ? 'Today' : n === 1 ? 'Yesterday' : n + ' days ago', w: 'nw' }); };
-    kids.push(bar([TX('Latest App Versions : 4.40.1 (Android)   4.40.1 (iOS)', 'note ink')], 0), tb([`Employee Name (${all.length})`, 'Role', { l: 'Last Active', c: 's', ar: S.auSort > 0 ? '↑' : S.auSort < 0 ? '↓' : '⇅', go: A(() => { S.auSort = S.auSort === 1 ? -1 : 1; }) }, 'Push Notifications', 'App Version'], all.map(p => ({ cells: [wh(p), C(p.role), la(p), C({ b: p.push ? 'On' : 'Off', bc: 'badge ' + (p.push ? 'b-good' : 'b-grey') }), C(p.ver || '--')] }))));
+    if (S.auSort) { const has = all.filter(p => lastDays(p) != null).sort((a, b) => lastDays(a) - lastDays(b) || a.name.localeCompare(b.name)); if (S.auSort < 0) has.reverse(); all = has.concat(all.filter(p => lastDays(p) == null)); }
+    /* G1: same convention as production's Last Activity (learner stats): YYYY-MM-DD, '--' when there is none */ const la = p => { const n = lastDays(p); if (n == null) return C({ t: '--', w: 'nw' }); const dd = new Date(2026, 11, 7 - n); return C({ t: `${dd.getFullYear()}-${String(dd.getMonth() + 1).padStart(2, '0')}-${String(dd.getDate()).padStart(2, '0')}`, w: 'nw' }); };
+    kids.push(bar([TX('Latest App Versions : 4.40.1 (Android)   4.40.1 (iOS)', 'note ink')], 0), tb([`Employee Name (${all.length})`, 'Role', { l: 'Last Activity', c: 's', ar: S.auSort > 0 ? '↑' : S.auSort < 0 ? '↓' : '⇅', go: A(() => { S.auSort = S.auSort === 1 ? -1 : 1; }) }, 'Push Notifications', 'App Version'], all.map(p => ({ cells: [wh(p), C(p.role), la(p), C({ b: p.push ? 'On' : 'Off', bc: 'badge ' + (p.push ? 'b-good' : 'b-grey') }), C(p.ver || '--')] }))));
   }
   if (T === 'Content Consumption') kids.push(KN('Everything people at this dealership watched or read, assigned or not. Same view as Reports › Content Analytics, limited to this store.', 'ipad', ''), ...caKids(d.name, true));
   if (T === 'Rewards') {

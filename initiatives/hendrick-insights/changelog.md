@@ -2,6 +2,15 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v18 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797186052-7318
+- **What:** G1 (Last Active column) is specified: 3 steps, 9 scenarios, 5 rules and 5 acceptance criteria. Its walkthrough is at `#play-Story-G1`.
+  - **Canvas:** the All Users column is renamed Last Activity and now follows production's convention: YYYY-MM-DD, and "--" when there is none (it showed Today, Yesterday, n days ago or Never). People with "--" sort last.
+  - **Ticket format:** G1 is the first story written in the new format, with `description` and `outOfScope` fields. `tools/jira_description.js` builds the Jira body.
+- **Why:**
+  - PM, 13 Dec: follow production's convention. Production shows a learner's Last Activity as YYYY-MM-DD and empty dates as "--".
+  - The PM also asked for the new ticket format: User Story, Description, Acceptance Criteria, Dependencies, Out of scope, Reference link. Sections that don't apply are left out.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v17 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797185225-8349
 - **What:** OV1 (KPI info tooltips) is marked ready for dev and handed over as Jira RE-12846. The ticket links to the walkthrough in its description and under Web links, and the story panel links back to the ticket.
 - **Why:** PM, 13 Dec: go.
