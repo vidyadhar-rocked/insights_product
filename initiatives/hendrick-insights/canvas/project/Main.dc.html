@@ -1028,6 +1028,24 @@ p.note.ipad,.ipad>p{margin-top:16px}
 .cband .cfl,.ins>.bx-in:has(>.cfl)>.cfl{max-height:var(--cfh,none);overflow-y:auto;overscroll-behavior:contain;border-radius:10px}
 .main .trt{position:sticky;top:var(--hdh,68px);z-index:29;box-shadow:0 1px 0 #EAECF0,0 4px 8px -6px rgba(16,24,40,.12)}
 
+
+/* Content Completion as in production (13 Dec 2026), added with TX1 */
+.cchips{background:#fff;padding:12px 28px;border-bottom:1px solid #EAECF0;gap:10px;flex-wrap:nowrap;overflow-x:auto}
+.cchips .ccarr{color:#667085;padding:4px}
+.cchips .ccchip{display:inline-flex;align-items:center;gap:8px;border:1px solid #EAECF0;border-radius:8px;padding:7px 12px;background:#fff;font-size:14px;color:#10182B;white-space:nowrap}
+.cchips .ccchip.on{background:#EBE9FE;border-color:#EBE9FE}
+.cchips .ccchip .tipi{color:#622FEE}
+.ibar .ccsrch{width:320px;max-width:100%}
+.ccr{float:right;width:260px;margin:16px 28px 0 0}
+.ccr .ccla{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid #EAECF0;border-radius:10px;padding:10px;margin-bottom:10px}
+.ccr .ccla .chd{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+.ccr .ccla .note{display:flex;gap:8px;align-items:center;font-size:12px}
+.ccr .ccla .ccvd{font-size:12px}
+.ccr::before{content:'Latest Activity';display:block;font-size:18px;font-weight:700;margin:0 0 10px}
+.itable.ccl{margin-right:304px!important}
+.ccseg{display:inline-flex;gap:4px;margin:12px 28px 0;background:#F2F4F7;border-radius:8px;padding:4px;width:auto}
+.ccseg .ccsegb{padding:6px 12px;border-radius:6px;font-size:13px;color:#344054}
+.ccseg .ccsegb.on{background:#fff;color:#622FEE;box-shadow:0 1px 2px rgba(16,24,40,.08)}
 </style>
 </helmet>
 <div class="app">
@@ -1132,6 +1150,9 @@ const COLLS=['Leadership CX Playbook','Customer Care Excellence','Service Drive 
 const JOURNEYS=['Eliminate Friction in the Buying Process','First-Time, Right Service','The HERO Framework','Understanding Your Guest','Using Lifestyles and Communication Types','Mastering the Discovery'];
 const AIX=['The Value of Phone Skills','Appointment Setting','Customer Wants to “Sleep on It”','Overcoming Price Objections'];
 const CHALL=['Hidden Buying Signals','Before the Customer Leaves...','Service Upsell Sprint','Trade-In Talk Track'];
+const CHG=[['Service Drive Pulse Challenge',[['Quiz 1 - Greeting the Customer','Live'],['Quiz 2 - Walkaround Basics','Live'],['Quiz 3 - Presenting the Menu','Live'],['Quiz 4 - Handling Price Objections','Yet To Start']]],['Sales Floor Fundamentals Challenge',[['Quiz 1 - First Impressions','Live'],['Quiz 2 - Needs Discovery','Yet To Start']]]];
+const CCTOM=[['Increase CP by Advising Like an Expert',[['Topic Check-in',3,0,15],['Elevate Your Value Service Advisor',0,3,15],['The RockED WALK',0,0,18],['Get Your Customers to Say Yes to Service',0,0,18],['Back To Basics - The Multi-Point Inspection Conversation',0,0,18],['Topic Check-out',0,0,18]],0,3,15],['A Successful Sales Onboarding Plan',[['Topic Check-in',2,1,15],['Topic Check-out',0,0,18]],0,1,16]];
+const CCLATEST=[['Learner A','Accelerate Your Road to Sale','9/30',1],['Learner B','Build Value Before Price','--',0],['Learner C','Dealership Departments 101','--',0],['Learner D','Who Does What','15/30',1]];
 const AITREE=[['Accelerate Your Road to the Sale',['Accelerate Your Road to Sale','Build Value Before Price']],['Basic Dealership Knowledge',['Dealership Departments 101','Who Does What']],['Customer Wants to “Sleep on It”',['Handle the Stall','Set the Next Step']],['Fast-Track to Sale Superstar',['Discovery Questions','Presenting Payments']],['Phone Skills',['The Value of Phone Skills','Appointment Setting']]];
 const PRODUCTS=[['Alignment',10.5,10.5],['Batteries',4.9,4],['Brakes',4.7,4.9],['Filters',9.4,13.2],['Rotations',13.4,14.8],['Tires',7.4,8.5],['Wipers',3.8,4.6]];
 const BD=[['Hendrick Honda South Blvd',7160,[11.32,4.19,3.77,18.45,19.08,3.77,5.66],17,478],['Hendrick Toyota Concord',1982,[11.17,4.19,5.31,9.22,8.1,4.19,4.33],28,717],['Hendrick Mercedes-Benz of Northlake',6867,[8.84,4.08,6.8,5.44,null,18.37,0.68],8,148],['Hendrick CDJRF of Concord',3244,[6.6,2.31,.99,6.6,0,4.95,1.65],29,303],['Audi South Austin',1068,null,30,0],['Audi Northlake',862,null,22,0],['Hendrick Automotive Group - HIC',23334,null,12,0]];
@@ -1140,7 +1161,7 @@ const CONTENT={Certifications:[{n:'JM&A F&I Process',id:56,r:4.83,p:'JM&A',c:'Sa
 const PARTNERS=ct=>ct==='Journeys'?['RockED']:['JM&A','RockED','Dealer Tire','JD Power','Hendrick'];
 const CTDESC={Certifications:'A group of journeys with an exam at the end. Learners earn a certificate when they pass.',Collections:'A group of journeys on one common topic, bundled together.',Journeys:'A sequence of guides that together cover a single topic.','AI Role Plays':'Role-play practice with a lifelike AI bot on a chosen topic. Learners get a score at the end.','Learning Paths':'A set of certifications that together work toward one common goal.'};
 const now=new Date();
-const S={period:'This Month (MTD)',dash:DASHES[0],f:{mavp:[],rep:[],grp:[],health:[]},left:'MAVP',lsel:'ALL',q:'',sort:{k:null,d:-1},hide:[],dealer:DEALERS[3],dTab:'Learning Activity',cc:'Quizzes',at:'Certifications',lb:'Dealership',open:{},bp:3,bcmp:'group',bdeal:0,ct:'Certifications',partner:'JM&A',cat:'Sales',assign:false,sel:new Set(),rTab:'ca',exports:[],scheds:[],xt:'Dealer Engagement Report',welcome:{},fsub:null,fd:null,q2:'',bq:'',chip:'Certification',last:'Dec 7, 3:12PM'};
+const S={period:'This Month (MTD)',dash:DASHES[0],f:{mavp:[],rep:[],grp:[],health:[]},left:'MAVP',lsel:'ALL',q:'',sort:{k:null,d:-1},hide:[],dealer:DEALERS[3],dTab:'Learning Activity',cc:'Challenge',at:'Certifications',lb:'Dealership',open:{},bp:3,bcmp:'group',bdeal:0,ct:'Certifications',partner:'JM&A',cat:'Sales',assign:false,sel:new Set(),rTab:'ca',exports:[],scheds:[],xt:'Dealer Engagement Report',welcome:{},fsub:null,fd:null,q2:'',bq:'',chip:'Certification',last:'Dec 7, 3:12PM'};
 const TODAY=new Date(2026,11,7);
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const Dt=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
@@ -1455,13 +1476,19 @@ function dealershipVM() {
   if (T === 'Learning Activity') kids.push(bar(), tb([`Employee Name (${st.active.length})`, 'Role', HD('Learning Days', { c: 'n' }), HD('Current Streak (Days)', { c: 'n' }), HD('Learning Units ↓', { c: 'n' }), HD('Journey Completed', { c: 'n' })], st.active.map(p => ({ cells: [wh(p), C(p.role), C({ t: String(p.ld), c: 'n' }), C({ t: String(p.streak), c: 'n' }), C({ t: String(p.lu), c: 'n' }), C({ t: String(p.jc), c: 'n' })] }))));
   if (T === 'Zero Activity') kids.push(bar(), tb([`Employee Name (${st.zero.length})`, 'Role', 'Inactivity', 'Push Notifications', 'App Version'], st.zero.map(p => ({ cells: [wh(p), C(p.role), C(p.inact), C({ b: p.push ? 'On' : 'Off', bc: 'badge ' + (p.push ? 'b-good' : 'b-grey') }), C(p.ver || '--')] }))));
   if (T === 'Content Completion') {
-    const sub = ['Quizzes', 'AI Role Plays', 'Topic of the Month', 'Assigned Training'];
-    kids.push(TABS(sub.map(t => [t, t]), S.cc, k => { S.cc = k; }, 'itabs sub'));
-    if (S.cc === 'Quizzes') kids.push(bar(null, 0), tb(['Quiz Name', HD('Completed by', { c: 'n' }), HD('Avg. Points', { c: 'n' }), HD('Avg. Time Taken', { c: 'n' })], CHALL.map((c, i) => ({ cells: [C(c), C({ t: [9, 6, 4, 2][i] + '/82', c: 'n' }), C({ t: [168, 151, 139, 120][i] + ' / 250', c: 'n' }), C({ t: `01 min ${[8, 12, 20, 31][i]} sec`, c: 'n' })] }))));
-    if (S.cc === 'AI Role Plays') { const rows = []; AITREE.forEach(([c, ex], i) => { rows.push({ c: 'cat', go: A(() => { S.open[i] = !S.open[i]; }), cells: [C({ t: (S.open[i] ? '▾  ' : '▸  ') + c }), C(''), C('')] }); if (S.open[i]) ex.forEach((e, j) => rows.push({ c: 'sub', cells: [C({ t: e, w: 'ind' }), C({ t: (1 + ((i + j) * 3) % 9) + '/82', c: 'n' }), C({ t: (18 + ((i * 5 + j * 3) % 11)) + '/30', c: 'n' })] })); });
-      kids.push(bar(), KT({ head: [HD(`Category Name/Role Play Name (${AITREE.reduce((s, a) => s + a[1].length, 0)})`), HD('Completed by', { c: 'n' }), HD('Avg. Score', { c: 'n' })], rows }, 'itable', '', 'tree')); }
-    if (S.cc === 'Topic of the Month') kids.push(bar(), KE('No content found.', 'Topic of the Month has no completions for this period.', 'iempty'));
-    if (S.cc === 'Assigned Training') { kids.push(KI(['Journeys', 'Collections', 'Certifications', 'AI Role Plays'].map(t => B(t, () => { S.at = t; }, 'pill ' + (S.at === t ? 'on' : ''), TI(t))), 'pills', 'ipills'), bar(null, 2));
+    /* Matches production (13 Dec 2026 walk; see baseline) with one change from TX1: AI Exercises is called AI Role Plays. */
+    const sub = [['Challenge', 'Quizzes'], ['AI Role Plays', 'AI Role Plays'], ['Topic of the Month', 'Journeys'], ['Assigned Training', 'Assigned Training']];
+    if (!sub.some(([t]) => t === S.cc)) S.cc = 'Challenge';
+    kids.push(KI([B('', null, 'ccarr', { ico: P.back, aria: 'Scroll chips' })].concat(sub.map(([t, ik]) => B(t, () => { S.cc = t; }, 'ccchip ' + (S.cc === t ? 'on' : ''), { ...TI(ik), tip2: t }))), 'row', 'cchips'));
+    const top = (fc, caret) => KI([SR('Search', '', () => { }, 'ccsrch'), B('Filters', () => toast('Filters: Departments & Roles' + (S.cc === 'Challenge' ? ', Status' : ', Period')), 'fbtn', { ico: P.filt, cnt: fc ? String(fc) : '' }), SPC, B('Email Report', () => toast('Report emailed (prototype — nothing was sent)'), 'btn', { ico: P.mail, car: caret ? P.down : undefined })], 'row', 'ibar');
+    if (!S.copen) S.copen = {}; if (!S.topen) S.topen = {};
+    if (S.cc === 'Challenge') { const rows = []; CHG.forEach(([c, qs], i) => { rows.push({ c: 'cat', cells: [C({ a: (S.copen[i] ? '▾  ' : '▸  ') + c, go: A(() => { S.copen[i] = !S.copen[i]; }) }), C(''), C(''), C('')] }); if (S.copen[i]) qs.forEach(([q, st], j) => rows.push({ c: 'sub', cells: [C({ a: q, w: 'ind', go: A(() => toast(st === 'Yet To Start' ? 'Quiz is yet to start' : 'Quiz details open in a side panel (not built in the prototype)')) }), C({ t: st === 'Yet To Start' ? '--' : (14 - j * 2) + '/42', c: 'n' }), C({ t: st === 'Yet To Start' ? '--' : (31 - j * 3) + ' pts', c: 'n' }), C({ b: st, bc: 'badge ' + (st === 'Live' ? 'b-good' : 'b-avg') })] })); });
+      kids.push(top(0, 1), KT({ head: [HD(`Challenge Name/Quiz Name (${CHG.length})`), HD('Participated By', { c: 'n' }), HD('Average Points', { c: 'n' }), HD('Status')], rows }, 'itable', '', 'tree')); }
+    if (S.cc === 'AI Role Plays') { const rows = []; AITREE.forEach(([c, ex], i) => { rows.push({ c: 'cat', go: A(() => { S.open[i] = !S.open[i]; }), cells: [C({ t: (S.open[i] ? '▾  ' : '▸  ') + c }), C(''), C('')] }); if (S.open[i]) ex.forEach((e, j) => rows.push({ c: 'sub', cells: [C({ a: e, w: 'ind', go: A(() => toast('Role play details page opens here (not built in the prototype)')) }), C({ t: (1 + ((i + j) * 3) % 9) + '/82', c: 'n' }), C({ t: (18 + ((i * 5 + j * 3) % 11)) + '/30', c: 'n' })] })); });
+      kids.push(top(1), KC(CCLATEST.map(([n, ex, sc, f]) => ({ c: 'ccla', av: n.split(' ').map(w => w[0]).join(''), avc: 's', h: `${n} completed ${ex}`, hplain: 1, lines: [{ c: 'note', t: 'Score - ' + sc, b: f ? 'Fail' : '', bc: 'badge b-bad' }], links: [{ c: 'ccvd', t: 'View Details ›', go: A(() => toast('Role play attempt details open here (not built in the prototype)')) }] })), 'cclat', 'ccr'), KT({ head: [HD(`Category Name/Role Play Name (${AITREE.reduce((s, a) => s + a[1].length, 0)})`), HD('Completed by', { c: 'n' }), HD('Avg. Score', { c: 'n' })], rows }, 'itable ccl', '', 'tree')); }
+    if (S.cc === 'Topic of the Month') { const rows = []; CCTOM.forEach(([t, steps, cp, ip, ns], i) => { rows.push({ c: 'cat', cells: [C({ a: (S.topen[i] ? '▾  ' : '▸  ') + t, go: A(() => { S.topen[i] = !S.topen[i]; }) }), C('2026-12-01'), C('2026-12-31'), C({ t: String(cp), c: 'n' }), C({ t: String(ip), c: 'n' }), C({ t: String(ns), c: 'n' })] }); if (S.topen[i]) steps.forEach(([n, a, b2, c2]) => rows.push({ c: 'sub', cells: [C({ t: n, w: 'ind' }), C(''), C(''), C({ t: String(a), c: 'n' }), C({ t: String(b2), c: 'n' }), C({ t: String(c2), c: 'n' })] })); });
+      kids.push(top(1), KT({ head: [HD(`Topic Name/Journey Name (${CCTOM.length})`), HD('Start Date'), HD('End Date'), HD('Completed', { c: 'n' }), HD('In Progress', { c: 'n' }), HD('Not Started', { c: 'n' })], rows }, 'itable', '', 'tree')); }
+    if (S.cc === 'Assigned Training') { kids.push(KI(['Journeys', 'Collections', 'Certifications', 'AI Role Plays'].map(t => B(t, () => { S.at = t; }, 'ccsegb ' + (S.at === t ? 'on' : ''))), 'row', 'ccseg'), top(2));
       kids.push(S.at === 'Certifications' ? tb(['Certification Name', 'Assigned By', 'Due Date', HD('Completed', { c: 'n' }), HD('In Progress', { c: 'n' }), HD('Not Started', { c: 'n' })], [{ cells: [C('Hendrick Inbound Sales Call Certification'), C('Hendrick University'), C('2026-09-08'), C({ t: '11', c: 'n' }), C({ t: '6', c: 'n' }), C({ t: '11', c: 'n' })] }]) : KE('No content found.', '', 'iempty')); }
   }
   if (T === 'Leaderboard') {

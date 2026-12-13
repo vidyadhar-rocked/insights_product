@@ -2,6 +2,20 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v12 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797183633-9409
+- **What:** Dealership Insights › Content Completion in the requirement canvas now matches production. The only change from production is TX1's: AI Exercises is called AI Role Plays.
+  - Chips with an icon, an info icon and a scroll arrow.
+  - The Challenge tree ("Challenge Name/Quiz Name"), where each challenge expands into its quizzes.
+  - AI Role Plays with the Latest Activity panel.
+  - The Topic of the Month table.
+  - Assigned Training's segmented control, with Search and Filters.
+  - People are placeholders. The opening sub-tab is now Challenge (it was Quizzes).
+  - New styles were added to `Main.dc.html` and copied into the three story artboards.
+- **TX1:** the blocking question on canvas drift is resolved, the steps and scenarios point at the new screen, and the Challenge scenario is now designed. TX1 stays `design` until the PM marks it ready. B1, E1 and TX1 all replay with no issues.
+- **Slice report:** drift item 13 is fixed.
+- **Why:** PM, 13 Dec: update the requirement canvas ourselves.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v11 · 13 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797183322-2b5d
 - **What:** TX1 is back to `design`, and Jira RE-12845 has a comment putting it on hold.
   - **Production check:** a Challenge holds several quizzes. Challenge keeps its name and its inner rows stay "Quiz"; only AI Exercises → AI Role Plays remains.

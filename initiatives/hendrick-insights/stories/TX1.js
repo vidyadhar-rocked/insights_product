@@ -14,8 +14,8 @@ STORY({
 
   steps:[
     {title:'AI Role Plays by category', route:'dealership', state:{dr:null,pop:null,md:null,dTab:'Content Completion',cc:'AI Role Plays',open:{0:true}}, target:'table',
-     body:'On Dealership Insights › Content Completion, the AI Exercises chip is now AI Role Plays. The category tree, Completed by and Avg. Score are as in production; the header reads Category Name/Role Play Name (n). Production also shows a Latest Activity panel beside the tree; it stays, with “completed <role play>” in each card. (The canvas is missing it; see open question 1.)'},
-    {title:'Assigned Training type', route:'dealership', state:{dr:null,pop:null,md:null,dTab:'Content Completion',cc:'Assigned Training',at:'AI Role Plays'}, target:'.ipills',
+     body:'On Dealership Insights › Content Completion, the AI Exercises chip is now AI Role Plays. The category tree, Completed by and Avg. Score are as in production; the header reads Category Name/Role Play Name (n). Production also shows a Latest Activity panel beside the tree; it stays, with “completed <role play>” in each card.'},
+    {title:'Assigned Training type', route:'dealership', state:{dr:null,pop:null,md:null,dTab:'Content Completion',cc:'Assigned Training',at:'AI Role Plays'}, target:'.ccseg',
      body:'Under Assigned Training, the fourth type reads AI Role Plays. Journeys, Collections and Certifications are unchanged.'},
     {title:'A learner’s completion stats', route:'dealership', state:{dr:null,pop:null,md:null,dTab:'Learning Activity'}, click:['table tbody tr:first-child td:first-child a','.ltypes button:nth-child(4)'], target:'.ltypes',
      body:'In a learner’s completion stats, the AI Exercises chip reads AI Role Plays (n) and its table starts with AI Role Play Name. The Challenge chip and table keep production’s names. Other changes to this drawer (Learning Paths, All Training / Assigned Training) come with TR4 and LP1.'},
@@ -27,9 +27,9 @@ STORY({
     {id:'happy', kind:'happy', decision:'designed', name:'AI Role Plays on Content Completion',
      route:'dealership', state:{dr:null,pop:null,md:null,dTab:'Content Completion',cc:'AI Role Plays',open:{0:true}}, target:'table',
      note:'The AI Role Plays chip shows production’s AI Exercises tree under the new name.'},
-    {id:'challenge', kind:'alternative', decision:'rule', name:'Challenge and its quizzes',
-     route:'dealership', state:{dr:null,pop:null,md:null,dTab:'Content Completion',cc:'Quizzes'}, target:'.itabs.sub',
-     note:'Rule: Challenge keeps its name. Its tree stays “Challenge Name/Quiz Name”: each challenge expands into its quizzes, a challenge name opens Challenge Details, and a quiz opens its side panel, as in production. (The canvas shows a flat “Quizzes” list; open question 1.)'},
+    {id:'challenge', kind:'alternative', decision:'designed', name:'Challenge and its quizzes',
+     route:'dealership', state:{dr:null,pop:null,md:null,dTab:'Content Completion',cc:'Challenge',copen:{0:true}}, target:'table',
+     note:'Rule: Challenge keeps its name. Its tree stays “Challenge Name/Quiz Name”: each challenge expands into its quizzes, a challenge name opens Challenge Details, and a quiz opens its side panel, as in production.'},
     {id:'learner-ai', kind:'alternative', decision:'designed', name:'AI Role Plays in a learner’s stats',
      route:'dealership', state:{dr:null,pop:null,md:null,dTab:'Learning Activity'}, click:['table tbody tr:first-child td:first-child a','.ltypes button:nth-child(4)'], target:'.ltypes',
      note:'The AI Role Plays chip shows the learner’s role plays; the first column is AI Role Play Name.'},
@@ -43,10 +43,10 @@ STORY({
      route:'dealership', state:{dr:null,pop:null,md:null,dTab:'Content Completion',cc:'AI Role Plays'}, target:'table',
      note:'Rule: only type labels change. A content title such as “AI Exercise: Trade-In” stays as its author wrote it.'},
     {id:'forms', kind:'edge', decision:'rule', name:'Singular, plural and in-sentence forms',
-     route:'dealership', state:{dr:null,pop:null,md:null,dTab:'Content Completion',cc:'AI Role Plays'}, target:'.itabs.sub',
+     route:'dealership', state:{dr:null,pop:null,md:null,dTab:'Content Completion',cc:'AI Role Plays'}, target:'.cchips',
      note:'Rule: AI Role Plays on chips, pills and filters; AI Role Play in column headers and type tags; “AI role plays” inside sentences.'},
     {id:'other-accounts', kind:'config', decision:'rule', name:'Dashboards other than Hendrick',
-     route:'dealership', state:{dr:null,pop:null,md:null,dTab:'Content Completion',cc:'AI Role Plays'}, target:'.itabs.sub',
+     route:'dealership', state:{dr:null,pop:null,md:null,dTab:'Content Completion',cc:'AI Role Plays'}, target:'.cchips',
      note:'Rule: every dashboard and account gets the new name. On dashboards that show 19 columns, production’s AI Exercises Completed column becomes AI Role Plays Completed.'},
     {id:'exports', kind:'config', decision:'rule', name:'Exports, scheduled reports and emails',
      route:'reports', state:{dr:null,pop:null,md:null,rTab:'sch'}, target:'.top h1',
@@ -83,7 +83,8 @@ STORY({
   ],
 
   questions:[
-    {q:'The requirement canvas’s Content Completion is behind production (drift item 13 in the slice report): plain tabs instead of chips, a flat “Quizzes” list instead of the Challenge tree, no Latest Activity panel, an empty Topic of the Month. Bring it up to production (with AI Role Plays) before TX1’s walkthrough is checked again?', owner:'Vidyadhar / Pen on Paper', blocks:true,
+    {q:'The requirement canvas’s Content Completion is behind production (drift item 13 in the slice report): plain tabs instead of chips, a flat “Quizzes” list instead of the Challenge tree, no Latest Activity panel, an empty Topic of the Month. Bring it up to production (with AI Role Plays) before TX1’s walkthrough is checked again?', owner:'Vidyadhar / Pen on Paper', blocks:true, resolved:true,
+     answer:'Done on 13 Dec 2026 (PM: update the requirement canvas ourselves). The canvas’s Content Completion now matches production, with AI Role Plays.',
      proposal:'Yes. Copy production’s Content Completion from the corrected baseline into the requirement canvas, renaming only AI Exercises, then replay TX1.'},
     {q:'In production the Content Completion chips come from the server (each has a title and slug, and partner or OEM content can add chips with a logo). Is “AI Exercises” there a server or config value rather than front-end text?', owner:'Engineering', blocks:false,
      proposal:'Engineering confirms where the chip titles come from, and renames AI Exercises at that source so every dashboard gets it.'},
@@ -112,6 +113,7 @@ STORY({
     {version:'answers', date:'2026-12-13', change:'Both blocking questions answered: every account; exports, scheduled reports and emails use the new names. 2 rules and 2 acceptance criteria added.', why:'PM answers to the review gate'},
     {version:'ready', date:'2026-12-13', change:'Marked ready for dev by the PM.', why:'No blocking questions left'},
     {version:'RE-12845', date:'2026-12-13', change:'Jira ticket RE-12845 created with the walkthrough link in its description and Web links; the panel links back to it.', why:'Handover to engineering'},
-    {version:'back-to-design', date:'2026-12-13', change:'Back to design. Challenge keeps its name; only AI Exercises is renamed. Quiz step and scenarios removed, Challenge rule added, Latest Activity panel noted. New blocking question: bring the canvas’s Content Completion up to production first.', why:'Production check: the canvas and baseline did not match production, and a Challenge holds several quizzes'}
+    {version:'back-to-design', date:'2026-12-13', change:'Back to design. Challenge keeps its name; only AI Exercises is renamed. Quiz step and scenarios removed, Challenge rule added, Latest Activity panel noted. New blocking question: bring the canvas’s Content Completion up to production first.', why:'Production check: the canvas and baseline did not match production, and a Challenge holds several quizzes'},
+    {version:'canvas', date:'2026-12-13', change:'Requirement canvas’s Content Completion brought up to production (chips with icons, Challenge tree, Latest Activity, Topic of the Month table, segmented Assigned Training), with AI Role Plays. Steps and scenarios repointed; Challenge scenario now designed. No blocking question left.', why:'PM: update the requirement canvas'}
   ]
 });

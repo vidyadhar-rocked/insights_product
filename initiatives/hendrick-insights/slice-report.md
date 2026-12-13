@@ -174,7 +174,7 @@ These exist in production and in the baseline but not in the requirement canvas.
     - the Latest Activity panel beside AI Exercises, and exercise names linking to an exercise page; missing;
     - Topic of the Month as a table (Topic Name/Journey Name, Start Date, End Date, Completed, In Progress, Not Started); the canvas shows an empty state;
     - Assigned Training's segmented control with Search and Filters; the canvas has pills.
-    TX1 is blocked until this is fixed in the canvas.
+    **Fixed in the canvas on 13 Dec (v12)**, with AI Exercises renamed AI Role Plays.
 
 ## Rendering bug in the requirement canvas
 
