@@ -1323,11 +1323,14 @@ const SCH_NOW=new Date(2026,11,7,9,0);
 const DAYN={Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6,Sun:0},DAYL={Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday',Sat:'Saturday',Sun:'Sunday'};
 const fmtD2=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
 const tm=([h,m])=>`${String((h+11)%12+1).padStart(2,'0')}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`;
-function schNext(r,from){if(!r.on&&!from)return null;const base=from||SCH_NOW;const [h,m]=r.time;let d;
+function schNext(r,from){if(r.days&&r.days.length>1&&!r.__one){const c=r.days.map(d=>schNext({...r,days:[d],day:d,__one:1},from)).filter(Boolean).sort((x,y)=>x-y);return c[0]||null}
+  if(r.freq==='m'&&isNaN(+r.day)){if(!r.on&&!from)return null;const base=from||SCH_NOW;const [h,m]=r.time;const at=(y,mo)=>{if(/^1st/.test(r.day))return new Date(y,mo,1,h,m);if(/^15th/.test(r.day))return new Date(y,mo,15,h,m);if(/^Last/.test(r.day))return new Date(y,mo+1,0,h,m);const d1=new Date(y,mo,1);return new Date(y,mo,1+((8-d1.getDay())%7)+7,h,m)};
+    let d=at(base.getFullYear(),base.getMonth());if(d<=base)d=at(base.getFullYear(),base.getMonth()+1);return r.until&&d>r.until?null:d}
+  if(!r.on&&!from)return null;const base=from||SCH_NOW;const [h,m]=r.time;let d;
   if(r.freq==='w'){d=new Date(base);d.setHours(h,m,0,0);d.setDate(d.getDate()+(DAYN[r.day]-d.getDay()+7)%7);if(d<=base)d.setDate(d.getDate()+7)}
   else{d=new Date(base.getFullYear(),base.getMonth(),+r.day,h,m);if(d<=base)d=new Date(base.getFullYear(),base.getMonth()+1,+r.day,h,m)}
   return r.until&&d>r.until?null:d}
-const schTxt=r=>(r.freq==='w'?`Every ${DAYL[r.day]} at ${tm(r.time)}`:`Every month on day ${r.day} at ${tm(r.time)}`)+(r.until?`<small class="note" style="display:block">until ${fmtD2(r.until)}</small>`:'');
+const schTxt=r=>(r.days&&r.days.length?(r.freq==='w'?`Every ${r.days.map(d=>DAYL[d]).join(', ')} at ${tm(r.time)}`:`${r.days.join(', ')} at ${tm(r.time)}`):r.freq==='w'?`Every ${DAYL[r.day]} at ${tm(r.time)}`:`Every month on day ${r.day} at ${tm(r.time)}`)+(r.until?`<small class="note" style="display:block">until ${fmtD2(r.until)}</small>`:'');
 const mkSched=o=>({id:(S.schSeq=(S.schSeq||0)+1),on:true,fmts:['xls'],rec:1,time:[19,0],freq:'w',day:'Mon',until:null,created:SCH_NOW,...o});
 S.scheds=[mkSched({n:'Dealer Engagement Report',rep:'Dealer Engagement',fmts:['xls','pdf'],created:new Date(2026,9,1)}),mkSched({n:'Dealer Engagement Report',rep:'Dealer Engagement',time:[20,0],on:false,created:new Date(2026,9,20)}),mkSched({n:'Dealer Engagement Report',rep:'Dealer Engagement',time:[19,30],on:false,created:new Date(2026,10,2)})];
 
@@ -1462,7 +1465,7 @@ function popVM() {
   if (p.kind === 'export') {
     const r = x => RAD(x, S.xt === x, () => { S.xt = x; });
     kids = [KI([r('Dealer Engagement Report'), r('User Activity Report'), TX('CONTENT COMPLETION REPORTS', 'cap'), r('Assigned Training Completion'), r('All Content Completion')], 'clist pad8'),
-      KI([LK('Schedule Report', () => { closePop(); S.editSch = null; S.freq = null; S.day = null; openDrawer('schedule'); }, 'b7'), SPC, B('Export', () => { closePop(); S.rTab = 'one'; S.exports.unshift({ n: S.xt, d: S.dash, p: S.period, t: new Date().toLocaleString() }); toast(`${S.xt} is being prepared — see Reports & Analytics`); }, 'btn pri', { car: P.down })], 'row pf')];
+      KI([LK('Schedule Report', () => { closePop(); S.editSch = null; S.freq = null; S.day = null; S.sd = null; S.schCa = null; openDrawer('schedule'); }, 'b7'), SPC, B('Export', () => { closePop(); S.rTab = 'one'; S.exports.unshift({ n: S.xt, d: S.dash, p: S.period, t: new Date().toLocaleString() }); toast(`${S.xt} is being prepared — see Reports & Analytics`); }, 'btn pri', { car: P.down })], 'row pf')];
     cls = 'popx w330';
   }
   if (p.kind === 'manage') {
@@ -1482,6 +1485,8 @@ function popVM() {
   if (p.kind === 'bmseltag') { tagsInit(); kids = [KI([TX('SELECT EVERYTHING TAGGED', 'cap')].concat(TAGS.map(t => { const n = BM.filter(b => tagsOf(b).includes(t)).length; return B(t, () => { const sl = S.bsel || (S.bsel = new Set()); BM.forEach(b => { if (tagsOf(b).includes(t)) sl.add(b.n); }); closePop(); toast(`Selected ${n} bookmark${n === 1 ? '' : 's'} tagged \u201c${t}\u201d`, 'ok'); }, 'mi', { sub: String(n), dis: !n }); })), 'mlist')]; cls = 'popx w280'; }
   if (p.kind === 'lfilt') { kids = [KI([TX('FILTER BY', 'cap'), CHK('Assigned training only', S.lAsg, () => { S.lAsg = !S.lAsg; })], 'clist pad8')]; cls = 'popx w260'; }
   if (p.kind === 'afdep' || p.kind === 'afrole') kids = afPopKids(p);
+  if (p.kind === 'caexp') { const f = caF(null), x = fmt => { closePop(); S.exports.unshift({ n: 'Content Analytics Report', d: p.data.scopeTxt, p: f.period, t: new Date().toLocaleString(), ft: fmt }); toast('Export is being prepared — see Reports & Analytics › One Time Exports'); };
+    kids = [KI([B('Excel — summary and every item', () => x('Excel'), 'mi'), B('PDF — this page', () => x('PDF'), 'mi')], 'mlist')]; cls = 'popx w280'; }
   if (p.kind === 'cuaval') { kids = cuaPopKids(p); cls = 'popx w300'; }
   if (p.kind === 'fadd') kids = fAddKids(p);
   return [catcher, { cls, bcls: 'pop-in', st, kids }];
@@ -2272,7 +2277,7 @@ function caKids(lock, side) {
     [TX('Department', 'cfh cfsep'), opt('All departments', !f.dept, () => { base.dept = ''; })], DEPTS.map(dp => opt(dp, f.dept === dp, () => { base.dept = dp; })),
     lock ? [] : [TX('Dealership Scope', 'cfh cfsep'), sel('mavp', 'All MAVPs', MAVPS.filter(m => m !== 'Unknown'), 'MAVP'), sel('grp', 'All groups', GROUPS, 'Group'), sel('store', 'All dealerships', DEALERS.map(x => x.name), 'Dealership')],
     any ? [LK('Clear all filters', () => Object.assign(base, { types: [], dept: '', mavp: '', grp: '', store: '', q: '' }), 'b6 cfclr')] : []);
-  const acts = lock ? [] : [KI([SPC, B('Schedule', () => { S.scheds.push(mkSched({ n: 'Content Analytics Report', rep: 'Top Content' + (f.types.length ? ' (' + f.types.join(', ') + ')' : ''), fmts: ['xls', 'pdf'], time: [8, 0] })); toast('Scheduled weekly \u2014 see Reports & Analytics \u203a Scheduled Reports', 'ok'); }, 'btn', { ico: P.clock }), B('Export', () => { S.exports.unshift({ n: 'Content Analytics \u2013 Top content' + (f.types.length ? ' (' + f.types.join(', ') + ')' : ''), d: scopeTxt, p: f.period, t: new Date().toLocaleString() }); toast('Export is being prepared \u2014 see Reports & Analytics \u203a One Time Exports'); }, 'btn', { ico: P.doc })], 'row', 'cfr cfa')];
+  const acts = lock ? [] : [KI([SPC, B('Schedule', () => { S.xt = 'Content Analytics Report'; S.schCa = JSON.parse(JSON.stringify(f)); S.editSch = null; S.freq = null; S.sd = null; openDrawer('schedule'); }, 'btn casch', { ico: P.clock }), B('Export', () => {}, 'btn caexp', { ico: P.doc, car: P.down, go: A(e => openPop(e, 'caexp', { scopeTxt })) })], 'row', 'cfr cfa')];
   return [KI(panel, 'cfp', 'cfl')].concat(acts, ks.slice(3).map(x => ({ ...x, cls: (x.cls || '') + ' cfr' })));
 }
 function cstatsVM() {
@@ -2305,16 +2310,27 @@ function reportsVM() {
   if (S.rTab === 'one') return [H, tabs, BX('band', [S.exports.length ? KT({ head: ['Report', 'Dashboard', 'Period', 'Requested', 'Status', ''].map(h => HD(h)), rows: S.exports.map(r => ({ cells: [C({ t: r.n, tc: 'b7' }), C(r.d), C(r.p), C(r.t), C({ b: 'Ready', bc: 'badge b-good' }), C({ a: 'Download', go: A(() => toast('Downloads are disabled in the prototype')) })] })) }, 'card') : KE('No exports yet', 'Your downloads will appear here', 'tall')])];
   const q = (S.schQ || '').toLowerCase(), dd = S.schSort || 1;
   const L = S.scheds.filter(r => !q || (r.n + ' ' + r.rep).toLowerCase().includes(q)).slice().sort((a, b) => { const x = schNext(a), y = schNext(b); if (!x && !y) return 0; if (!x) return 1; if (!y) return -1; return (x - y) * dd; });
-  const rows = L.map(r => { const nx = schNext(r); return { cells: [C({ t: r.n, w: 'nw' }), C({ links: r.fmts.map(f2 => ({ t: (f2 === 'pdf' ? '📄 ' : '📊 ') + r.rep, go: A(() => toast('Downloads are disabled in the prototype')) })), c: 'col' }), C({ t: schTxt(r).replace(/<small[^>]*>/, ' · ').replace(/<[^>]+>/g, ''), w: 'nw' }), C({ t: '👥 ' + r.rec }), C({ t: nx ? `${fmtD2(nx)} | ${tm([nx.getHours(), nx.getMinutes()])}` : '-', w: 'nw' }), C({ links: [], t: '' , c: 'swc', ...{} }), C({ links: [{ t: 'Sent History', go: A(() => openModal('hist', { r })) }, { t: 'Edit', go: A(() => { S.editSch = r.id; S.xt = r.n; S.freq = r.freq; S.day = r.day; openDrawer('schedule'); }) }] })], sw: r }; });
+  const rows = L.map(r => { const nx = schNext(r); return { cells: [C({ t: r.n, w: 'nw' }), C({ links: r.fmts.map(f2 => ({ t: (f2 === 'pdf' ? '📄 ' : '📊 ') + r.rep, go: A(() => toast('Downloads are disabled in the prototype')) })), c: 'col' }), C({ t: schTxt(r).replace(/<small[^>]*>/, ' · ').replace(/<[^>]+>/g, ''), w: 'nw' }), C({ t: '👥 ' + r.rec }), C({ t: nx ? `${fmtD2(nx)} | ${tm([nx.getHours(), nx.getMinutes()])}` : '-', w: 'nw' }), C({ links: [], t: '' , c: 'swc', ...{} }), C({ links: [{ t: 'Sent History', go: A(() => openModal('hist', { r })) }, { t: 'Edit', go: A(() => { S.editSch = r.id; S.xt = r.n; S.freq = r.freq; S.day = r.day; S.schCa = r.ca || null; S.sd = { days: r.days ? [...r.days] : [r.day], start: ymd(TODAY), end: r.until ? ymd(r.until) : '', time: tm(r.time), rec: SCH_USERS().slice(0, r.rec || 1), fmts: [...(r.fmts || ['xls'])], rq: '' }; openDrawer('schedule'); }) }] })], sw: r }; });
   rows.forEach(rw => { const r = rw.sw; rw.cells[5] = C({ links: [{ t: r.on ? '● On' : '○ Off', go: A(() => { r.on = !r.on; toast(r.on ? 'Schedule turned on' : 'Schedule paused — no reports will be sent'); }) }], c: r.on ? 'swon' : 'swoff' }); });
   return [H, tabs, BX('band', [KI([SR('Search Report', S.schQ, v => { S.schQ = v; }, 'wb w360')], 'row', 'mb16'), L.length ? KT({ head: [HD('Report Name'), HD('Report'), HD('Schedule'), HD('Recipients'), { l: 'Next Run', c: 's', ar: dd > 0 ? '↑' : '↓', go: A(() => { S.schSort = (S.schSort || 1) * -1; }) }, HD('Status'), HD('Action')], rows, foot: `1–${L.length} of ${L.length}` }, 'card') : KE(q ? 'No reports match your search' : 'No scheduled reports', q ? 'Try another name' : 'Your schedules will appear here', 'tall')])];
 }
+const SCH_MONTHLY = ['1st of every month', '15th of every month', 'Last day of the month', '2nd Monday of every month'];
+const SCH_TIMES = Array.from({ length: 48 }, (_, i) => tm([Math.floor(i / 2), (i % 2) * 30]));
+const SCH_USERS = () => ['Me', nm2(3), nm2(5), nm2(8), nm2(11), nm2(13)];
 function schedKids() {
+  const sd = S.sd || (S.sd = { days: [], start: ymd(TODAY), end: '', time: '07:00 PM', rec: ['Me'], fmts: ['xls'], rq: '' });
   const w = S.freq === 'w', m = S.freq === 'm';
-  const k = [KN('Select Frequency:', '', 'mb8'), { opts: [['w', 'Every Week', 'Choose a day of the week'], ['m', 'Every Month', 'Choose a day or occurrence']].map(([v, t, s]) => ({ t, s, on: S.freq === v ? 'on' : '', checked: S.freq === v, go: A(() => { S.freq = v; S.day = null; }) })), oc: 'og2', cls: '' }];
-  if (w) k.push(KN('Day of the week', '', 'mt18 mb8'), KI(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(d => B(d, () => { S.day = d; }, 'pill ' + (S.day === d ? 'on' : ''))), 'pills'));
-  if (m) k.push(KN('Day of the month', '', 'mt18 mb8'), KI(['1', '5', '10', '15', '20', '25', '28'].map(d => B(d, () => { S.day = d; }, 'pill ' + (S.day == d ? 'on' : ''))), 'pills'));
-  k.push(KI([SPC, B('Cancel', () => closeDrawer(), 'btn'), B(S.editSch ? 'Save Changes' : 'Schedule Report', () => { const o = { n: S.xt, rep: S.xt.replace(/ Report$/, ''), freq: S.freq, day: S.day }; S.rTab = 'sch'; if (S.editSch) { Object.assign(S.scheds.find(r => r.id === S.editSch), o); S.editSch = null; closeDrawer(); toast('Schedule updated'); } else { S.scheds.push(mkSched(o)); closeDrawer(); toast('Report scheduled — see Reports & Analytics › Scheduled Reports'); } }, 'btn pri', { dis: !(S.freq && S.day) })], 'row', 'dfk'));
+  const tog = (arr, v) => arr.includes(v) ? arr.splice(arr.indexOf(v), 1) : arr.push(v);
+  const k = [KN('Select Frequency:', '', 'mb8'), { opts: [['w', 'Every Week', 'Choose a day of the week'], ['m', 'Every Month', 'Choose a day or occurence']].map(([v, t, s2]) => ({ t, s: s2, on: S.freq === v ? 'on' : '', checked: S.freq === v, go: A(() => { S.freq = v; sd.days = []; }) })), oc: 'og2', cls: '' }];
+  if (w) k.push(KN('Every Week On', '', 'mt18 mb8'), KI(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map(d => CHK(d, sd.days.includes(d), () => tog(sd.days, d))), 'row wrap'));
+  if (m) k.push(KN('Every Month On', '', 'mt18 mb8'), KI(SCH_MONTHLY.map(d => CHK(d, sd.days.includes(d), () => tog(sd.days, d))), 'clist'));
+  k.push(KN('Select Time Period', '', 'mt18 mb8'), KI([IN('Start Date', sd.start, v => { sd.start = v; }, { type: 'date', min: ymd(TODAY) }), IN('End Date (optional)', sd.end, v => { sd.end = v; }, { type: 'date', min: sd.start || ymd(TODAY) })], 'row'),
+    KN('Send at EST', '', 'mt18 mb8'), KI([SEL('Send at EST', sd.time, SCH_TIMES, v => { sd.time = v; }, 'msel')], 'row'),
+    KN('Recipients', '', 'mt18 mb8'), KI([SR('Select Users', sd.rq, v => { sd.rq = v; }, 'wb full')].concat(SCH_USERS().filter(u => !sd.rq || u.toLowerCase().includes(sd.rq.toLowerCase())).map(u => CHK(u, sd.rec.includes(u), () => tog(sd.rec, u)))), 'clist'),
+    KN('Select Report Type', '', 'mt18 mb8'), KI([CHK('PDF', sd.fmts.includes('pdf'), () => tog(sd.fmts, 'pdf')), CHK('Excel', sd.fmts.includes('xls'), () => tog(sd.fmts, 'xls'))], 'row'));
+  const valid = S.freq && sd.days.length && sd.start && (!sd.end || sd.end >= sd.start) && sd.rec.length && sd.fmts.length;
+  const toT = t => { const [hm, ap] = t.split(' '); const [h, mi] = hm.split(':').map(Number); return [(h % 12) + (ap === 'PM' ? 12 : 0), mi]; };
+  k.push(KI([SPC, B('Cancel', () => { S.sd = null; closeDrawer(); }, 'btn'), B(S.editSch ? 'Save Changes' : 'Schedule Report', () => { const o = { n: S.xt, rep: S.xt.replace(/ Report$/, ''), freq: S.freq, day: sd.days[0], days: [...sd.days], time: toT(sd.time), rec: sd.rec.length, fmts: [...sd.fmts], until: sd.end ? Dt(sd.end) : null, ...(S.schCa ? { ca: S.schCa } : {}) }; S.rTab = 'sch'; S.sd = null; S.schCa = null; if (S.editSch) { Object.assign(S.scheds.find(r => r.id === S.editSch), o); S.editSch = null; closeDrawer(); toast('Schedule updated'); } else { S.scheds.push(mkSched(o)); closeDrawer(); toast('Report scheduled — see Reports & Analytics › Scheduled Reports'); } }, 'btn pri', { dis: !valid })], 'row', 'dfk'));
   return k.map(x => ({ ...x, cls: (x.cls || '') + (x.cls && x.cls.includes('dfk') ? '' : ' dbk') }));
 }
 

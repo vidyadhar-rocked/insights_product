@@ -162,7 +162,7 @@ Still out of this initiative: relative due dates, the completion report email, b
 These exist in production and in the baseline but not in the requirement canvas. They are not stories. Ask Pen on Paper to bring the requirement canvas up to `prod-2026-12-13` where a story's screens touch them, so walkthroughs don't show old behaviour.
 
 1. "+ Custom Date" doesn't open the Select Date Range dialog.
-2. Schedule Report drawer is the old version (no weekly days or monthly options, start and end dates, send time, recipients, PDF or Excel, validation).
+2. ~~Schedule Report drawer is the old version~~ fixed 14 Dec with F1.1 (weekly days, monthly options, dates, send time, recipients, PDF / Excel, validation).
 3. Zero Activity: no Last Seen, per-platform push and app version, "Nudged for today" or Nudge All confirmation.
 4. Email Report has no success toast.
 5. View OTP has no Last Updated At column.

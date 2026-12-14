@@ -191,6 +191,16 @@
       "w": 1440,
       "x": 25840,
       "y": 0
+    },
+    "Story-F1-1.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "page": "stories",
+      "title": "F1.1 · Schedule and export Content Analytics",
+      "w": 1440,
+      "x": 27360,
+      "y": 0
     }
   },
   "createdOnFiles": {
@@ -221,7 +231,8 @@
     "Story-TR4.dc.html",
     "Story-G2-2.dc.html",
     "Story-G2-3.dc.html",
-    "Story-F1.dc.html"
+    "Story-F1.dc.html",
+    "Story-F1-1.dc.html"
   ],
   "pages": [
     {

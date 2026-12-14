@@ -1,7 +1,7 @@
 STORY({
  "id": "F1",
  "title": "Reports & Analytics › Content Analytics",
- "status": "design",
+ "status": "ready",
  "size": "L",
  "covers": [
   "F1 (content analytics)",
@@ -611,9 +611,15 @@ STORY({
    "date": "2026-12-14",
    "change": "Specified: 6 steps, 12 scenarios, 7 rules, 9 acceptance criteria, 2 non-blocking questions. Canvas: production’s Period list (This Week, + Custom Date), Challenge label, Learning Paths coming soon and left out of Top content, bookmark icon on Top content rows, “Top 10 of n” footer.",
    "why": "PM answers on KPIs, completion rate, comparison and top content"
+  },
+  {
+   "version": "ready",
+   "date": "2026-12-14",
+   "change": "Marked ready for dev by the PM. Jira ticket RE-12914 created in Groomed Items, linked both ways.",
+   "why": "No blocking questions left"
   }
  ],
- "jira": "",
+ "jira": "RE-12914",
  "screens": [
   "Reports & Analytics › Content Analytics"
  ],

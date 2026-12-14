@@ -2,6 +2,11 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v51 · 14 Dec 2026 · canvas 1797260351-39a2
+- **What:** F1 marked ready; Jira RE-12914 created with the walkthrough link. F1.1 (schedule and export Content Analytics) specified: 4 steps, 9 scenarios, 5 rules, 7 acceptance criteria. Canvas: the Schedule Report drawer brought up to production (Every Week On days, Every Month On options, start and end dates, send time in EST, recipients, PDF / Excel, validation; Edit fills it in; next-run and schedule text handle several days); Content Analytics' Schedule opens it with the filters; Export offers Excel (summary and every item) or PDF (the page). Drift item 2 closed. (Version 1797259755-e7e6 in between was the type's own update.)
+- **Why:** PM, 14 Dec: production's drawer; each run uses the on-screen period as of the run date; Excel with every item, PDF of the page.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v50 · 14 Dec 2026 · canvas 1797259700-2275
 - **What:** G2.3 marked ready; Jira RE-12913 created with the walkthrough link. F1 (Content Analytics) specified: 6 steps, 12 scenarios, 7 rules, 9 acceptance criteria, 2 non-blocking questions. Canvas: production's Period list (This Week, + Custom Date), "Quizzes" shown as Challenge, Learning Paths coming soon and left out of Top content, the bookmark icon on Top content rows, footer "Top 10 of n · use Export for the full list". (Version 1797259218-15f2 in between was the canvas type's own update; every project file matched the record.)
 - **Why:** PM, 14 Dec: dashboard definitions for the KPIs; completion rate of those who opened, never above 100%; same days of the previous period; top 10 with Export.
