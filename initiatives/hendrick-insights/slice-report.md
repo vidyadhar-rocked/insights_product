@@ -23,7 +23,8 @@ The comparison covers what a user sees. Code and UI-string differences were only
 | 8b | AS3.2 | Remind learners every day in the last 3 days before the due date | C3 (reminders) | AS1, AS3.3 | S |
 | 8c | AS3.3 | Send all of a learner's due reminders once a day as one message | C3 (reminder delivery, backend) | AS3.1, AS3.2 | M |
 | 9 | ~~AS4~~ | ~~Auto-assign to learners who join later~~ **dropped 14 Dec (PM): role and department assignments already reach people who join later; the note moved into AS1** | C5 (auto-assign new learners) | AS1 | – |
-| 10 | TR1 | Assign & Track › Content: filter panel, Assigned by and search | E1 (rename Content Library), Training (assign + track) | E1 | M |
+| 10 | TR1 | Assign & Track › Content: filter panel, search and always-on selection | E1 (rename Content Library), Training (assign + track) | E1 | M |
+| 10a | TR1.1 | Assign & Track › Content: Assigned by filter | Training (assign + track) | TR1 | S |
 | 11 | E2 | Journeys: explain that partner and category don't apply | E2 (Journeys filter bug) | TR1 | S |
 | 12 | LP1 | Learning Paths as an assignable content type | (no request ID: design addition) | TR1, TX1 | M |
 | 13 | TR2 | Assign & Track › People: one row per person | Training (assign + track) | E1 | L |
@@ -83,9 +84,9 @@ Size is a first guess for grooming: S ≈ under 3 days, M ≈ a sprint, L ≈ mo
 
 13. Tabs: Content, People, Bookmarks (TR1)
 14. Pill filters become a left panel: Content Type, Partners and Categories, each with counts; content types have info tooltips (TR1)
-15. Assigned by filter (Anyone, Me, other assigners) with its own empty state (TR1)
+15. Assigned by filter (Anyone, Me, other assigners) with its own empty state (TR1.1)
 16. Search within the current type, partner and category (TR1)
-17. Row checkboxes always shown, with a bottom bar (n selected, Select All, Continue to Assign) instead of the Assign Content select mode; bookmark icon per row (TR1)
+17. Row checkboxes always shown, with a bottom bar (n selected, Select All, Continue to Assign) instead of the Assign Content select mode (TR1); the bookmark icon per row is G2.1
 18. Journeys ignore Partner and Category, with the note "Journeys aren't grouped by partner or category" (E2)
 19. New content type Learning Paths (also in learner stats and Content Analytics) (LP1)
 
@@ -149,7 +150,7 @@ Size is a first guess for grooming: S ≈ under 3 days, M ≈ a sprint, L ≈ mo
 5. **E2** is agreed with Hendrick: partner and category don't make sense for journeys, so those filters are left out for them.
 6. **Recurring assignments** are on hold. That needs a bigger discussion and is out of this initiative.
 7. **Auto-assign to learners who join later (C5)**: AS4 dropped 14 Dec (PM). Role and department assignments already reach people who join later, so AS1 only states it on Review & Confirm.
-8. **Due date is mandatory** for every assignment (AS1), so auto-assign always stops at the due date. Joining later covers new and moved learners, who get the same notifications and reminders.
+8. **Due date is mandatory** for every assignment (AS1), and joining later is covered by AS1 (AS4 dropped). Learners who join later follow the notification and reminder choices made at assignment.
 9. **Group column** can't be hidden in Manage Data (B1).
 10. **Dashboard columns:** Hendrick - VP shows 8 columns, not RockED Internal's 19. The baseline gets a Hendrick override, including Hendrick's Manage Data dropdown. The requirement canvas (8 + Group) is right, so this is no longer drift.
 

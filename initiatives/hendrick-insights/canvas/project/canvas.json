@@ -111,6 +111,26 @@
       "w": 1440,
       "x": 13680,
       "y": 0
+    },
+    "Story-TR1.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "page": "stories",
+      "title": "TR1 · Assign & Track › Content: filter panel, search and always-on selection",
+      "w": 1440,
+      "x": 15200,
+      "y": 0
+    },
+    "Story-TR1-1.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "page": "stories",
+      "title": "TR1.1 · Assign & Track › Content: Assigned by filter",
+      "w": 1440,
+      "x": 16720,
+      "y": 0
     }
   },
   "createdOnFiles": {
@@ -133,7 +153,9 @@
     "Story-AS3.dc.html",
     "Story-AS3-1.dc.html",
     "Story-AS3-2.dc.html",
-    "Story-AS3-3.dc.html"
+    "Story-AS3-3.dc.html",
+    "Story-TR1.dc.html",
+    "Story-TR1-1.dc.html"
   ],
   "pages": [
     {

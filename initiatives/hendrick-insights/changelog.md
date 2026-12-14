@@ -2,6 +2,12 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v35 · 14 Dec 2026 · canvas 1797250669-cf6b
+- **What:** TR1 (filter panel, search, always-on selection) specified: 5 steps, 8 scenarios, 7 rules, 9 acceptance criteria. Assigned by split into a new story, TR1.1. The bookmark icon on rows is G2.1's, not TR1's. Slice report: stale "auto-assign stops at the due date" line corrected. No screen changed (the prototype already had these designs).
+- **Why:** PM, 14 Dec: tab bar now with other tabs as they ship; one partner and category always selected; ticks kept across filters; Assigned by separate.
+- **Not checked visually:** the new walkthrough targets (`.trt`, `.cfl`, `.cfr .srch`, `.abar`) were taken from the markup and not played, because the preview tool does not open this canvas.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v34 · 14 Dec 2026 · canvas 1797248783-dc70
 - **What:** AS1 marked ready for dev; RE-12850 updated with the two custom rule answers and a comment.
 - **Why:** PM, 14 Dec.
