@@ -1,7 +1,7 @@
 STORY({
  "id": "G2.3",
  "title": "Assign from Bookmarks",
- "status": "design",
+ "status": "ready",
  "size": "S",
  "covers": [
   "G2 (bookmarks)"
@@ -252,9 +252,15 @@ STORY({
    "date": "2026-12-14",
    "change": "Specified: 3 steps, 6 scenarios, 4 rules, 5 acceptance criteria. Canvas: Continue to Assign on Bookmarks leaves out items that can’t be assigned, with a warning in the drawer, or shows a toast when none can.",
    "why": "PM answers"
+  },
+  {
+   "version": "ready",
+   "date": "2026-12-14",
+   "change": "Marked ready for dev by the PM. Jira ticket RE-12913 created in Groomed Items, linked both ways.",
+   "why": "No blocking questions left"
   }
  ],
- "jira": "",
+ "jira": "RE-12913",
  "screens": [
   "Assign & Track › Bookmarks",
   "Assign drawer"

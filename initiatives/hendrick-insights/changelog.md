@@ -2,6 +2,11 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v50 · 14 Dec 2026 · canvas 1797259700-2275
+- **What:** G2.3 marked ready; Jira RE-12913 created with the walkthrough link. F1 (Content Analytics) specified: 6 steps, 12 scenarios, 7 rules, 9 acceptance criteria, 2 non-blocking questions. Canvas: production's Period list (This Week, + Custom Date), "Quizzes" shown as Challenge, Learning Paths coming soon and left out of Top content, the bookmark icon on Top content rows, footer "Top 10 of n · use Export for the full list". (Version 1797259218-15f2 in between was the canvas type's own update; every project file matched the record.)
+- **Why:** PM, 14 Dec: dashboard definitions for the KPIs; completion rate of those who opened, never above 100%; same days of the previous period; top 10 with Export.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v49 · 14 Dec 2026 · canvas 1797259169-d1d9
 - **What:** G2.2 marked ready; Jira RE-12912 created with the walkthrough link. G2.3 (assign from Bookmarks) specified: 3 steps, 6 scenarios, 4 rules, 5 acceptance criteria. Canvas: Continue to Assign on Bookmarks leaves out items that can't be assigned (Learning Paths until LP1; later stories and guides), with a warning on step 1 and Review; with nothing assignable, a toast instead. The selection is kept after assigning.
 - **Why:** PM, 14 Dec.

@@ -1,7 +1,7 @@
 # Hendrick Insights requests
 
 - **Requirement canvas:** [Insights Prototype – Hendrick VP (left filter panel)](https://claude.ai/artifact/UCUHcKoc4d69BTx2mgZvT9), owned by Vidyadhar in RockED's organization. It was copied on 13 Dec 2026 from Pen on Paper's canvas (https://claude.ai/artifact/6sM9GimjvjV5uvEjfuAJPK, version 1797164092-b642), which is now retired. Designers edit the new canvas as invited editors.
-- **Last saved version:** v49 (canvas 1797259169-d1d9).
+- **Last saved version:** v50 (canvas 1797259700-2275).
 - **Started from baseline:** none recorded. It was built before the baseline canvas existed. After the first baseline sync, slice against that baseline.
 - **Source requests:** Hendrick · RockED Insights Dev Requests (Nov 2026). Design decisions so far are in the Claude project note `claude/hendrick-insights-requests-analysis.md`.
 - **Next steps:**
