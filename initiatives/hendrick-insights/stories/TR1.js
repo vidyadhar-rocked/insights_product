@@ -1,8 +1,8 @@
 STORY({
   id:'TR1',
   title:'Assign & Track › Content: filter panel, search and always-on selection',
-  status:'design',
-  jira:'',
+  status:'ready',
+  jira:'RE-12893',
   size:'M',
   covers:['E1 (rename Content Library)','Training (assign + track)'],
   summary:'As a Hendrick manager choosing what to assign, I want to filter content by type, partner and category in a side panel, search it, and tick several items at once, so that I can find the right training quickly and send it to Assign in one go.',
@@ -24,7 +24,6 @@ STORY({
     'The search box sits above the list and searches names within the selected type, partner and category. Upload Excel to Assign stays next to it, unchanged.',
     'Each row keeps production’s layout and links: thumbnail, name (opens the Overview drawer), “<Type> ID: n • r Rating”, and Completion Stats. Production’s Assign Content button is removed. Instead, every row has a checkbox. A bar fixed to the bottom of the page shows “n content selected”, Select All, Deselect All (when something is selected) and Continue to Assign, which is disabled until something is selected.',
     'Select All ticks only the rows visible on the current page, as production does today; it doesn’t reach other pages. Ticks stay when the type, partner, category or search changes, so one assignment can mix partners and types. The count in the bar is the total ticked. Continue to Assign opens the Assign drawer (AS1) with everything ticked.',
-    'The prototype also shows an Assigned by control: that is TR1.1 and not part of this story.',
     'Not changing: the list rows and their drawers, the footer pagination, and Upload Excel to Assign. The Assigned by filter is TR1.1, the bookmark icon is G2.1, and the Journeys note is E2.'
   ],
   outOfScope:[
@@ -109,6 +108,7 @@ STORY({
     {date:'14 Dec 2026', source:'PM (Vidyadhar)', note:'Decided: a tab bar now, other tabs as they ship; one partner and one category always selected, no All; ticks kept across filters; Assigned by is a separate story (TR1.1); Select All covers only the visible page, as production; Learning Paths shown as coming soon until LP1.'}
   ],
   history:[
+    {version:'ready', date:'2026-12-14', change:'Marked ready for dev by the PM. Jira ticket RE-12893 created in Groomed Items, linked both ways.', why:'No blocking questions left'},
     {version:'pm-corrections', date:'2026-12-14', change:'Accepted proposals moved out of Questions (they were already in the description and rules; the decisions are listed under Why). Select All limited to the visible page. Learning Paths shown disabled with “Coming soon”: canvas changed, with a new scenario and acceptance criterion.', why:'PM corrections before ready'},
     {version:'review', date:'2026-12-14', change:'Review gate run: no blocking findings. Added a note that the Assigned by control and Learning Paths type shown in the prototype are TR1.1 and LP1; one more non-blocking question for engineering.', why:'Ready gate'},
     {version:'1797168034-2ef3', date:'2026-12-13', change:'Candidate story from the slice', why:'Slice 2026-12-13, updated with the PM’s calls'},

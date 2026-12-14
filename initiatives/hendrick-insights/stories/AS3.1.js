@@ -238,24 +238,7 @@ STORY({
    "then": "the summary shows my Scheduled reminder choice"
   }
  ],
- "questions": [
-  {
-   "q": "Which day does the week start on: Monday or Sunday?",
-   "owner": "Vidyadhar",
-   "blocks": false,
-   "resolved": true,
-   "proposal": "Monday.",
-   "answer": "Monday, as proposed (PM, 14 Dec 2026)."
-  },
-  {
-   "q": "Reminders are not counted from the assignment date but sent on the first day of each week or month.",
-   "owner": "Vidyadhar",
-   "blocks": true,
-   "resolved": true,
-   "answer": "Yes: first day of every week and every month (PM, 14 Dec 2026).",
-   "proposal": "Confirm with the PM."
-  }
- ],
+ "questions": [],
  "why": [
   {
    "date": "Nov 2026",
@@ -266,6 +249,16 @@ STORY({
    "date": "14 Dec 2026",
    "source": "PM (Vidyadhar)",
    "note": "Assignment notification, scheduled reminders and due date reminders are separate stories; reminders are sent once a day, clubbed together (AS3.3)."
+  },
+  {
+   "date": "14 Dec 2026",
+   "source": "Decision (Vidyadhar)",
+   "note": "Which day does the week start on: Monday or Sunday? Monday, as proposed"
+  },
+  {
+   "date": "14 Dec 2026",
+   "source": "Decision (Vidyadhar)",
+   "note": "Reminders are not counted from the assignment date but sent on the first day of each week or month. Yes: first day of every week and every month"
   }
  ],
  "history": [
@@ -292,6 +285,12 @@ STORY({
    "date": "2026-12-14",
    "change": "Week starts on Monday (proposal accepted). Marked ready. Ticket RE-12891 in Groomed Items.",
    "why": "PM accepted the proposal"
+  },
+  {
+   "version": "questions-cleanup",
+   "date": "2026-12-14",
+   "change": "2 answered questions moved from Questions to Why as decisions; 0 still open. No behaviour change, Jira ticket unchanged.",
+   "why": "PM: accepted proposals belong in the story, not in Questions"
   }
  ],
  "jira": "RE-12891"

@@ -2,6 +2,11 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v37 · 14 Dec 2026 · canvas 1797251866-d56a
+- **What:** TR1 marked ready; Jira RE-12893 created in Groomed Items, with the walkthrough web link. Answered questions moved from Questions to Why as dated decisions in AS1, AS3, AS3.1, AS3.2, AS3.3, B1, E1, G1, OV1 and TX1 (38 in all). Tickets list only open questions, so none changed; those stories stay ready. Story files rewritten in one JSON format.
+- **Why:** PM, 14 Dec: accepted proposals belong in the story, not under Questions.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v36 · 14 Dec 2026 · canvas 1797251632-0cd5
 - **What:** Assign & Track › Content: Learning Paths in the Content Type panel is greyed out, with no count and a "Coming soon" tooltip, until LP1 ships. TR1: accepted proposals taken out of Questions (decisions listed under Why); Select All ticks only the visible page, as production; new scenario and acceptance criteria. LP1 notes that it lifts the Coming soon state.
 - **Why:** PM, 14 Dec: Learning Paths isn't in production yet; Select All stays as production.

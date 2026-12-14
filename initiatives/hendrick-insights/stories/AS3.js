@@ -198,16 +198,7 @@ STORY({
    "then": "the summary shows Assignment notification On or Off"
   }
  ],
- "questions": [
-  {
-   "q": "What do learners get today when content is assigned? Production’s assign request has no notify flag.",
-   "owner": "Vidyadhar",
-   "blocks": true,
-   "resolved": true,
-   "answer": "A push and an email. AS3 keeps that as the default and adds the switch to turn it off (PM, 14 Dec 2026).",
-   "proposal": "Confirm with the PM."
-  }
- ],
+ "questions": [],
  "why": [
   {
    "date": "Nov 2026",
@@ -218,6 +209,11 @@ STORY({
    "date": "14 Dec 2026",
    "source": "PM (Vidyadhar)",
    "note": "Assignment notification, scheduled reminders and due date reminders are separate stories; reminders are sent once a day, clubbed together (AS3.3)."
+  },
+  {
+   "date": "14 Dec 2026",
+   "source": "Decision (Vidyadhar)",
+   "note": "What do learners get today when content is assigned? Production’s assign request has no notify flag. A push and an email. AS3 keeps that as the default and adds the switch to turn it off"
   }
  ],
  "history": [
@@ -244,6 +240,12 @@ STORY({
    "date": "2026-12-14",
    "change": "Marked ready by the PM. Ticket RE-12890 in Groomed Items.",
    "why": "PM: good to go"
+  },
+  {
+   "version": "questions-cleanup",
+   "date": "2026-12-14",
+   "change": "1 answered question moved from Questions to Why as decisions; 0 still open. No behaviour change, Jira ticket unchanged.",
+   "why": "PM: accepted proposals belong in the story, not in Questions"
   }
  ],
  "jira": "RE-12890"

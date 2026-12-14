@@ -243,35 +243,11 @@ STORY({
  ],
  "questions": [
   {
-   "q": "What time of day is the daily message sent, and in whose time zone (the learner’s dealership)?",
-   "owner": "Vidyadhar",
-   "blocks": true,
-   "resolved": true,
-   "proposal": "Mid-morning (for example 9:00) in the learner’s dealership time zone.",
-   "answer": "8:30 am in the learner’s dealership time zone (PM, 14 Dec 2026)."
-  },
-  {
-   "q": "How many items do the email and push list?",
-   "owner": "Vidyadhar",
-   "blocks": true,
-   "resolved": true,
-   "proposal": "List up to 10, then “and N more” linking to the app.",
-   "answer": "Push: only the number of items due. Email: every item (PM, 14 Dec 2026)."
-  },
-  {
    "q": "What do the daily email and push look like and say?",
    "owner": "Vidyadhar",
    "blocks": true,
    "resolved": false,
    "proposal": "PM is working on the design and copy with the team."
-  },
-  {
-   "q": "Is the daily message sent for reminders only, or do manual completion nudges also join it?",
-   "owner": "Vidyadhar",
-   "blocks": true,
-   "resolved": true,
-   "answer": "Reminders only. Manual completion nudges, inactivity nudges and assignment notifications stay separate (PM, 14 Dec 2026).",
-   "proposal": "Confirm with the PM."
   },
   {
    "q": "The daily reminder email and push need their own template design, made with the marketing and design teams.",
@@ -291,6 +267,21 @@ STORY({
    "date": "14 Dec 2026",
    "source": "PM (Vidyadhar)",
    "note": "Assignment notification, scheduled reminders and due date reminders are separate stories; reminders are sent once a day, clubbed together (AS3.3)."
+  },
+  {
+   "date": "14 Dec 2026",
+   "source": "Decision (Vidyadhar)",
+   "note": "What time of day is the daily message sent, and in whose time zone (the learner’s dealership)? 8:30 am in the learner’s dealership time zone"
+  },
+  {
+   "date": "14 Dec 2026",
+   "source": "Decision (Vidyadhar)",
+   "note": "How many items do the email and push list? Push: only the number of items due. Email: every item"
+  },
+  {
+   "date": "14 Dec 2026",
+   "source": "Decision (Vidyadhar)",
+   "note": "Is the daily message sent for reminders only, or do manual completion nudges also join it? Reminders only. Manual completion nudges, inactivity nudges and assignment notifications stay separate"
   }
  ],
  "history": [
@@ -323,6 +314,12 @@ STORY({
    "date": "2026-12-14",
    "change": "Send time 8:30 am dealership time; push gives only the count; email lists every item. Design and copy still open with the PM.",
    "why": "PM"
+  },
+  {
+   "version": "questions-cleanup",
+   "date": "2026-12-14",
+   "change": "3 answered questions moved from Questions to Why as decisions; 2 still open. No behaviour change, Jira ticket unchanged.",
+   "why": "PM: accepted proposals belong in the story, not in Questions"
   }
  ]
 });

@@ -234,24 +234,7 @@ STORY({
    "then": "the summary shows my Due date reminder choice, and my scheduled reminder too if it is on"
   }
  ],
- "questions": [
-  {
-   "q": "Does the daily reminder include the due date itself?",
-   "owner": "Vidyadhar",
-   "blocks": false,
-   "resolved": true,
-   "proposal": "Yes: from 3 days before through the due date, so up to 4 reminders.",
-   "answer": "Yes: from 3 days before through the due date, so up to 4 reminders (PM, 14 Dec 2026)."
-  },
-  {
-   "q": "The due date reminder repeats daily and is available for every due date.",
-   "owner": "Vidyadhar",
-   "blocks": true,
-   "resolved": true,
-   "answer": "Yes: every day until the due date, and it never disables itself (PM, 14 Dec 2026).",
-   "proposal": "Confirm with the PM."
-  }
- ],
+ "questions": [],
  "why": [
   {
    "date": "Nov 2026",
@@ -262,6 +245,16 @@ STORY({
    "date": "14 Dec 2026",
    "source": "PM (Vidyadhar)",
    "note": "Assignment notification, scheduled reminders and due date reminders are separate stories; reminders are sent once a day, clubbed together (AS3.3)."
+  },
+  {
+   "date": "14 Dec 2026",
+   "source": "Decision (Vidyadhar)",
+   "note": "Does the daily reminder include the due date itself? Yes: from 3 days before through the due date, so up to 4 reminders"
+  },
+  {
+   "date": "14 Dec 2026",
+   "source": "Decision (Vidyadhar)",
+   "note": "The due date reminder repeats daily and is available for every due date. Yes: every day until the due date, and it never disables itself"
   }
  ],
  "history": [
@@ -288,6 +281,12 @@ STORY({
    "date": "2026-12-14",
    "change": "Due date itself gets a reminder, up to 4 in all (proposal accepted). Marked ready. Ticket RE-12892 in Groomed Items.",
    "why": "PM accepted the proposal"
+  },
+  {
+   "version": "questions-cleanup",
+   "date": "2026-12-14",
+   "change": "2 answered questions moved from Questions to Why as decisions; 0 still open. No behaviour change, Jira ticket unchanged.",
+   "why": "PM: accepted proposals belong in the story, not in Questions"
   }
  ],
  "jira": "RE-12892"
