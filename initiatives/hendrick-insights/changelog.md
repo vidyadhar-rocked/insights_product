@@ -210,3 +210,11 @@ Newest first. One entry per saved version: what changed, why, and the canvas ver
 
 - **AS3 specified** (design): 6 steps, 14 scenarios, 9 rules, 9 acceptance criteria. PM calls: assignment already sends push and email (AS3 adds the off switch); reminders are separate from manual Nudge; default None; no editing reminders after assigning. One open question for engineering (reminder wording and send time), not blocking.
 - Canvas: the due-soon reminder is off and disabled when the due date is 3 days away or less. New AS3 story artboard. Walkthrough presets take modifiers (+weekly, +monthly, +soon, +quiet, +near).
+
+## v26 · 14 Dec 2026 · canvas 1797234341-685d
+
+- **AS3 split into four stories** (PM): AS3 notify switch (S), AS3.1 repeating reminders (S), AS3.2 due-soon reminders (S), AS3.3 daily reminder message, backend (M). All in design.
+- Due-soon reminder is now **daily from 3 days before the due date until the due date**, and no longer disables itself when the date is near.
+- Repeating reminders go on the **first day of every week or month**, not counted from the assignment date.
+- AS3.3: reminders are clubbed into one email and one push per learner per day. Assignment notifications, manual Nudge and inactivity nudges stay separate. Canvas: a note under Reminders on step 3.
+- Open, not blocking: week start day (AS3.1), whether the due date itself gets a reminder (AS3.2), send time and time zone, item limit and wording (AS3.3).

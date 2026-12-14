@@ -13,6 +13,9 @@
 <script src="./story-layer/stories/G1.js"></script>
 <script src="./story-layer/stories/AS1.js"></script>
 <script src="./story-layer/stories/AS3.js"></script>
+<script src="./story-layer/stories/AS3.1.js"></script>
+<script src="./story-layer/stories/AS3.2.js"></script>
+<script src="./story-layer/stories/AS3.3.js"></script>
 <script src="./story-layer/stories/AS4.js"></script>
 <script src="./story-layer/stories/TR1.js"></script>
 <script src="./story-layer/stories/E2.js"></script>
@@ -1804,7 +1807,7 @@ function afPrevKids() { const a = S.af, st = a.step, out = [];
   return out; }
 function revKids(a) {
   const it = a.items, out = [];
-  const remTxt = [a.remind === 'None' ? '' : a.remind + ' until complete', a.due3 ? '3 days before due' : ''].filter(Boolean).join(' \u00b7 ') || 'None';
+  const remTxt = [a.remind === 'None' ? '' : a.remind + ' until complete', a.due3 ? 'Daily in the last 3 days' : ''].filter(Boolean).join(' \u00b7 ') || 'None';
   const tot = a.mode === 'people' ? a.users.size : afLearners();
   out.push(KI([TX('Due date', 'rl'), TX(afDueTxt(), 'rv2'), TX(' ', 'rsep'), TX('Reminders', 'rl'), TX(remTxt, 'rv2'), TX(' ', 'rsep'), TX('Notifications', 'rl'), TX(a.notify ? 'On' : 'Off', 'rv2')].concat(a.mode === 'people' ? [] : [TX(' ', 'rsep'), TX('Learners', 'rl'), TX(tot.toLocaleString(), 'rv2')]), 'row rvsum', 'rvsw')); if (a.mode !== 'people') out.push(KN(a.who === 'users' ? 'Only the people you selected get this. People who join later are not added.' : 'Auto-assign is on: people who join later and match this selection get it automatically, until the due date.', '', 'mb8'));
   const cid = x => { for (const arr of Object.values(CONTENT)) { const c = arr.find(c => c.n === x.n); if (c) return 1000 + c.id; } return 1000 + hh(x.n) % 9000; };
@@ -1845,7 +1848,7 @@ function revKids(a) {
 }
 function assignDrawer() {
   if (S.af.done) { const a = S.af, n = a.mode === 'people' ? a.users.size : afLearners(); const cf = Array.from({ length: 12 }, (_, i) => TX(' ', 'cf cf' + (i + 1))); const it = a.items;
-    const sum = { kv: [{ k: `Content (${it.length})`, v: it.slice(0, 3).map(x => ({ t: x.n, tag: x.t })).concat(it.length > 3 ? [{ t: `+${it.length - 3} more`, n: '' }] : []) }, { k: a.mode === 'people' ? 'People' : 'Learners', v: [{ t: a.mode === 'people' ? `${n} ${n === 1 ? 'person' : 'people'}` : `${n.toLocaleString()} learner${n === 1 ? '' : 's'}` }] }, { k: 'Due date', v: [{ t: afDueTxt() }] }, { k: 'Reminders', v: [{ t: [a.remind === 'None' ? '' : a.remind + ' until complete', a.due3 ? '3 days before due' : ''].filter(Boolean).join(' \u00b7 ') || 'None' }] }, { k: 'Notifications', v: [{ t: a.notify ? 'Learners were notified' : 'Assigned quietly (no notification)' }] }], cls: 'dbk okkv' };
+    const sum = { kv: [{ k: `Content (${it.length})`, v: it.slice(0, 3).map(x => ({ t: x.n, tag: x.t })).concat(it.length > 3 ? [{ t: `+${it.length - 3} more`, n: '' }] : []) }, { k: a.mode === 'people' ? 'People' : 'Learners', v: [{ t: a.mode === 'people' ? `${n} ${n === 1 ? 'person' : 'people'}` : `${n.toLocaleString()} learner${n === 1 ? '' : 's'}` }] }, { k: 'Due date', v: [{ t: afDueTxt() }] }, { k: 'Reminders', v: [{ t: [a.remind === 'None' ? '' : a.remind + ' until complete', a.due3 ? 'Daily in the last 3 days' : ''].filter(Boolean).join(' \u00b7 ') || 'None' }] }, { k: 'Notifications', v: [{ t: a.notify ? 'Learners were notified' : 'Assigned quietly (no notification)' }] }], cls: 'dbk okkv' };
     return { title: 'Assign', sub: '', kids: [KI(cf.concat([B('', null, 'okc', { ico: P.chk, aria: 'Assigned' }), TX('Assigned Successfully', 'okt'), TX(a.mode === 'people' ? 'They’ll see it in their RockED app right away. Track progress on Assign & Track › People.' : 'Learners will see it in their RockED app right away. Track progress on Assign & Track › Content.', 'okn')]), 'okw', 'dbk'), sum] }; }
   const a = S.af, st = a.step, K = AF_KINDS[a.mode], kind = K[st][0];
   const steps = { steps: K.map(([, l], i) => ({ n: String(i + 1).padStart(2, '0'), l, c: i === st ? 'on' : i < st ? 'dn' : '', lnc: i ? '' : 'hide' })), cls: '' };
@@ -1863,9 +1866,9 @@ function assignDrawer() {
     KH('Notifications', 'dsh-t', 'dsh'),
     { row2: { t: 'Notify learners when assigned', s: 'Push notification and email. Turn it off to assign quietly.', on: a.notify ? 'on' : '', go: A(() => { a.notify = !a.notify; }) }, cls: 'dsr' },
     KH('Reminders', 'dsh-t', 'dsh'),
-    { ...KI(['None', 'Weekly', 'Monthly'].map(r => B(r, () => { a.remind = r; }, 'pill ' + (a.remind === r ? 'on' : ''))), 'pills'), cls: 'dsc-top', h: 'Repeating reminder', hcls: 'dsl', note: 'Repeats on a schedule until they complete or the due date passes.', ncls: 'dsn' },
-    (() => { const near = a.dm === 'fixed' && a.dd && (new Date(a.dd + 'T00:00') - TODAY) / 864e5 <= 3; if (near) a.due3 = false;
-      return { row2: { t: 'Due-soon reminder', s: a.dm === 'fixed' && !a.dd ? 'One-time, 3 days before the due date. Pick a due date above to use it.' : near ? 'Not available: the due date is 3 days away or less.' : 'One-time, sent 3 days before the due date.', on: near ? 'dis' : a.due3 ? 'on' : '', go: A(() => { if (!near) a.due3 = !a.due3; }) }, cls: 'dsr dsc-bot' }; })()];
+    KN('Reminders go out once a day. Everything due that day is combined into one email and one push notification.', '', 'mb8'),
+    { ...KI(['None', 'Weekly', 'Monthly'].map(r => B(r, () => { a.remind = r; }, 'pill ' + (a.remind === r ? 'on' : ''))), 'pills'), cls: 'dsc-top', h: 'Repeating reminder', hcls: 'dsl', note: 'Weekly: first day of every week. Monthly: first day of every month. Stops when they complete or the due date passes.', ncls: 'dsn' },
+    { row2: { t: 'Due-soon reminder', s: a.dm === 'fixed' && !a.dd ? 'Once a day, starting 3 days before the due date, until the due date. Pick a due date above to use it.' : 'Once a day, starting 3 days before the due date, until the due date.', on: a.due3 ? 'on' : '', go: A(() => { a.due3 = !a.due3; }) }, cls: 'dsr dsc-bot' },];
   if (kind === 'rev') body = revKids(a);
   if (false) { const nm = uNames(a); const L = [];
     const vl = (t, rows, head, note) => A(() => openModal('rvlist', { t, rows, head, note }));
@@ -1887,7 +1890,7 @@ function assignDrawer() {
       else if (a.who === 'roles') lr = (a.all ? DEALERS : afStores(a)).flatMap(d => { const rs = afPer(a, a.all ? '*' : d.name).roles; return rs.size ? staff(d).active.filter(q => rs.has(q.role)).map(q => [q.name, q.role, d.name]) : []; });
       const lnote = a.mode === 'content' ? `About ${nL.toLocaleString()} learners today · prototype shows ${lr.length} sample learners` : '';
       L.push({ k: 'Learners', v: [{ t: a.mode === 'people' ? String(a.users.size) : 'About ' + nL.toLocaleString(), n: a.mode === 'people' ? '(the people you selected)' : '(today; people who join later are not included)', ...(lr.length ? { more: 'View list', go: vl(`Learners (${lr.length})`, lr, ['Name', 'Role', 'Dealership'], lnote) } : {}) }] }); }
-    L.push({ k: 'Due', v: [{ t: afDueTxt() }] }, { k: 'Reminders', v: [{ t: [a.remind === 'None' ? '' : a.remind + ' until complete', a.due3 ? '3 days before due' : ''].filter(Boolean).join(' \u00b7 ') || 'None' }] }, { k: 'Notifications', v: [{ t: a.notify ? 'Learners were notified' : 'Assigned quietly (no notification)' }] } );
+    L.push({ k: 'Due', v: [{ t: afDueTxt() }] }, { k: 'Reminders', v: [{ t: [a.remind === 'None' ? '' : a.remind + ' until complete', a.due3 ? 'Daily in the last 3 days' : ''].filter(Boolean).join(' \u00b7 ') || 'None' }] }, { k: 'Notifications', v: [{ t: a.notify ? 'Learners were notified' : 'Assigned quietly (no notification)' }] } );
     body = [{ kv: L, cls: '' }]; if (!afValid()) body.push(KN((a.mode === 'people' && !a.items.length ? 'Pick at least one content item. ' : '') + (a.mode === 'content' && !(afGroup() && afStep2Valid(a)) ? 'Pick dealerships and at least one role, user or partner job role. ' : '') + (a.dm === 'fixed' && !a.dd ? 'Pick a due date.' : ''), 'warn', '')); }
   if (kind === 'fdet') body = fDetKids(a); if (kind === 'frev') body = fRevKids(a);
   const sv = { what: a.items.length > 0, to: afGroup(), who: afStep2Valid(a), due: a.dm !== 'fixed' || !!a.dd, fdet: !!(a.fname && a.fname.trim() && a.fitems.length) }[kind]; const last = st === K.length - 1;
@@ -2279,7 +2282,7 @@ function buildVM() {
 /* Story layer: assign-drawer presets for walkthroughs (state key afPreset). Builds S.af with Sets, which plain state can't carry. */
 function __spAssign(p) {
   const __m = String(p).split('+'); p = __m[0];
-  const __mods = () => { const a = S.af; if (!a) return; if (__m.includes('weekly')) a.remind = 'Weekly'; if (__m.includes('monthly')) a.remind = 'Monthly'; if (__m.includes('soon')) a.due3 = true; if (__m.includes('quiet')) a.notify = false; if (__m.includes('near')) a.dd = ymd(addD(TODAY, 2)); };
+  const __mods = () => { const a = S.af; if (!a) return; if (__m.includes('weekly')) a.remind = 'Weekly'; if (__m.includes('monthly')) a.remind = 'Monthly'; if (__m.includes('soon')) a.due3 = true; if (__m.includes('quiet')) a.notify = false; };
   if (p === 'done') { __spAssign0('rev'); __mods(); afGo(); return; }
   __spAssign0(p); __mods();
 }
