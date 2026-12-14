@@ -28,9 +28,9 @@ The comparison covers what a user sees. Code and UI-string differences were only
 | 11 | E2 | Journeys: Partners and Categories disabled | E2 (Journeys filter bug) | TR1 | S |
 | 12 | LP1 | Learning Paths as an assignable content type | (no request ID: design addition) | TR1, TX1 | M |
 | 13 | TR2 | Assign & Track › People: one row per person | Training (assign + track) | E1 | L |
-| 13a | TR2.1 | Assign & Track › People: open a person’s assigned training | Training (assign + track) | TR2 | S |
+| 13a | ~~TR2.1~~ | ~~Assign & Track › People: open a person’s assigned training~~ **merged into TR4 14 Dec (PM)** | Training (assign + track) | TR2 | – |
 | 14 | TR3 | Assign content to selected people | Training (assign + track) | TR2, AS1 | M |
-| 15 | TR4 | Learner's training: All Training and Assigned Training | Training (assign + track) | AS1, LP1, TX1 | M |
+| 15 | TR4 | Learner's training: All Training and Assigned Training, opened from People | Training (assign + track) | AS1, LP1, TX1, TR2 | M |
 | 16 | G2.1 | Bookmark content from anywhere | G2 (bookmarks) | E1 | S |
 | 17 | G2.2 | Assign & Track › Bookmarks: list, filter and tag | G2 (bookmarks) | G2.1 | M |
 | 18 | G2.3 | Assign from Bookmarks | G2 (bookmarks) | G2.2, AS1 | S |

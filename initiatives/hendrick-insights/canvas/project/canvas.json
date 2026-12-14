@@ -141,16 +141,6 @@
       "w": 1440,
       "x": 18240,
       "y": 0
-    },
-    "Story-TR2-1.dc.html": {
-      "expand": "fill",
-      "h": 900,
-      "is_interactive": true,
-      "page": "stories",
-      "title": "TR2.1 · Assign & Track › People: open a person’s assigned training",
-      "w": 1440,
-      "x": 19760,
-      "y": 0
     }
   },
   "createdOnFiles": {
@@ -176,8 +166,7 @@
     "Story-AS3-3.dc.html",
     "Story-TR1.dc.html",
     "Story-E2.dc.html",
-    "Story-TR2.dc.html",
-    "Story-TR2-1.dc.html"
+    "Story-TR2.dc.html"
   ],
   "pages": [
     {

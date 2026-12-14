@@ -16,7 +16,7 @@ STORY({
 
   description:[
     'Assign & Track gets a second tab, People, next to Content (TR1). It lists every enabled user at the dealerships the manager can access, one row per person, including people with nothing assigned.',
-    'Columns: Name (with email below), Dealership, Role (with department below), Assigned, Completed, In Progress, Not Started, Overdue. Opening a person from their name is TR2.1.',
+    'Columns: Name (with email below), Dealership, Role (with department below), Assigned, Completed, In Progress, Not Started, Overdue. Opening a person from their name is TR4.',
     'Counts are per content item, all time: Assigned is the number of distinct items currently assigned to the person; Completed, In Progress and Not Started split that number; Overdue is the items not completed whose due date has passed. When an item was assigned more than once, the latest assignment (and its due date) counts. Unassigned items don’t count.',
     'A person with nothing assigned shows “—” in Assigned, Completed, In Progress and Not Started, and 0 in Overdue. Overdue above 0 shows as a red badge.',
     'Every column except Dealership and Role sorts by clicking its header; clicking again reverses. The default sort is Overdue, highest first, then Not Started, highest first, then name.',
@@ -26,7 +26,7 @@ STORY({
     'The prototype also shows row checkboxes and a Continue to Assign bar: those are TR3 and not part of this story.'
   ],
   outOfScope:[
-    'Opening a person’s User Completion Stats from their name (TR2.1).',
+    'Opening a person’s User Completion Stats from their name (TR4).',
     'Selecting people and assigning to them: checkboxes, Select all, Continue to Assign and the assign steps (TR3).',
     'What the User Completion Stats drawer shows (production, and TR4 for its changes).',
     'Last Active on People (out of this initiative).',
@@ -97,7 +97,7 @@ STORY({
     {date:'14 Dec 2026', source:'PM (Vidyadhar)', note:'Decided: list everyone in the accessible dealerships; counts per item with the latest assignment winning; page as production instead of a 50-person cap; selection and Continue to Assign belong to TR3.'}
   ],
   history:[
-    {version:'split', date:'2026-12-14', change:'Opening a person from their name moved to a new story, TR2.1 (step, description and acceptance criterion).', why:'PM: clicking into User Completion Stats can be its own story'},
+    {version:'split', date:'2026-12-14', change:'Opening a person from their name moved out (first to TR2.1, then merged into TR4).', why:'PM: clicking into User Completion Stats can be its own story'},
     {version:'1797168034-2ef3', date:'2026-12-13', change:'Candidate story from the slice', why:'Slice 2026-12-13, updated with the PM’s calls'},
     {version:'spec', date:'2026-12-14', change:'Specified: 4 steps, 9 scenarios, 7 rules, 10 acceptance criteria, 2 open questions for engineering. Canvas: People now pages 30 at a time with production’s footer, instead of “showing first 50”.', why:'PM answers on who is listed, counts, paging and selection'}
   ]

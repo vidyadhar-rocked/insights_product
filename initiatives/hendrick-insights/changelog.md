@@ -2,6 +2,11 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v42 · 14 Dec 2026 · canvas 1797255033-df5d
+- **What:** TR2.1 merged into TR4: opening a person from People now ships with the redesigned User Completion Stats panel. From People it opens on Assigned Training with the Certification sub-chip; People's filters don't carry over. TR4 retitled, now depends on TR2, and has a new blocking question: whether to ship without waiting for LP1, showing Learning Paths as coming soon. The TR2.1 walkthrough is removed. (The version before this, 1797253885-057a, was an update to the canvas type's own files, not a design edit.)
+- **Why:** PM, 14 Dec: a manager clicking a user wants their overall picture, so the link and the panel ship together. Found while detailing TR2.1: the prototype's panel is TR4's redesign, and production's panel doesn't mark overdue items.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v41 · 14 Dec 2026 · canvas 1797253842-f5fb
 - **What:** Opening a person from People split out of TR2 into a new story, TR2.1 (1 step, 3 scenarios, 3 acceptance criteria). TR2 now covers the list, counts, sort, search, filters and paging only.
 - **Why:** PM, 14 Dec: clicking into User Completion Stats can be its own story.
