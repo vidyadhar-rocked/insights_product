@@ -225,3 +225,10 @@ Newest first. One entry per saved version: what changed, why, and the canvas ver
 - **Notifications renamed Assignment notification** (step 3, Review, Assigned Successfully), so it's clear learners are notified only when content is assigned. AS3's title is now "Choose whether learners get an assignment notification".
 - Names aligned across stories: "Repeating reminder" is now **Scheduled reminder**, "Due-soon reminder" is now **Due date reminder**.
 - AS1 wording updated to match (scope unchanged; RE-12850 text updated).
+
+## v28 · 14 Dec 2026 · canvas 1797236852-5541
+
+- **Story player floats over the prototype** instead of pushing it left: a rounded panel that moves to the corner hiding least of the highlight (sparing where it starts), with a minimise button. Targets can be a list of selectors, highlighted as one box.
+- AS3, AS3.1, AS3.2: walkthrough and scenario highlights narrowed to the one summary item (Assignment notification, Scheduled reminder, Due date reminder). AS3.3 highlights the whole Reminders area.
+- Assigned Successfully shows Scheduled reminder and Due date reminder as two separate rows, like Review & Confirm.
+- All 10 story walkthroughs replayed: 0 issues.

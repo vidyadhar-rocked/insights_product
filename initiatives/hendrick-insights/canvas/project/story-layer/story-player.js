@@ -45,11 +45,22 @@ async function apply(x){const pr=P();
   if(x.state)Object.entries(x.state).forEach(([k,v])=>{pr.state()[k]=JSON.parse(JSON.stringify(v))});
   pr.refresh();await sleep(60);
   for(const sel of x.click||[]){const el=document.querySelector(sel);if(el){el.click();await sleep(140)}else{lastTarget={selector:sel,found:false};spot(null);return}}
-  await sleep(60);const t=x.target?document.querySelector(x.target):null;lastTarget={selector:x.target||null,found:x.target?!!t:null};
-  if(t)t.scrollIntoView({block:'nearest',inline:'nearest'});await sleep(40);spot(t)}
-function spot(el){const s=document.getElementById('sp-spot');if(!el){s.style.display='none';return}
-  const r=el.getBoundingClientRect();Object.assign(s.style,{display:'block',left:r.left-6+'px',top:r.top-6+'px',width:r.width+12+'px',height:r.height+12+'px'})}
-addEventListener('resize',()=>{if(lastTarget.found)spot(document.querySelector(lastTarget.selector))});
+  await sleep(60);const t=findT(x.target);lastTarget={selector:x.target||null,found:x.target?!!t:null};
+  if(t)t[0].scrollIntoView({block:'nearest',inline:'nearest'});await sleep(40);spot(t)}
+/* target: a selector (its first match) or an array of selectors (all their matches, as one box) */
+function findT(sel){if(!sel)return null;const L=Array.isArray(sel)?sel.flatMap(q=>[...document.querySelectorAll(q)]):[document.querySelector(sel)].filter(Boolean);return L.length?L:null}
+function spot(els){const s=document.getElementById('sp-spot');if(!els){s.style.display='none';return}
+  const R=els.map(e=>e.getBoundingClientRect()).filter(b=>b.width||b.height);if(!R.length){s.style.display='none';return}
+  const r={left:Math.min(...R.map(b=>b.left)),top:Math.min(...R.map(b=>b.top)),right:Math.max(...R.map(b=>b.right)),bottom:Math.max(...R.map(b=>b.bottom))};
+  Object.assign(s.style,{display:'block',left:r.left-6+'px',top:r.top-6+'px',width:r.right-r.left+12+'px',height:r.bottom-r.top+12+'px'});side(r)}
+/* The panel floats over the prototype and never resizes it. It moves to the corner that hides the least of the highlight, sparing its start. */
+function side(r){const p=document.getElementById('sp-panel');if(!p)return;const W=innerWidth,H=innerHeight,pw=p.offsetWidth,ph=p.offsetHeight,m=12;
+  const ov=(x,y,L,R)=>Math.max(0,Math.min(x+pw,R)-Math.max(x,L))*Math.max(0,Math.min(y+ph,r.bottom+6)-Math.max(y,r.top-6));
+  /* covering where the highlight starts (its labels) costs more than covering its trailing end */
+  const area=(x,y)=>ov(x,y,r.left-6,r.right+6)+4*ov(x,y,r.left-6,Math.min(r.right+6,r.left+160));
+  const C=[['',m,m],['sp-left',W-pw-m,m],['sp-bot',m,H-ph-m],['sp-left sp-bot',W-pw-m,H-ph-m]].map(([c,fromR,y])=>({c,a:area(W-fromR-pw,y)}));
+  const best=C.reduce((b,x)=>x.a<b.a?x:b);document.body.classList.remove('sp-left','sp-bot');best.c.split(' ').filter(Boolean).forEach(c=>document.body.classList.add(c))}
+addEventListener('resize',()=>{if(lastTarget.found)spot(findT(lastTarget.selector))});
 
 /* ---- UI ---- */
 let root,cur=null,tab='walk',step=0,scen=null;
@@ -61,10 +72,11 @@ function mount(){root=document.createElement('div');root.id='sp-root';
   root.querySelector('#sp-launch').textContent=`Stories · ${stories.length}`;
   addEventListener('keydown',e=>{if(!document.body.classList.contains('sp-on')||!cur||tab!=='walk'||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
     if(e.key==='ArrowRight')act('next');if(e.key==='ArrowLeft')act('prev')})}
-function open(on){document.body.classList.toggle('sp-on',on);(P().dock||[]).forEach(sel=>document.querySelectorAll(sel).forEach(el=>el.style.right=on?'400px':''));if(!on)spot(null)}
+function open(on){document.body.classList.toggle('sp-on',on);if(!on){spot(null);document.body.classList.remove('sp-min','sp-left','sp-bot')}}
 function act(a,v){
   if(a==='open'){open(true);draw()}
   if(a==='close'){open(false);cur=null}
+  if(a==='min'){document.body.classList.toggle('sp-min');return}
   if(a==='list'){cur=null;scen=null;spot(null);draw()}
   if(a==='story')pick(v)
   if(a==='tab'){tab=v;draw()}
@@ -81,7 +93,7 @@ function jiraHref(s){return s.jira&&P().jiraBase?P().jiraBase+s.jira:''}
 function jiraChip(s){const h=jiraHref(s);return h?`<a class="sp-jira" href="${esc(h)}" target="_blank" rel="noopener" title="Open the Jira ticket">${esc(s.jira)} ↗</a>`:s.jira?`<span class="sp-jira off">${esc(s.jira)}</span>`:s.status!=='design'?'<span class="sp-jira off">No ticket yet</span>':''}
 function draw(){const el=root.querySelector('#sp-panel');
   if(!cur){const by=k=>stories.filter(s=>s.status===k);
-    el.innerHTML=`<header class="sp-hd"><div><b>Stories</b><div class="sp-mut">${esc(P().name)} · ${stories.length} stories</div></div><button data-sp="close" title="Close">✕</button></header>
+    el.innerHTML=`<header class="sp-hd"><div><b>Stories</b><div class="sp-mut">${esc(P().name)} · ${stories.length} stories</div></div><button data-sp="min" title="Minimise or expand the panel">▁</button><button data-sp="close" title="Close">✕</button></header>
     <div class="sp-body">${Object.keys(STATUS).map(k=>by(k).length?`<div class="sp-cap">${STATUS[k][0]} · ${by(k).length}</div>`+by(k).map(s=>`<button class="sp-row" data-sp="story" data-v="${esc(s.id)}"><span class="sp-id">${esc(s.id)}</span><span class="sp-grow">${esc(s.title)}${s.jira?`<small class="sp-mut"> · ${esc(s.jira)}</small>`:''}${s.steps?.length?'':'<small class="sp-mut"> · not specified yet</small>'}${s.depends?.length?`<small class="sp-mut" style="display:block">needs ${s.depends.map(esc).join(', ')}</small>`:''}</span></button>`).join(''):'').join('')}</div>`;return}
   const s=cur,q=(s.questions||[]).filter(x=>!x.resolved),blocking=q.filter(x=>x.blocks!==false);
   const tabs=[['walk','Walkthrough'],['scen',`Scenarios · ${(s.scenarios||[]).length}`],['rules','Rules & AC'],['q',`Questions · ${q.length}`],['why','Why']];
@@ -95,13 +107,13 @@ function draw(){const el=root.querySelector('#sp-panel');
     <div class="sp-cap">Acceptance criteria</div>${(s.acceptance||[]).map((a,i)=>`<div class="sp-ac"><b>AC${i+1}</b> <span class="sp-mut">Given</span> ${esc(a.given)} <span class="sp-mut">when</span> ${esc(a.when)} <span class="sp-mut">then</span> ${esc(a.then)}</div>`).join('')||'<div class="sp-mut">None yet</div>'}`;
   if(tab==='q')body=q.length?q.map(x=>`<div class="sp-q"><b>${esc(x.q)}</b>${x.proposal?`<div class="sp-txt"><span class="sp-mut">Proposal:</span> ${esc(x.proposal)}</div>`:''}<div class="sp-mut">Owner: ${esc(x.owner||'—')}${x.blocks===false?' · does not block':' · blocks ready for dev'}</div></div>`).join(''):'<div class="sp-empty">No open questions.</div>';
   if(tab==='why')body=`${(s.why||[]).map(w=>`<div class="sp-q"><div class="sp-mut">${esc(w.date)} · ${esc(w.source)}</div>${esc(w.note)}</div>`).join('')}<div class="sp-cap">Version history</div>${(s.history||[]).map(h=>`<div class="sp-hist"><b>${esc(h.version)}</b> <span class="sp-mut">${esc(h.date)}</span><div>${esc(h.change)}</div><div class="sp-mut">Why: ${esc(h.why)}</div></div>`).join('')||'<div class="sp-mut">No versions recorded yet</div>'}`;
-  el.innerHTML=`<header class="sp-hd"><button data-sp="list" title="All stories">☰</button><div class="sp-grow"><div><span class="sp-id">${esc(s.id)}</span> ${chip(STATUS[s.status]||STATUS.design)} ${jiraChip(s)}</div><b>${esc(s.title)}</b></div><button data-sp="close" title="Close">✕</button></header>
+  el.innerHTML=`<header class="sp-hd"><button data-sp="list" title="All stories">☰</button><div class="sp-grow"><div><span class="sp-id">${esc(s.id)}</span> ${chip(STATUS[s.status]||STATUS.design)} ${jiraChip(s)}</div><b>${esc(s.title)}</b></div><button data-sp="min" title="Minimise or expand the panel">▁</button><button data-sp="close" title="Close">✕</button></header>
    <div class="sp-sum">${esc(s.summary||'')}${s.depends?.length?`<div class="sp-mut" style="margin-top:6px">Needs: ${s.depends.map(esc).join(', ')}</div>`:''}${s.status==='design'&&blocking.length?`<div class="sp-warn">${blocking.length} open question${blocking.length>1?'s':''} must be settled before ready for dev</div>`:''}</div>
    <nav class="sp-tabs">${tabs.map(([k,l])=>`<button class="${tab===k?'on':''}" data-sp="tab" data-v="${k}">${l}</button>`).join('')}</nav><div class="sp-body">${body}</div>`}
 
 /* ---- checks used by tools/check_prototype.py ---- */
 window.StoryPlayer={
-  stories,link,lastTarget:()=>lastTarget,
+  stories,link,lastTarget:()=>lastTarget,act:(a,v)=>act(a,v),
   async audit(){const out=[];for(const s of stories){const issues=[];for(let i=0;i<(s.steps||[]).length;i++){await apply(s.steps[i]);if(lastTarget.found===false)issues.push(`step ${i+1} "${s.steps[i].title}": ${lastTarget.selector} not found`)}
     for(const x of s.scenarios||[])if(x.setup&&!P().setups[x.setup])issues.push(`scenario "${x.id}": setup "${x.setup}" missing from adapter`);
     if(s.status!=='design'&&(s.questions||[]).some(x=>!x.resolved&&x.blocks!==false))issues.push(`status is ${s.status} but blocking questions are open`);

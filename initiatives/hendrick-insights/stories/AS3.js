@@ -39,7 +39,10 @@ STORY({
    "state": {
     "afPreset": "due-set"
    },
-   "target": ".dsr",
+   "target": [
+    ".dsh.anz .dsh-t",
+    ".dsr.anz .row2"
+   ],
    "body": "Step 3 has an Assignment notification section. “Notify learners when assigned” is on by default, which is what production does today: a push and an email."
   },
   {
@@ -48,7 +51,9 @@ STORY({
    "state": {
     "afPreset": "rev+quiet"
    },
-   "target": ".rvsum",
+   "target": [
+    ".rv-an"
+   ],
    "body": "Review & Confirm’s summary shows Assignment notification On or Off, between Due date and Learners."
   },
   {
@@ -57,7 +62,9 @@ STORY({
    "state": {
     "afPreset": "done+quiet"
    },
-   "target": ".drw",
+   "target": [
+    ".ok-an"
+   ],
    "body": "Assigned Successfully says the content was assigned quietly. With the switch on it says learners were notified."
   }
  ],
@@ -71,7 +78,9 @@ STORY({
    "state": {
     "afPreset": "rev"
    },
-   "target": ".rvsum",
+   "target": [
+    ".rv-an"
+   ],
    "note": "Nothing changed on step 3: learners get production’s push and email. Review shows Assignment notification “On”."
   },
   {
@@ -83,7 +92,9 @@ STORY({
    "state": {
     "afPreset": "rev+quiet"
    },
-   "target": ".rvsum",
+   "target": [
+    ".rv-an"
+   ],
    "note": "Assignment notification “Off”: no push or email at assignment."
   },
   {
@@ -95,7 +106,9 @@ STORY({
    "state": {
     "afPreset": "done+quiet"
    },
-   "target": ".drw",
+   "target": [
+    ".ok-an"
+   ],
    "note": "Assigned Successfully says “Assigned quietly (no notification)”."
   },
   {
@@ -107,7 +120,9 @@ STORY({
    "state": {
     "afPreset": "done"
    },
-   "target": ".drw",
+   "target": [
+    ".ok-an"
+   ],
    "note": "Assigned Successfully says “Learners were notified”."
   },
   {
@@ -119,7 +134,10 @@ STORY({
    "state": {
     "afPreset": "rev+weekly+quiet"
    },
-   "target": ".rvsum",
+   "target": [
+    ".rv-an",
+    ".rv-sch"
+   ],
    "note": "Rule: the switch doesn’t stop reminders. A quiet assignment can still send reminders when they are turned on (AS3.1, AS3.2)."
   },
   {
@@ -131,7 +149,9 @@ STORY({
    "state": {
     "afPreset": "rev"
    },
-   "target": ".rvsum",
+   "target": [
+    ".rv-an"
+   ],
    "note": "Rule: someone auto-assigned later (AS4) is notified or not, following the choice made at assignment."
   },
   {
@@ -143,7 +163,9 @@ STORY({
    "state": {
     "afPreset": "rev"
    },
-   "target": ".rvsum",
+   "target": [
+    ".rv-an"
+   ],
    "note": "Rule: as today, the email still goes out when the learner has push off."
   }
  ],
@@ -210,6 +232,12 @@ STORY({
    "date": "2026-12-14",
    "change": "Rewritten as the notifications story only: 3 steps, 7 scenarios, 5 rules, 4 acceptance criteria. Reminder parts moved to AS3.1, AS3.2 and AS3.3.",
    "why": "Step 4: AS3 split into four stories by the PM"
+  },
+  {
+   "version": "targets",
+   "date": "2026-12-14",
+   "change": "Walkthrough highlights narrowed to the exact item; success summary shows Scheduled reminder and Due date reminder as separate rows (PM).",
+   "why": "PM review of the walkthroughs"
   }
  ]
 });

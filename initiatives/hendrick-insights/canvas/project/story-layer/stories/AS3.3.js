@@ -39,7 +39,12 @@ STORY({
    "state": {
     "afPreset": "due-set+weekly+soon"
    },
-   "target": ".dsc-bot",
+   "target": [
+    ".dsh.remz .dsh-t",
+    ".remz>.note",
+    ".dsc-top.remz",
+    ".dsc-bot.remz .row2"
+   ],
    "body": "Managers see a note under Reminders: reminders go out once a day, and everything due that day is combined into one email and one push notification. The message itself is built by the backend; there is no new screen."
   }
  ],
@@ -53,7 +58,12 @@ STORY({
    "state": {
     "afPreset": "due-set+weekly+soon"
    },
-   "target": ".dsc-bot",
+   "target": [
+    ".dsh.remz .dsh-t",
+    ".remz>.note",
+    ".dsc-top.remz",
+    ".dsc-bot.remz .row2"
+   ],
    "note": "Rule: the learner gets one email and one push listing every item that qualifies that day, across content types and assignments."
   },
   {
@@ -65,7 +75,12 @@ STORY({
    "state": {
     "afPreset": "due-set+soon"
    },
-   "target": ".dsc-bot",
+   "target": [
+    ".dsh.remz .dsh-t",
+    ".remz>.note",
+    ".dsc-top.remz",
+    ".dsc-bot.remz .row2"
+   ],
    "note": "Rule: same daily message, listing one item."
   },
   {
@@ -77,7 +92,12 @@ STORY({
    "state": {
     "afPreset": "due-set+weekly+soon"
    },
-   "target": ".dsc-bot",
+   "target": [
+    ".dsh.remz .dsh-t",
+    ".remz>.note",
+    ".dsc-top.remz",
+    ".dsc-bot.remz .row2"
+   ],
    "note": "Rule: an item that is both a weekly or monthly reminder and a due date reminder that day is listed once."
   },
   {
@@ -89,7 +109,12 @@ STORY({
    "state": {
     "afPreset": "due-set"
    },
-   "target": ".dsc-bot",
+   "target": [
+    ".dsh.remz .dsh-t",
+    ".remz>.note",
+    ".dsc-top.remz",
+    ".dsc-bot.remz .row2"
+   ],
    "note": "Rule: no qualifying items, no message."
   },
   {
@@ -101,7 +126,12 @@ STORY({
    "state": {
     "afPreset": "due-set+weekly"
    },
-   "target": ".dsc-bot",
+   "target": [
+    ".dsh.remz .dsh-t",
+    ".remz>.note",
+    ".dsc-top.remz",
+    ".dsc-bot.remz .row2"
+   ],
    "note": "Rule: the item is dropped; if it was the only one, nothing is sent."
   },
   {
@@ -113,7 +143,10 @@ STORY({
    "state": {
     "afPreset": "due-set"
    },
-   "target": ".dsr",
+   "target": [
+    ".dsh.anz .dsh-t",
+    ".dsr.anz .row2"
+   ],
    "note": "Rule: the push and email at assignment (AS3) are sent immediately and are never part of the daily message."
   },
   {
@@ -125,7 +158,10 @@ STORY({
    "state": {
     "afPreset": "due-set"
    },
-   "target": ".dsr",
+   "target": [
+    ".dsh.anz .dsh-t",
+    ".dsr.anz .row2"
+   ],
    "note": "Rule: completion Nudge, Nudge All and inactivity nudges stay separate messages, sent as they are today. A nudge doesn’t replace or suppress the daily message."
   },
   {
@@ -137,7 +173,12 @@ STORY({
    "state": {
     "afPreset": "due-set+weekly"
    },
-   "target": ".dsc-bot",
+   "target": [
+    ".dsh.remz .dsh-t",
+    ".remz>.note",
+    ".dsc-top.remz",
+    ".dsc-bot.remz .row2"
+   ],
    "note": "Rule: the email still goes out."
   },
   {
@@ -149,7 +190,12 @@ STORY({
    "state": {
     "afPreset": "due-set+weekly"
    },
-   "target": ".dsc-bot",
+   "target": [
+    ".dsh.remz .dsh-t",
+    ".remz>.note",
+    ".dsc-top.remz",
+    ".dsc-bot.remz .row2"
+   ],
    "note": "Rule: nothing is sent to learners who are disabled or no longer hold the assignment on that day."
   }
  ],
@@ -249,6 +295,12 @@ STORY({
    "date": "2026-12-14",
    "change": "Specified as the backend story: 1 step, 9 scenarios, 7 rules, 6 acceptance criteria, 4 questions (3 open, none blocking). Canvas: a note under Reminders on step 3.",
    "why": "Step 4: AS3 split into four stories by the PM"
+  },
+  {
+   "version": "targets",
+   "date": "2026-12-14",
+   "change": "Walkthrough highlights narrowed to the exact item; success summary shows Scheduled reminder and Due date reminder as separate rows (PM).",
+   "why": "PM review of the walkthroughs"
   }
  ]
 });

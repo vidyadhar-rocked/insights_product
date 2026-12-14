@@ -2,9 +2,11 @@
 #sp-root{font:13px/1.45 Lato,system-ui,sans-serif;color:#10182B}
 #sp-launch{position:fixed;right:16px;bottom:16px;z-index:200;background:#622FEE;color:#fff;border:0;border-radius:20px;padding:9px 16px;font-weight:700;font-size:13px;box-shadow:0 6px 18px rgba(98,47,238,.35);cursor:pointer}
 body.sp-on #sp-launch{display:none}
-#sp-panel{position:fixed;top:0;right:0;bottom:0;width:400px;z-index:200;background:#fff;border-left:1px solid #EAECF0;box-shadow:-8px 0 24px rgba(16,24,40,.08);display:none;flex-direction:column}
+#sp-panel{position:fixed;top:12px;right:12px;max-height:calc(100vh - 24px);width:min(380px,40vw);z-index:200;background:#fff;border:1px solid #EAECF0;border-radius:12px;box-shadow:0 12px 32px rgba(16,24,40,.18);display:none;flex-direction:column;overflow:hidden}
+body.sp-left #sp-panel{right:auto;left:12px}
+body.sp-bot #sp-panel{top:auto;bottom:12px}
+body.sp-min #sp-panel>:not(.sp-hd){display:none}
 body.sp-on #sp-panel{display:flex}
-body.sp-on{padding-right:400px}
 #sp-spot{position:fixed;z-index:150;pointer-events:none;border:2px solid #622FEE;border-radius:8px;box-shadow:0 0 0 4px rgba(98,47,238,.18),0 0 0 9999px rgba(16,24,40,.28);display:none;transition:all .18s ease}
 #sp-root button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
 .sp-hd{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;border-bottom:1px solid #EAECF0}
@@ -19,7 +21,7 @@ body.sp-on{padding-right:400px}
 .sp-tabs{display:flex;gap:2px;border-bottom:1px solid #EAECF0;padding:0 8px;overflow-x:auto}
 .sp-tabs button{padding:10px 8px!important;font-weight:600;color:#344054!important;border-bottom:2px solid transparent!important;white-space:nowrap;font-size:12px}
 .sp-tabs button.on{color:#622FEE!important;border-bottom-color:#622FEE!important}
-.sp-body{flex:1;overflow:auto;padding:8px 16px 20px}
+.sp-body{flex:1 1 auto;min-height:0;overflow:auto;padding:8px 16px 20px}
 .sp-cap{font-size:11px;font-weight:700;color:#667085;letter-spacing:.04em;text-transform:uppercase;margin:14px 0 6px}
 .sp-row{display:flex!important;gap:10px;align-items:flex-start;width:100%;padding:10px!important;border-radius:8px;border:1px solid #EAECF0!important;margin-bottom:6px}
 .sp-row:hover,.sp-row.on{border-color:#622FEE!important;background:#F4F3FF!important}

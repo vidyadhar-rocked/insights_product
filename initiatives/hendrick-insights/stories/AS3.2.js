@@ -25,7 +25,7 @@ STORY({
   "If less than 3 days remain when content is assigned, the daily reminders start the day after assignment.",
   "Each reminder goes to every learner who still holds the assignment, is enabled and hasn’t completed it. Reminders stop when the learner completes the content.",
   "Reminders are push and email, delivered once a day with all other reminders due that day (AS3.3).",
-  "Review & Confirm and Assigned Successfully add Due date reminder to their summary. Review shows “Daily in the last 3 days” or “Off”. When a scheduled reminder is also on, both are shown, each on its own: “Scheduled reminder: Weekly” and “Due date reminder: Daily in the last 3 days”."
+  "Review & Confirm and Assigned Successfully each show Due date reminder as its own item in the summary, “Daily in the last 3 days” or “Off”, next to Scheduled reminder. When both reminders are on, both are shown."
  ],
  "outOfScope": [
   "The scheduled reminder (AS3.1).",
@@ -59,7 +59,9 @@ STORY({
    "state": {
     "afPreset": "rev+soon"
    },
-   "target": ".rvsum",
+   "target": [
+    ".rv-due"
+   ],
    "body": "Review & Confirm’s summary shows Due date reminder “Daily in the last 3 days”. If a scheduled reminder is on too, it shows both, each in its own place."
   }
  ],
@@ -73,7 +75,9 @@ STORY({
    "state": {
     "afPreset": "rev"
    },
-   "target": ".rvsum",
+   "target": [
+    ".rv-due"
+   ],
    "note": "Nothing picked: no due date reminders."
   },
   {
@@ -85,7 +89,9 @@ STORY({
    "state": {
     "afPreset": "rev+soon"
    },
-   "target": ".rvsum",
+   "target": [
+    ".rv-due"
+   ],
    "note": "Daily from 3 days before the due date until the due date."
   },
   {
@@ -97,7 +103,10 @@ STORY({
    "state": {
     "afPreset": "rev+weekly+soon"
    },
-   "target": ".rvsum",
+   "target": [
+    ".rv-sch",
+    ".rv-due"
+   ],
    "note": "Review shows Scheduled reminder “Weekly” and Due date reminder “Daily in the last 3 days”, both."
   },
   {
@@ -121,7 +130,9 @@ STORY({
    "state": {
     "afPreset": "rev+soon"
    },
-   "target": ".rvsum",
+   "target": [
+    ".rv-due"
+   ],
    "note": "Rule: the switch stays available. Daily reminders start the day after assignment and run until the due date."
   },
   {
@@ -133,7 +144,9 @@ STORY({
    "state": {
     "afPreset": "rev+soon"
    },
-   "target": ".rvsum",
+   "target": [
+    ".rv-due"
+   ],
    "note": "Rule: no reminder on the assignment day, since learners were just notified; nothing after the due date."
   },
   {
@@ -145,7 +158,9 @@ STORY({
    "state": {
     "afPreset": "rev+soon"
    },
-   "target": ".rvsum",
+   "target": [
+    ".rv-due"
+   ],
    "note": "Rule: after a learner completes the content they get no more reminders."
   },
   {
@@ -157,7 +172,10 @@ STORY({
    "state": {
     "afPreset": "rev+weekly+soon"
    },
-   "target": ".rvsum",
+   "target": [
+    ".rv-sch",
+    ".rv-due"
+   ],
    "note": "Rule: the learner gets one reminder for that content that day, not two (AS3.3)."
   },
   {
@@ -169,7 +187,9 @@ STORY({
    "state": {
     "afPreset": "rev+soon"
    },
-   "target": ".rvsum",
+   "target": [
+    ".rv-due"
+   ],
    "note": "Rule: someone auto-assigned later gets the same daily reminders for the days that remain."
   }
  ],
@@ -255,6 +275,12 @@ STORY({
    "date": "2026-12-14",
    "change": "Specified from the split: 3 steps, 9 scenarios, 7 rules, 6 acceptance criteria, 2 questions (1 open, not blocking). Canvas: no longer disabled when the due date is near; copy says daily.",
    "why": "Step 4: AS3 split into four stories by the PM"
+  },
+  {
+   "version": "targets",
+   "date": "2026-12-14",
+   "change": "Walkthrough highlights narrowed to the exact item; success summary shows Scheduled reminder and Due date reminder as separate rows (PM).",
+   "why": "PM review of the walkthroughs"
   }
  ]
 });

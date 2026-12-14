@@ -25,7 +25,7 @@ STORY({
   "Weekly sends a reminder on the first day of every week. Monthly sends one on the first day of every month. The first reminder is the first such day after the assignment date.",
   "Each reminder goes to every learner who still holds the assignment, is enabled and hasn’t completed it. Reminders stop when the learner completes the content or the due date passes.",
   "Reminders are push and email, delivered once a day with all other reminders due that day (AS3.3).",
-  "Review & Confirm and Assigned Successfully add the scheduled reminder to their summary: “Scheduled reminder: Weekly”, or “None” (Review) when it is off."
+  "Review & Confirm and Assigned Successfully each show Scheduled reminder as its own item in the summary: Weekly, Monthly or None."
  ],
  "outOfScope": [
   "The due date reminder (AS3.2).",
@@ -41,7 +41,9 @@ STORY({
    "state": {
     "afPreset": "due-set+weekly"
    },
-   "target": ".pills",
+   "target": [
+    ".dsc-top"
+   ],
    "body": "Pick None (default), Weekly or Monthly. The note under it says when reminders go out: the first day of every week or month, until the learner completes or the due date passes."
   },
   {
@@ -50,7 +52,9 @@ STORY({
    "state": {
     "afPreset": "rev+weekly"
    },
-   "target": ".rvsum",
+   "target": [
+    ".rv-sch"
+   ],
    "body": "Review & Confirm’s summary adds Scheduled reminder, for example “Weekly”."
   },
   {
@@ -59,7 +63,9 @@ STORY({
    "state": {
     "afPreset": "done+weekly"
    },
-   "target": ".drw",
+   "target": [
+    ".ok-sch"
+   ],
    "body": "Assigned Successfully lists the reminder choice."
   }
  ],
@@ -73,7 +79,9 @@ STORY({
    "state": {
     "afPreset": "rev"
    },
-   "target": ".rvsum",
+   "target": [
+    ".rv-sch"
+   ],
    "note": "Nothing picked: Scheduled reminder “None”."
   },
   {
@@ -85,7 +93,9 @@ STORY({
    "state": {
     "afPreset": "rev+weekly"
    },
-   "target": ".rvsum",
+   "target": [
+    ".rv-sch"
+   ],
    "note": "Reminders on the first day of every week, until complete or the due date passes."
   },
   {
@@ -97,7 +107,9 @@ STORY({
    "state": {
     "afPreset": "rev+monthly"
    },
-   "target": ".rvsum",
+   "target": [
+    ".rv-sch"
+   ],
    "note": "Reminders on the first day of every month."
   },
   {
@@ -109,7 +121,9 @@ STORY({
    "state": {
     "afPreset": "rev+weekly"
    },
-   "target": ".rvsum",
+   "target": [
+    ".rv-sch"
+   ],
    "note": "Rule: assigning on the first day sends no reminder that day; the first reminder is the next first day."
   },
   {
@@ -121,7 +135,9 @@ STORY({
    "state": {
     "afPreset": "rev+monthly"
    },
-   "target": ".rvsum",
+   "target": [
+    ".rv-sch"
+   ],
    "note": "Rule: if the due date comes before the next first day of the week or month, no scheduled reminder is sent."
   },
   {
@@ -133,7 +149,9 @@ STORY({
    "state": {
     "afPreset": "rev+weekly"
    },
-   "target": ".rvsum",
+   "target": [
+    ".rv-sch"
+   ],
    "note": "Rule: once a learner completes the content they get no more reminders."
   },
   {
@@ -145,7 +163,9 @@ STORY({
    "state": {
     "afPreset": "rev+weekly"
    },
-   "target": ".rvsum",
+   "target": [
+    ".rv-sch"
+   ],
    "note": "Rule: no scheduled reminders after the due date, completed or not."
   },
   {
@@ -157,7 +177,9 @@ STORY({
    "state": {
     "afPreset": "rev+weekly"
    },
-   "target": ".rvsum",
+   "target": [
+    ".rv-sch"
+   ],
    "note": "Rule: reminders go only to learners who still hold the assignment and are enabled on the day."
   },
   {
@@ -169,7 +191,9 @@ STORY({
    "state": {
     "afPreset": "rev+weekly"
    },
-   "target": ".rvsum",
+   "target": [
+    ".rv-sch"
+   ],
    "note": "Rule: someone auto-assigned later gets the same schedule, from the next first day after they’re added."
   }
  ],
@@ -255,6 +279,12 @@ STORY({
    "date": "2026-12-14",
    "change": "Specified from the split: 3 steps, 9 scenarios, 7 rules, 6 acceptance criteria, 2 questions (1 open, not blocking).",
    "why": "Step 4: AS3 split into four stories by the PM"
+  },
+  {
+   "version": "targets",
+   "date": "2026-12-14",
+   "change": "Walkthrough highlights narrowed to the exact item; success summary shows Scheduled reminder and Due date reminder as separate rows (PM).",
+   "why": "PM review of the walkthroughs"
   }
  ]
 });
