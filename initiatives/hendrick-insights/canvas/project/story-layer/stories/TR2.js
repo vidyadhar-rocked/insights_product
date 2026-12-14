@@ -1,8 +1,8 @@
 STORY({
   id:'TR2',
   title:'Assign & Track › People: one row per person',
-  status:'design',
-  jira:'',
+  status:'ready',
+  jira:'RE-12909',
   size:'L',
   covers:['Training (assign + track)'],
   summary:'As a Hendrick manager, I want to see everyone at my dealerships with how much training they have assigned, completed and overdue, so that I can spot who is falling behind without opening each person.',
@@ -97,6 +97,7 @@ STORY({
     {date:'14 Dec 2026', source:'PM (Vidyadhar)', note:'Decided: list everyone in the accessible dealerships; counts per item with the latest assignment winning; page as production instead of a 50-person cap; selection and Continue to Assign belong to TR3.'}
   ],
   history:[
+    {version:'ready', date:'2026-12-14', change:'Marked ready for dev by the PM. Jira ticket RE-12909 created in Groomed Items, linked both ways.', why:'No blocking questions left'},
     {version:'split', date:'2026-12-14', change:'Opening a person from their name moved out (first to TR2.1, then merged into TR4).', why:'PM: clicking into User Completion Stats can be its own story'},
     {version:'1797168034-2ef3', date:'2026-12-13', change:'Candidate story from the slice', why:'Slice 2026-12-13, updated with the PM’s calls'},
     {version:'spec', date:'2026-12-14', change:'Specified: 4 steps, 9 scenarios, 7 rules, 10 acceptance criteria, 2 open questions for engineering. Canvas: People now pages 30 at a time with production’s footer, instead of “showing first 50”.', why:'PM answers on who is listed, counts, paging and selection'}

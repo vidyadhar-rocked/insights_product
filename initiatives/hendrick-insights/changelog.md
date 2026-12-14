@@ -2,6 +2,11 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v43 · 14 Dec 2026 · canvas 1797255817-fa74
+- **What:** TR4 no longer waits for LP1: Learning Paths shows as coming soon in the panel. TR2 marked ready; Jira RE-12909 created with the walkthrough link. TR3 (assign to selected people) specified: 5 steps, 9 scenarios, 7 rules, 9 acceptance criteria. Canvas: the people assign flow's Select Content uses TR1's filter panel (Learning Paths coming soon, Journeys filters disabled); a Mark as Required switch for all selected people on Due Date & Reminders, shown on Review and on the success screen; Remove with Undo on each person in Review, and Assign disabled with nobody left; walkthrough presets p-*. Story artboards re-synced with Main's styles (some were behind).
+- **Why:** PM, 14 Dec.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v42 · 14 Dec 2026 · canvas 1797255033-df5d
 - **What:** TR2.1 merged into TR4: opening a person from People now ships with the redesigned User Completion Stats panel. From People it opens on Assigned Training with the Certification sub-chip; People's filters don't carry over. TR4 retitled, now depends on TR2, and has a new blocking question: whether to ship without waiting for LP1, showing Learning Paths as coming soon. The TR2.1 walkthrough is removed. (The version before this, 1797253885-057a, was an update to the canvas type's own files, not a design edit.)
 - **Why:** PM, 14 Dec: a manager clicking a user wants their overall picture, so the link and the panel ship together. Found while detailing TR2.1: the prototype's panel is TR4's redesign, and production's panel doesn't mark overdue items.

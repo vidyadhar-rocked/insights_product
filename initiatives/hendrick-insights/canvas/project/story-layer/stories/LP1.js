@@ -14,7 +14,7 @@ STORY({
  ],
  "changes": [
   "19. New content type Learning Paths (also in learner stats and Content Analytics)",
-  "Until LP1 ships, TR1 shows Learning Paths disabled with a Coming soon tooltip; LP1 makes it selectable"
+  "Until LP1 ships, TR1 and TR4 show Learning Paths as coming soon; LP1 makes it available"
  ],
  "steps": [],
  "scenarios": [],

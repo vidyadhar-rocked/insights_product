@@ -141,6 +141,16 @@
       "w": 1440,
       "x": 18240,
       "y": 0
+    },
+    "Story-TR3.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "page": "stories",
+      "title": "TR3 · Assign content to selected people",
+      "w": 1440,
+      "x": 19760,
+      "y": 0
     }
   },
   "createdOnFiles": {
@@ -166,7 +176,8 @@
     "Story-AS3-3.dc.html",
     "Story-TR1.dc.html",
     "Story-E2.dc.html",
-    "Story-TR2.dc.html"
+    "Story-TR2.dc.html",
+    "Story-TR3.dc.html"
   ],
   "pages": [
     {
