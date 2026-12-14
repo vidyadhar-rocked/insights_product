@@ -17,7 +17,6 @@
 <script src="./story-layer/stories/AS3.2.js"></script>
 <script src="./story-layer/stories/AS3.3.js"></script>
 <script src="./story-layer/stories/TR1.js"></script>
-<script src="./story-layer/stories/TR1.1.js"></script>
 <script src="./story-layer/stories/E2.js"></script>
 <script src="./story-layer/stories/LP1.js"></script>
 <script src="./story-layer/stories/TR2.js"></script>
@@ -848,7 +847,7 @@ p.note.ipad,.ipad>p{margin-top:16px}
 .cfh{font-size:12px;font-weight:600;color:#667085;text-transform:uppercase;letter-spacing:.04em;padding:6px 10px}
 .cfh.cfsep{margin-top:10px;padding-top:16px;border-top:1px solid #EAECF0}
 .cfi{display:flex;align-items:center;gap:8px;width:100%;padding:9px 10px;border-radius:8px;font-size:14px;color:#344054;text-align:left}
-.cfi:hover{background:#F9FAFB} .cfi.soon{position:relative;color:#98A2B3;cursor:not-allowed} .cfi.soon:hover{background:transparent} .cfi.soon .tib{opacity:.5} .cfi.soon:hover::after{content:'Coming soon';position:absolute;left:50%;top:-30px;transform:translateX(-50%);white-space:nowrap;background:#1d2140;color:#fff;font-size:12px;font-weight:500;padding:6px 10px;border-radius:6px;z-index:50}
+.cfi:hover{background:#F9FAFB} .cfi.dis{color:#98A2B3;cursor:not-allowed} .cfi.dis:hover{background:transparent} .cfi.soon{position:relative;color:#98A2B3;cursor:not-allowed} .cfi.soon:hover{background:transparent} .cfi.soon .tib{opacity:.5} .cfi.soon:hover::after{content:'Coming soon';position:absolute;left:50%;top:-30px;transform:translateX(-50%);white-space:nowrap;background:#1d2140;color:#fff;font-size:12px;font-weight:500;padding:6px 10px;border-radius:6px;z-index:50}
 .cfi.on{background:#F4F3FF;color:#622FEE;font-weight:600}
 .cfc{margin-left:auto;font-size:12px;color:#98A2B3;font-weight:500}.cfi.on .cfc{color:#7F56D9}
 .cfn{padding:4px 10px;margin:8px 0 0;line-height:1.5}
@@ -1694,10 +1693,10 @@ function contentVM() {
   const opt = (l, on, fn, o) => B(l, fn, 'cfi ' + (on ? 'on' : ''), o || {});
   const cnt = (pn, ca) => CONTENT[S.ct].filter(c => (!pn || c.p === pn) && (!ca || c.c === ca)).length;
   const panel = [TX('Content Type', 'cfh')].concat(Object.keys(CONTENT).map(t => t === 'Learning Paths' ? B(t, () => { }, 'cfi soon', { ...TI(t), aria: 'Learning Paths, coming soon' }) : opt(t, S.ct === t, () => { S.ct = t; if (!PARTNERS(t).includes(S.partner)) S.partner = PARTNERS(t)[0]; }, { ...TI(t), tip2: CTDESC[t], tag: String(CONTENT[t].length), tagc: 'cfc' })),
-    S.ct === 'Journeys' ? [TX('Journeys aren\u2019t grouped by partner or category.', 'note cfn')] : [TX('Partners', 'cfh cfsep')].concat(PARTNERS(S.ct).map(pn => opt(pn, S.partner === pn, () => { S.partner = pn; }, { tag: String(cnt(pn, S.cat)), tagc: 'cfc' })), [TX('Categories', 'cfh cfsep')], CATS.map(ca => opt(ca, S.cat === ca, () => { S.cat = ca; }, { tag: String(cnt(S.partner, ca)), tagc: 'cfc' }))));
+    S.ct === 'Journeys' ? [TX('Partners', 'cfh cfsep')].concat(PARTNERS('Certifications').map(pn => B(pn, () => { }, 'cfi dis', { aria: pn + ', not available for Journeys' })), [TX('Categories', 'cfh cfsep')], CATS.map(ca => B(ca, () => { }, 'cfi dis', { aria: ca + ', not available for Journeys' }))) : [TX('Partners', 'cfh cfsep')].concat(PARTNERS(S.ct).map(pn => opt(pn, S.partner === pn, () => { S.partner = pn; }, { tag: String(cnt(pn, S.cat)), tagc: 'cfc' })), [TX('Categories', 'cfh cfsep')], CATS.map(ca => opt(ca, S.cat === ca, () => { S.cat = ca; }, { tag: String(cnt(S.partner, ca)), tagc: 'cfc' }))));
   out.push(BX('cband', [KI(panel, 'cfp', 'cfl'),
-    KI([SR('Search ' + S.ct, S.cq, v => { S.cq = v; }, 'w320'), DD('Assigned by:', S.cby === 'You' ? 'Me' : S.cby || 'Anyone', !!S.cby, A(e => openPop(e, 'cby'))), SPC, B('Upload Excel to Assign', () => toast('Upload an Excel of users to bulk-assign'), 'btn', { ico: P.upl })], 'row', 'card ctop cfr'),
-    KT({ head: [HD(sing + ' Name'), HD('')], rows: rows.length ? rows : [{ cells: [C({ t: S.cby ? 'No content found. Nothing here was assigned by this person — try “Anyone”.' : 'No content found. Try another partner, category or search.', c: 'empty', span: 2 })] }], foot: foot(items.length) }, 'card cbot cfr', '', 'lib')]));
+    KI([SR('Search ' + S.ct, S.cq, v => { S.cq = v; }, 'w320'), SPC, B('Upload Excel to Assign', () => toast('Upload an Excel of users to bulk-assign'), 'btn', { ico: P.upl })], 'row', 'card ctop cfr'),
+    KT({ head: [HD(sing + ' Name'), HD('')], rows: rows.length ? rows : [{ cells: [C({ t: 'No content found. Try another partner, category or search.', c: 'empty', span: 2 })] }], foot: foot(items.length) }, 'card cbot cfr', '', 'lib')]));
   out.push(BX('abar', [KI([{ txt: `${S.sel.size} content selected`, cls: 'b7 ink' }, ...(items.some(c => !S.sel.has(c.id)) ? [LK('Select All', () => items.forEach(c => S.sel.add(c.id)))] : []), ...(S.sel.size ? [LK('Deselect All', () => S.sel.clear())] : []), SPC, B('Continue to Assign', () => { afNew(Object.entries(CONTENT).flatMap(([k, arr]) => arr.filter(c => S.sel.has(c.id)).map(c => ({ n: c.n, t: k === 'Stories' ? 'Story' : k.replace(/s$/, '') }))), [], 'content'); }, 'btn pri', { dis: !S.sel.size })], 'row')]));
   return out;
 }

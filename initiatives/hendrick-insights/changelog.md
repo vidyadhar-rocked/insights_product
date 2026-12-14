@@ -2,6 +2,11 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v38 · 14 Dec 2026 · canvas 1797252325-0486
+- **What:** TR1.1 (Assigned by) dropped, and the Assigned by filter removed from Assign & Track › Content. With Journeys selected, Partners and Categories are now shown disabled instead of the note (E2). E2 specified: 2 steps, 3 scenarios, 3 rules, 3 acceptance criteria. TR1's out-of-scope references updated and RE-12893 updated with a comment; TR1's scope is unchanged, so it stays ready.
+- **Why:** PM, 14 Dec: Assigned by complicates the screen without much value; production has no partner or category filters for journeys, so E2 only disables them.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v37 · 14 Dec 2026 · canvas 1797251866-d56a
 - **What:** TR1 marked ready; Jira RE-12893 created in Groomed Items, with the walkthrough web link. Answered questions moved from Questions to Why as dated decisions in AS1, AS3, AS3.1, AS3.2, AS3.3, B1, E1, G1, OV1 and TX1 (38 in all). Tickets list only open questions, so none changed; those stories stay ready. Story files rewritten in one JSON format.
 - **Why:** PM, 14 Dec: accepted proposals belong in the story, not under Questions.

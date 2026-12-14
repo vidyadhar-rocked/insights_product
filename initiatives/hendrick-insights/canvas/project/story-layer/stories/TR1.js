@@ -13,7 +13,7 @@ STORY({
     '14. Pill filters become a left panel: Content Type, Partners and Categories, each with counts; content types have info tooltips',
     '16. Search within the current type, partner and category',
     '17. Row checkboxes always shown, with a bottom bar (n selected, Select All, Continue to Assign) instead of the Assign Content select mode',
-    'Found while specifying: the bookmark icon on rows belongs to G2.1, and Assigned by is its own story (TR1.1, PM, 14 Dec 2026)'
+    'Found while specifying: the bookmark icon on rows belongs to G2.1, and Assigned by is dropped from this screen (PM, 14 Dec 2026)'
   ],
 
   description:[
@@ -24,12 +24,11 @@ STORY({
     'The search box sits above the list and searches names within the selected type, partner and category. Upload Excel to Assign stays next to it, unchanged.',
     'Each row keeps production’s layout and links: thumbnail, name (opens the Overview drawer), “<Type> ID: n • r Rating”, and Completion Stats. Production’s Assign Content button is removed. Instead, every row has a checkbox. A bar fixed to the bottom of the page shows “n content selected”, Select All, Deselect All (when something is selected) and Continue to Assign, which is disabled until something is selected.',
     'Select All ticks only the rows visible on the current page, as production does today; it doesn’t reach other pages. Ticks stay when the type, partner, category or search changes, so one assignment can mix partners and types. The count in the bar is the total ticked. Continue to Assign opens the Assign drawer (AS1) with everything ticked.',
-    'Not changing: the list rows and their drawers, the footer pagination, and Upload Excel to Assign. The Assigned by filter is TR1.1, the bookmark icon is G2.1, and the Journeys note is E2.'
+    'Not changing: the list rows and their drawers, the footer pagination, and Upload Excel to Assign. There is no Assigned by filter. The bookmark icon is G2.1, and disabling Partners and Categories for Journeys is E2.'
   ],
   outOfScope:[
-    'The Assigned by filter and its empty state (TR1.1).',
     'The bookmark icon on rows and its confirmation (G2.1).',
-    'The note that Journeys have no partner or category (E2).',
+    'Partners and Categories shown disabled when Journeys is selected (E2).',
     'Learning Paths as a content type (LP1).',
     'The People and Bookmarks tabs (TR2, G2.2).',
     'What happens inside the Assign drawer (AS1) and Upload Excel to Assign.'
@@ -108,6 +107,7 @@ STORY({
     {date:'14 Dec 2026', source:'PM (Vidyadhar)', note:'Decided: a tab bar now, other tabs as they ship; one partner and one category always selected, no All; ticks kept across filters; Assigned by is a separate story (TR1.1); Select All covers only the visible page, as production; Learning Paths shown as coming soon until LP1.'}
   ],
   history:[
+    {version:'tr1.1-dropped', date:'2026-12-14', change:'References updated: Assigned by is dropped (no TR1.1), and E2 now disables Partners and Categories for Journeys. TR1’s own scope is unchanged, so it stays ready; RE-12893 updated.', why:'PM: drop TR1.1; E2 only disables the filters'},
     {version:'ready', date:'2026-12-14', change:'Marked ready for dev by the PM. Jira ticket RE-12893 created in Groomed Items, linked both ways.', why:'No blocking questions left'},
     {version:'pm-corrections', date:'2026-12-14', change:'Accepted proposals moved out of Questions (they were already in the description and rules; the decisions are listed under Why). Select All limited to the visible page. Learning Paths shown disabled with “Coming soon”: canvas changed, with a new scenario and acceptance criterion.', why:'PM corrections before ready'},
     {version:'review', date:'2026-12-14', change:'Review gate run: no blocking findings. Added a note that the Assigned by control and Learning Paths type shown in the prototype are TR1.1 and LP1; one more non-blocking question for engineering.', why:'Ready gate'},
