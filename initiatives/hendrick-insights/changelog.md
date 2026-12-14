@@ -2,6 +2,17 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v23 · 14 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797232764-c3ef
+- **What:** AS1 (assign drawer, four steps) is ready for dev and in Jira as RE-12850. It is in Groomed Items, written in the new format, and linked both ways.
+- **Found while starting AS2:** production already has Mark as Required (from production's code; not yet seen on screen):
+  - a "Mark as required" checkbox per dealership under Specific Departments and Roles, with Apply to all;
+  - a "Mark as required for all the selected users" switch under Specific Users;
+  - a per-job-code "Mark as Required" toggle under Partner Job Roles.
+
+  The canvas lacks the per-dealership checkbox. AS2's scope needs the PM's call.
+- **Why:** PM, 14 Dec: AS1 ready, next story.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v22 · 14 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797190798-aaef
 - **What:** The assign drawer's Preview Selection now matches production. Production was checked read-only on RockED Internal, and nothing was assigned.
   - **Layout:** it is a panel docked above the buttons, with no dimming.

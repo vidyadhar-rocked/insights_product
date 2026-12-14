@@ -1,7 +1,8 @@
 STORY({
   id:'AS1',
   title:'Assign drawer: four steps with Review & Confirm',
-  status:'design',
+  status:'ready',
+  jira:'RE-12850',
   size:'M',
   covers:['C1–C6 (assign drawer)'],
   summary:'As a Hendrick manager assigning training, I want to check exactly who will get it, how many learners and by when, before I press Assign, so that assignments go to the right people with a due date every time.',
@@ -120,6 +121,8 @@ STORY({
     {version:'1797168034-2ef3', date:'2026-12-13', change:'Candidate story from the slice', why:'Slice 2026-12-13, updated with the PM’s calls'},
     {version:'spec', date:'2026-12-14', change:'Specified in the new ticket format: 6 steps, 10 scenarios, 8 rules, 8 acceptance criteria, 4 questions (2 blocking). Walkthrough presets added to the adapter (afPreset); no screen changed.', why:'Step 4, sixth in build order'},
     {version:'answers', date:'2026-12-14', change:'Both blocking questions answered: the four extras are in AS1; Upload Excel to Assign gets a required due date (description bullet, rule, scenario, acceptance criterion).', why:'PM answers'},
-    {version:'parity', date:'2026-12-14', change:'Preview Selection restyled in the canvas to match production (docked panel, link-style header with summary, production card text, no dept/role chips). Apply to All found in production, so no longer a change. Reassignment and removed-learner rules settled.', why:'PM: bring the preview panel to parity with production; answers on reassignment and auto-assign'}
+    {version:'parity', date:'2026-12-14', change:'Preview Selection restyled in the canvas to match production (docked panel, link-style header with summary, production card text, no dept/role chips). Apply to All found in production, so no longer a change. Reassignment and removed-learner rules settled.', why:'PM: bring the preview panel to parity with production; answers on reassignment and auto-assign'},
+    {version:'ready', date:'2026-12-14', change:'Marked ready for dev by the PM.', why:'No blocking questions left'},
+    {version:'RE-12850', date:'2026-12-14', change:'Jira ticket RE-12850 created in Groomed Items, linked both ways.', why:'Handover to engineering'}
   ]
 });
