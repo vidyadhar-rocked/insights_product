@@ -198,3 +198,10 @@ Newest first. One entry per saved version: what changed, why, and the canvas ver
 ## v0 · 13 Dec 2026 · canvas 1797164092-b642
 - **What:** Recorded the requirement canvas as it stands. Snapshot: no (the canvas is edited from outside RockED's organization, so its files can only be read in parts).
 - **Why:** Start of the prototype-as-spec record for this initiative.
+
+## v24 · 14 Dec 2026 · canvas 1797232990-7612
+
+- **AS2 dropped** (PM decision): Mark as Required already exists in production, so there is no story to build.
+- Canvas brought to production parity: Specific Departments and Roles now has a Required column with a "Mark as required" checkbox per dealership and "Apply to all" when more than one dealership is selected.
+- Removed the design-only Review & Confirm and summary lines about what is marked as required (production shows none).
+- AS1 Out of scope now says Mark as Required is unchanged from production; RE-12850 updated. AS1 stays ready (scope unchanged; replay 6 steps / 11 scenarios, 0 issues).

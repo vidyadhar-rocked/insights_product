@@ -12,7 +12,6 @@
 <script src="./story-layer/stories/OV1.js"></script>
 <script src="./story-layer/stories/G1.js"></script>
 <script src="./story-layer/stories/AS1.js"></script>
-<script src="./story-layer/stories/AS2.js"></script>
 <script src="./story-layer/stories/AS3.js"></script>
 <script src="./story-layer/stories/AS4.js"></script>
 <script src="./story-layer/stories/TR1.js"></script>
@@ -1063,6 +1062,10 @@ p.note.ipad,.ipad>p{margin-top:16px}
 .pvsheet.pvprod .pvc .note,.pvsheet.pvprod .pvd .note{font-size:11px;margin-top:1px}
 .pvsheet.pvprod .pvd .en{font-size:12px;font-weight:500;color:#027A48;align-self:flex-end}
 .pvsheet.pvprod .pvg{grid-template-columns:repeat(3,minmax(0,300px))}
+
+/* Mark as required per dealership (production parity, 14 Dec 2026) */
+.reqc .cw{flex-wrap:wrap;gap:4px 8px}
+.reqc .cw a{font-size:13px;font-weight:600;color:#622FEE;background:none;border:0;padding:0}
 </style>
 </helmet>
 <div class="app">
@@ -1754,7 +1757,8 @@ function afStep2Kids(a, ppl) {
     const multi = !a.all && rows.length > 1, keysAll = rows.map(r => r.k);
     const depAll = p => () => { keysAll.forEach(k2 => { const t = afPer(a, k2); t.deps = new Set(p.deps); t.roles = new Set([...t.roles].filter(r => ADEPTS.some(d => t.deps.has(d) && DEPT_ROLES[d].includes(r)))); }); toast(`Departments applied to all ${keysAll.length} dealerships`); };
     const roleAll = p => () => { keysAll.forEach(k2 => { const t = afPer(a, k2); t.roles = new Set(p.roles); p.roles.forEach(r => { const d = ADEPTS.find(d => DEPT_ROLES[d].includes(r)); if (d) t.deps.add(d); }); }); toast(`Roles applied to all ${keysAll.length} dealerships`); };
-    k.push(KT({ head: [HD(`Dealerships (${a.all ? ACC_N : rows.length})`), HD('Departments'), HD('Roles')], rows: rows.filter(r => r.n.toLowerCase().includes(q)).map(r => { const p = afPer(a, r.k); return { cells: [C({ t: r.n, tc: 'ink2' }), C({ links: [{ t: `${p.deps.size ? 'Departments (' + p.deps.size + ')' : 'Select departments'} ▾`, go: A(e => openPop(e, 'afdep', { k: r.k })) }].concat(multi && p.deps.size ? [{ t: 'Apply to All', go: A(depAll(p)) }] : []), c: 'msc' + (p.deps.size ? ' set' : '') }), C({ links: [{ t: `${p.roles.size ? 'Roles (' + p.roles.size + ')' : 'Select roles'} ▾`, go: A(e => openPop(e, 'afrole', { k: r.k })) }].concat(multi && p.roles.size ? [{ t: 'Apply to All', go: A(roleAll(p)) }] : []), c: 'msc' + (p.roles.size ? ' set' : '') })] }; }) }, 'card', '', 'rtbl'));
+    const reqAll = p => () => { keysAll.forEach(k2 => { afPer(a, k2).req = !!p.req; }); toast(p.req ? 'Marked as required for every selected dealership' : 'Required cleared for every selected dealership'); };
+    k.push(KT({ head: [HD(`Dealerships (${a.all ? ACC_N : rows.length})`), HD('Departments'), HD('Roles'), HD('Required')], rows: rows.filter(r => r.n.toLowerCase().includes(q)).map(r => { const p = afPer(a, r.k); return { cells: [C({ t: r.n, tc: 'ink2' }), C({ links: [{ t: `${p.deps.size ? 'Departments (' + p.deps.size + ')' : 'Select departments'} ▾`, go: A(e => openPop(e, 'afdep', { k: r.k })) }].concat(multi && p.deps.size ? [{ t: 'Apply to All', go: A(depAll(p)) }] : []), c: 'msc' + (p.deps.size ? ' set' : '') }), C({ links: [{ t: `${p.roles.size ? 'Roles (' + p.roles.size + ')' : 'Select roles'} ▾`, go: A(e => openPop(e, 'afrole', { k: r.k })) }].concat(multi && p.roles.size ? [{ t: 'Apply to All', go: A(roleAll(p)) }] : []), c: 'msc' + (p.roles.size ? ' set' : '') }), C({ chk: 1, on: !!p.req, chkGo: A(() => { p.req = !p.req; }), t: 'Mark as required', tc: 'note nw', sub: multi ? '' : '', links: multi ? [{ t: 'Apply to all', go: A(reqAll(p)) }] : [], c: 'reqc' })] }; }) }, 'card', '', 'rtbl'));
   }
   if (a.who === 'users') { const q = (a.uq || '').toLowerCase();
     const roles = [...new Set(ppl.map(p => p.role))].sort(), stores = [...new Set(ppl.map(p => p.store))];
@@ -1831,8 +1835,6 @@ function revKids(a) {
     const head = (a.who === 'pjr' ? ['Dealership', 'Partner Job Roles', 'Learners', ''] : ['Dealership', 'Departments', 'Roles', 'Learners', '']).map(h => HD(h));
     out.push(KH(`Dealerships (${a.all ? ACC_N : rows.filter(r => !/rvsub/.test(r.c || '')).length})`, 'ah sm', 'rvh'));
     if (a.all) out.push(KN(`All ${ACC_N} accessible dealerships are selected · prototype lists ${rows.length} sample dealerships`, '', 'mb8'));
-    if (a.who === 'users' && a.req) out.push(KN('Marked as required for all selected users', '', 'mb8'));
-    if (a.who === 'pjr' && a.pjreq && a.pjreq.size) out.push(KN(`${[...a.pjreq].filter(x => a.pjr.has(x)).length} of ${a.pjr.size} job roles marked as required`, '', 'mb8'));
     out.push(KT({ head, rows: rows.length ? rows : [{ cells: [C({ t: 'No dealerships left \u2014 go back to Assign To to pick some.', c: 'empty', span: head.length })] }] }, 'card rvcard', 'rvtw', 'rvt2'));
   }
   if (!afValid()) out.push(KN((a.mode === 'people' && !a.items.length ? 'Pick at least one content item. ' : '') + (a.mode === 'content' && !(afGroup() && afStep2Valid(a)) ? 'Pick dealerships and at least one role, user or partner job role. ' : '') + (a.dm === 'fixed' && !a.dd ? 'Pick a due date.' : ''), 'warn', ''));
@@ -1874,8 +1876,8 @@ function assignDrawer() {
         const allRows = lines.map(({ k, r }) => [k === '*' ? 'All accessible dealerships' : k, r.length ? r.join(', ') : 'No roles']);
         const go = vl('Departments and roles', allRows, ['Dealership', 'Roles']);
         L.push({ k: 'Departments and roles', v: lines.slice(0, 3).map(({ k, r }) => ({ t: (a.all ? '' : k + ': ') + (r.length ? r.slice(0, 3).join(', ') : 'No roles'), ...(r.length > 3 ? { more: `+${r.length - 3} more`, go } : {}) })).concat(lines.length > 3 ? [{ t: '', mc: 'solo', more: `+${lines.length - 3} more dealerships`, go }] : []) }); }
-      else if (a.who === 'users') { const un = uNames(a); L.push({ k: 'Specific users', v: [{ t: short(un) || 'None', ...moreOf(un, `Specific users (${un.length})`, [...a.users].map(k => { const q = byKey(k); return [q.name, q.role, q.store]; }), ['Name', 'Role', 'Dealership']) }] }); if (a.req) L.push({ k: 'Required', v: [{ t: 'Marked as required for all selected users' }] }); }
-      else { const pj = [...a.pjr]; const jd = x => { const [br, code] = [x.split(' ')[0], x.split(' ').slice(1).join(' ')]; const g = PJR2.find(g => g[0] === br); const r = g && g[1].find(r => r[0] === code); return r ? r[1] : ''; }; L.push({ k: 'Partner job roles', v: [{ t: short(pj) || 'None', ...moreOf(pj, `Partner job roles (${pj.length})`, pj.map(x => [x, jd(x), a.pjreq && a.pjreq.has(x) ? 'Required' : 'Optional']), ['Job Code', 'Job Description', 'Status']) }] }); if (a.pjreq && a.pjreq.size) L.push({ k: 'Required', v: [{ t: `${[...a.pjreq].filter(x => a.pjr.has(x)).length} of ${pj.length} job roles marked as required` }] }); } }
+      else if (a.who === 'users') { const un = uNames(a); L.push({ k: 'Specific users', v: [{ t: short(un) || 'None', ...moreOf(un, `Specific users (${un.length})`, [...a.users].map(k => { const q = byKey(k); return [q.name, q.role, q.store]; }), ['Name', 'Role', 'Dealership']) }] }); }
+      else { const pj = [...a.pjr]; const jd = x => { const [br, code] = [x.split(' ')[0], x.split(' ').slice(1).join(' ')]; const g = PJR2.find(g => g[0] === br); const r = g && g[1].find(r => r[0] === code); return r ? r[1] : ''; }; L.push({ k: 'Partner job roles', v: [{ t: short(pj) || 'None', ...moreOf(pj, `Partner job roles (${pj.length})`, pj.map(x => [x, jd(x), a.pjreq && a.pjreq.has(x) ? 'Required' : 'Optional']), ['Job Code', 'Job Description', 'Status']) }] });  } }
     { const nL = afLearners(); let lr = [];
       if (a.mode === 'people' || a.who === 'users') lr = [...a.users].map(k => { const q = byKey(k); return [q.name, q.role, q.store]; });
       else if (a.who === 'roles') lr = (a.all ? DEALERS : afStores(a)).flatMap(d => { const rs = afPer(a, a.all ? '*' : d.name).roles; return rs.size ? staff(d).active.filter(q => rs.has(q.role)).map(q => [q.name, q.role, d.name]) : []; });

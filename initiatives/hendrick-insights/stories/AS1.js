@@ -30,7 +30,7 @@ STORY({
     'After Assign, the drawer shows Assigned Successfully with the summary (content, learners, due date) and a pointer to Assign & Track › Content. Back keeps every choice; Cancel or ✕ closes without assigning, as today.'
   ],
   outOfScope:[
-    'Mark as Required (AS2).',
+    'Mark as Required: unchanged from production (a checkbox per dealership for departments and roles, one switch for all selected users, a toggle per partner job code).',
     'The Notifications and Reminders choices on step 3, and their lines in the summary (AS3).',
     'The auto-assign note for people who join later (AS4).',
     'Assigning from Assign & Track › People or from Bookmarks (TR3, G2.3).',
@@ -87,7 +87,7 @@ STORY({
     'People already assigned the same content are reassigned with the new due date, as production does today.',
     'Learners removed on Review & Confirm are not assigned, and auto-assign (AS4) never adds them later: it only adds people who join after the assignment date.',
     'Success view: Assigned Successfully with content, learners and due date.',
-    'Until AS2, AS3 and AS4 ship, their parts don’t appear.'
+    'Until AS3 and AS4 ship, their parts don’t appear.'
   ],
 
   acceptance:[
@@ -123,6 +123,7 @@ STORY({
     {version:'answers', date:'2026-12-14', change:'Both blocking questions answered: the four extras are in AS1; Upload Excel to Assign gets a required due date (description bullet, rule, scenario, acceptance criterion).', why:'PM answers'},
     {version:'parity', date:'2026-12-14', change:'Preview Selection restyled in the canvas to match production (docked panel, link-style header with summary, production card text, no dept/role chips). Apply to All found in production, so no longer a change. Reassignment and removed-learner rules settled.', why:'PM: bring the preview panel to parity with production; answers on reassignment and auto-assign'},
     {version:'ready', date:'2026-12-14', change:'Marked ready for dev by the PM.', why:'No blocking questions left'},
-    {version:'RE-12850', date:'2026-12-14', change:'Jira ticket RE-12850 created in Groomed Items, linked both ways.', why:'Handover to engineering'}
+    {version:'RE-12850', date:'2026-12-14', change:'Jira ticket RE-12850 created in Groomed Items, linked both ways.', why:'Handover to engineering'},
+    {version:'as2-dropped', date:'2026-12-14', change:'AS2 dropped: Mark as Required is production behaviour, so Out of scope now says it is unchanged; rule about later stories no longer names AS2. RE-12850 updated. Scope unchanged, so still ready.', why:'PM: drop AS2'}
   ]
 });
