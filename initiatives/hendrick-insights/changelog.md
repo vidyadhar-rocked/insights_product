@@ -2,6 +2,11 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v33 · 14 Dec 2026 · canvas 1797248696-62f3
+- **What:** AS1: a custom rule has no single-learner removal, and can be assigned while it matches nobody. Both blocking questions resolved; AS1 waits for the PM to mark it ready. The prototype already behaved this way, so no screen changed.
+- **Why:** PM agreed with both proposals, 14 Dec.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v32 · 14 Dec 2026 · canvas 1797247817-8743
 - **What:** AS4 (auto-assign to learners who join later) dropped. Its Review & Confirm note moved into AS1, without "until the due date". Custom Assignment (RE-11844) added to the drawer as the fourth option on step 2 and on Review & Confirm, with sample partners, categories and counts. AS1 and RE-12850 updated; AS1 back to design with two blocking questions. "(AS4)" wording removed from AS3, AS3.1 and AS3.2.
 - **Why:** PM, 14 Dec. Role and department assignments already reach people who join later.
