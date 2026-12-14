@@ -36,7 +36,7 @@ The comparison covers what a user sees. Code and UI-string differences were only
 | 18 | G2.3 | Assign from Bookmarks | G2 (bookmarks) | G2.2, AS1 | S |
 | 19 | F1 | Reports & Analytics › Content Analytics | F1 (content analytics), E1 (rename Content Library) | B1, TX1 | L |
 | 20 | F1.1 | Schedule and export Content Analytics | F1 (content analytics) | F1 | M |
-| 21 | F3 | Content item stats page | F3 (item stats) | F1 | L |
+| 21 | F3 | Content item stats page **— on hold for Q2 (PM, 14 Dec)** | F3 (item stats) | F1 | L |
 | 22 | F2 | Content Consumption tab on a dealership | F2 (rooftop content view) | F1 | S |
 
 Size is a first guess for grooming: S ≈ under 3 days, M ≈ a sprint, L ≈ more than a sprint (it may need splitting again during spec).

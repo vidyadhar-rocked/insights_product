@@ -1,7 +1,7 @@
 STORY({
  "id": "F1.1",
  "title": "Schedule and export Content Analytics",
- "status": "design",
+ "status": "ready",
  "size": "M",
  "covers": [
   "F1 (content analytics)"
@@ -473,9 +473,15 @@ STORY({
    "date": "2026-12-14",
    "change": "Specified: 4 steps, 9 scenarios, 5 rules, 7 acceptance criteria. Canvas: Schedule Report drawer brought to production (weekly days, monthly options, dates, send time, recipients, PDF/Excel, validation); Content Analytics’ Schedule opens it with the filters; Export offers Excel or PDF.",
    "why": "PM answers"
+  },
+  {
+   "version": "ready",
+   "date": "2026-12-14",
+   "change": "Marked ready for dev by the PM. Jira ticket RE-12915 created in Groomed Items, linked both ways.",
+   "why": "No blocking questions left"
   }
  ],
- "jira": "",
+ "jira": "RE-12915",
  "screens": [
   "Reports & Analytics › Content Analytics",
   "Schedule Report drawer",

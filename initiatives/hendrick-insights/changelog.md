@@ -2,6 +2,11 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v52 · 14 Dec 2026 · canvas 1797260771-aca2
+- **What:** F1.1 marked ready; Jira RE-12915 created with the walkthrough link. F3 held for Q2. F1's open question settled: Top content rows aren't clickable until F3 (canvas flag `F3_ON`); RE-12914 updated with a comment. Session learnings written to `process-learnings-2026-12-14.md`.
+- **Why:** PM, 14 Dec: F3 is for Q2.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v51 · 14 Dec 2026 · canvas 1797260351-39a2
 - **What:** F1 marked ready; Jira RE-12914 created with the walkthrough link. F1.1 (schedule and export Content Analytics) specified: 4 steps, 9 scenarios, 5 rules, 7 acceptance criteria. Canvas: the Schedule Report drawer brought up to production (Every Week On days, Every Month On options, start and end dates, send time in EST, recipients, PDF / Excel, validation; Edit fills it in; next-run and schedule text handle several days); Content Analytics' Schedule opens it with the filters; Export offers Excel (summary and every item) or PDF (the page). Drift item 2 closed. (Version 1797259755-e7e6 in between was the type's own update.)
 - **Why:** PM, 14 Dec: production's drawer; each run uses the on-screen period as of the run date; Excel with every item, PDF of the page.

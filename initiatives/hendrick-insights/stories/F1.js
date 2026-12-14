@@ -522,7 +522,8 @@ STORY({
   "Dealership Scope: a dealership clears MAVP and Group, and MAVP or Group clears the dealership.",
   "KPIs use the dashboard’s Total Learning Units / Total Learning Time definitions; change vs the same days of the previous period.",
   "Unique Users = opened in the period; Unique Completions = of them, completed by period end; Completion Rate = completions ÷ users (≤ 100%).",
-  "Top content: top 10 by Unique Users by default; sortable; search; full list via Export (F1.1)."
+  "Top content: top 10 by Unique Users by default; sortable; search; full list via Export (F1.1).",
+  "Top content rows don’t open anything until F3 ships (Q2)."
  ],
  "acceptance": [
   {
@@ -573,13 +574,6 @@ STORY({
  ],
  "questions": [
   {
-   "q": "Clicking a Top content row opens the item’s stats page (F3). If F1 ships first, should rows be clickable?",
-   "owner": "Vidyadhar",
-   "blocks": false,
-   "resolved": false,
-   "proposal": "Not clickable until F3 ships."
-  },
-  {
    "q": "Is per-item activity (opened, completed, time spent) available by day, per learner, for all content types?",
    "owner": "Engineering",
    "blocks": false,
@@ -597,6 +591,11 @@ STORY({
    "date": "14 Dec 2026",
    "source": "PM (Vidyadhar)",
    "note": "Decided: dashboard definitions for the KPIs; completion rate of those who opened it, never above 100%; comparison with the same days of the previous period; top 10 with Export for the rest."
+  },
+  {
+   "date": "14 Dec 2026",
+   "source": "PM (Vidyadhar)",
+   "note": "Decided: F3 moves to Q2, so Top content rows aren’t clickable in F1."
   }
  ],
  "history": [
@@ -617,6 +616,12 @@ STORY({
    "date": "2026-12-14",
    "change": "Marked ready for dev by the PM. Jira ticket RE-12914 created in Groomed Items, linked both ways.",
    "why": "No blocking questions left"
+  },
+  {
+   "version": "f3-q2",
+   "date": "2026-12-14",
+   "change": "Open question on clickable rows settled: not clickable until F3 (Q2). Description and rule added; RE-12914 updated. Scope otherwise unchanged, so still ready.",
+   "why": "PM: F3 is for Q2"
   }
  ],
  "jira": "RE-12914",
@@ -633,7 +638,8 @@ STORY({
   "Top content: the top 10 items for the filters, with #, Content (thumbnail, name, type and duration), Unique Users, Unique Completions, Completion Rate, Time Spent, Rating / Reactions, and the bookmark icon (G2.2’s behaviour). Sorted by Unique Users by default; every numeric column and Content sort by clicking the header. A search box narrows it. The footer says “Top 10 of n · use Export for the full list”.",
   "Definitions: Unique Users are the people in scope who opened the item in the period. Unique Completions are those of them who have completed it by the end of the period. Completion Rate = Unique Completions ÷ Unique Users, so it never exceeds 100%. Time Spent is the hours they spent in it in the period. Ratings are learners’ average; stories show reaction counts instead; journeys, AI role plays and challenges show “—”.",
   "A note under the table states these definitions in one line.",
-  "Empty states: with no activity for the filters, the KPIs show 0 and the table says nothing matches; search with no match says so."
+  "Empty states: with no activity for the filters, the KPIs show 0 and the table says nothing matches; search with no match says so.",
+  "Top content rows are not clickable while F3 (the item stats page) is on hold for Q2; F3 makes them open the item’s stats."
  ],
  "outOfScope": [
   "Schedule and Export (F1.1).",
