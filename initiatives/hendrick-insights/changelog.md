@@ -2,6 +2,11 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v45 · 14 Dec 2026 · canvas 1797256796-b740
+- **What:** Fix: Select Content in the people assign flow showed the panel but not the content list. The drawer body is a flex column, so the side-by-side float didn't work; it now lays out as a grid for this step (panel 300px on the left, search and list on the right). Checked with a static mock using the prototype's styles.
+- **Why:** PM screenshot, 14 Dec.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v44 · 14 Dec 2026 · canvas 1797256305-58bc
 - **What:** Fix: the people assign flow's Select Content step was empty. The drawer can't draw a nested block, so the panel and list are now plain blocks laid side by side with CSS.
 - **Why:** PM saw it empty in the live prototype, 14 Dec.
