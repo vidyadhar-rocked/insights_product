@@ -205,3 +205,8 @@ Newest first. One entry per saved version: what changed, why, and the canvas ver
 - Canvas brought to production parity: Specific Departments and Roles now has a Required column with a "Mark as required" checkbox per dealership and "Apply to all" when more than one dealership is selected.
 - Removed the design-only Review & Confirm and summary lines about what is marked as required (production shows none).
 - AS1 Out of scope now says Mark as Required is unchanged from production; RE-12850 updated. AS1 stays ready (scope unchanged; replay 6 steps / 11 scenarios, 0 issues).
+
+## v25 · 14 Dec 2026 · canvas 1797233319-53e1
+
+- **AS3 specified** (design): 6 steps, 14 scenarios, 9 rules, 9 acceptance criteria. PM calls: assignment already sends push and email (AS3 adds the off switch); reminders are separate from manual Nudge; default None; no editing reminders after assigning. One open question for engineering (reminder wording and send time), not blocking.
+- Canvas: the due-soon reminder is off and disabled when the due date is 3 days away or less. New AS3 story artboard. Walkthrough presets take modifiers (+weekly, +monthly, +soon, +quiet, +near).

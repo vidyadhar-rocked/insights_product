@@ -1066,6 +1066,9 @@ p.note.ipad,.ipad>p{margin-top:16px}
 /* Mark as required per dealership (production parity, 14 Dec 2026) */
 .reqc .cw{flex-wrap:wrap;gap:4px 8px}
 .reqc .cw a{font-size:13px;font-weight:600;color:#622FEE;background:none;border:0;padding:0}
+
+/* Due-soon reminder unavailable (AS3, 14 Dec 2026) */
+.sw.dis{opacity:.4;cursor:not-allowed}
 </style>
 </helmet>
 <div class="app">
@@ -1861,7 +1864,8 @@ function assignDrawer() {
     { row2: { t: 'Notify learners when assigned', s: 'Push notification and email. Turn it off to assign quietly.', on: a.notify ? 'on' : '', go: A(() => { a.notify = !a.notify; }) }, cls: 'dsr' },
     KH('Reminders', 'dsh-t', 'dsh'),
     { ...KI(['None', 'Weekly', 'Monthly'].map(r => B(r, () => { a.remind = r; }, 'pill ' + (a.remind === r ? 'on' : ''))), 'pills'), cls: 'dsc-top', h: 'Repeating reminder', hcls: 'dsl', note: 'Repeats on a schedule until they complete or the due date passes.', ncls: 'dsn' },
-    { row2: { t: 'Due-soon reminder', s: a.dm === 'fixed' && !a.dd ? 'One-time, 3 days before the due date. Pick a due date above to use it.' : 'One-time, sent 3 days before the due date.', on: a.due3 ? 'on' : '', go: A(() => { a.due3 = !a.due3; }) }, cls: 'dsr dsc-bot' }];
+    (() => { const near = a.dm === 'fixed' && a.dd && (new Date(a.dd + 'T00:00') - TODAY) / 864e5 <= 3; if (near) a.due3 = false;
+      return { row2: { t: 'Due-soon reminder', s: a.dm === 'fixed' && !a.dd ? 'One-time, 3 days before the due date. Pick a due date above to use it.' : near ? 'Not available: the due date is 3 days away or less.' : 'One-time, sent 3 days before the due date.', on: near ? 'dis' : a.due3 ? 'on' : '', go: A(() => { if (!near) a.due3 = !a.due3; }) }, cls: 'dsr dsc-bot' }; })()];
   if (kind === 'rev') body = revKids(a);
   if (false) { const nm = uNames(a); const L = [];
     const vl = (t, rows, head, note) => A(() => openModal('rvlist', { t, rows, head, note }));
@@ -2274,6 +2278,12 @@ function buildVM() {
 }
 /* Story layer: assign-drawer presets for walkthroughs (state key afPreset). Builds S.af with Sets, which plain state can't carry. */
 function __spAssign(p) {
+  const __m = String(p).split('+'); p = __m[0];
+  const __mods = () => { const a = S.af; if (!a) return; if (__m.includes('weekly')) a.remind = 'Weekly'; if (__m.includes('monthly')) a.remind = 'Monthly'; if (__m.includes('soon')) a.due3 = true; if (__m.includes('quiet')) a.notify = false; if (__m.includes('near')) a.dd = ymd(addD(TODAY, 2)); };
+  if (p === 'done') { __spAssign0('rev'); __mods(); afGo(); return; }
+  __spAssign0(p); __mods();
+}
+function __spAssign0(p) {
   const C0 = CONTENT['Certifications'] || []; afNew([C0[0], C0[1]].filter(Boolean).map(c => ({ n: c.n, t: 'Certification' })));
   const a = S.af, three = DEALERS.slice(0, 3).map(d => d.name), sales = DEPT_ROLES['Sales'];
   const pick = () => { a.stores = new Set(three); three.forEach(n => { a.per[n] = { deps: new Set(['Sales']), roles: new Set(sales.slice(0, 2)) }; }); };
@@ -2294,7 +2304,6 @@ function __spAssign(p) {
   if (p === 'rev-users') { a.who = 'users'; const d = DEALERS[0]; staff(d).active.slice(0, 3).forEach(q => a.users.add(q.name + '|' + d.name)); return; }
   if (p === 'rev-all') { a.all = true; a.stores = new Set(); a.per = { '*': { deps: new Set(['Sales']), roles: new Set(sales.slice(0, 2)) } }; return; }
   if (p === 'rev-none') { a.stores = new Set(); a.per = {}; return; }
-  if (p === 'done') { afGo(); return; }
 }
 /* ---- Story layer adapter (Layer 2, added 13 Dec 2026; designers: please leave in place) ---- */
 function __spClone(v) { if (v === null || typeof v !== 'object') return typeof v === 'function' ? undefined : v; if (v instanceof Date) return new Date(v); if (v instanceof Set) return new Set([...v].map(__spClone)); if (v instanceof Map) return new Map([...v].map(([k, x]) => [k, __spClone(x)])); if (Array.isArray(v)) return v.map(__spClone); const o = {}; Object.keys(v).forEach(k => { const c = __spClone(v[k]); if (c !== undefined) o[k] = c; }); return o; }
