@@ -1,7 +1,7 @@
 STORY({
  "id": "G2.2",
  "title": "Bookmarks: bookmark content and the Bookmarks tab (list, filter, tag)",
- "status": "design",
+ "status": "ready",
  "size": "M",
  "covers": [
   "G2 (bookmarks)"
@@ -370,9 +370,15 @@ STORY({
    "date": "2026-12-14",
    "change": "G2.1 merged in and the story specified: 6 steps, 9 scenarios, 6 rules, 8 acceptance criteria. Canvas: the remove confirmation says it is removed for everyone and no longer mentions folders.",
    "why": "PM answers"
+  },
+  {
+   "version": "ready",
+   "date": "2026-12-14",
+   "change": "Marked ready for dev by the PM. Jira ticket RE-12912 created in Groomed Items, linked both ways.",
+   "why": "No blocking questions left"
   }
  ],
- "jira": "",
+ "jira": "RE-12912",
  "screens": [
   "Assign & Track › Content",
   "Assign & Track › Bookmarks"

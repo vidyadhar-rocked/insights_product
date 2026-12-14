@@ -171,6 +171,16 @@
       "w": 1440,
       "x": 22800,
       "y": 0
+    },
+    "Story-G2-3.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "page": "stories",
+      "title": "G2.3 · Assign from Bookmarks",
+      "w": 1440,
+      "x": 24320,
+      "y": 0
     }
   },
   "createdOnFiles": {
@@ -199,7 +209,8 @@
     "Story-TR2.dc.html",
     "Story-TR3.dc.html",
     "Story-TR4.dc.html",
-    "Story-G2-2.dc.html"
+    "Story-G2-2.dc.html",
+    "Story-G2-3.dc.html"
   ],
   "pages": [
     {
