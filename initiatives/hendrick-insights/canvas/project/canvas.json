@@ -82,7 +82,7 @@
       "x": 9120,
       "y": 0
     },
-    "Story-AS3.1.dc.html": {
+    "Story-AS3-1.dc.html": {
       "expand": "fill",
       "h": 900,
       "is_interactive": true,
@@ -92,7 +92,7 @@
       "x": 10640,
       "y": 0
     },
-    "Story-AS3.2.dc.html": {
+    "Story-AS3-2.dc.html": {
       "expand": "fill",
       "h": 900,
       "is_interactive": true,
@@ -102,7 +102,7 @@
       "x": 12160,
       "y": 0
     },
-    "Story-AS3.3.dc.html": {
+    "Story-AS3-3.dc.html": {
       "expand": "fill",
       "h": 900,
       "is_interactive": true,
@@ -131,9 +131,9 @@
     "Story-G1.dc.html",
     "Story-AS1.dc.html",
     "Story-AS3.dc.html",
-    "Story-AS3.1.dc.html",
-    "Story-AS3.2.dc.html",
-    "Story-AS3.3.dc.html"
+    "Story-AS3-1.dc.html",
+    "Story-AS3-2.dc.html",
+    "Story-AS3-3.dc.html"
   ],
   "pages": [
     {
