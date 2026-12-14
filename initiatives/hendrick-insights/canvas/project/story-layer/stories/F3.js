@@ -1,4 +1,3 @@
-/* Candidate story from the 13 Dec 2026 slice: not specified yet. */
 STORY({
  "id": "F3",
  "title": "Content item stats page",
@@ -13,7 +12,8 @@ STORY({
  ],
  "changes": [
   "42. Page with breadcrumb, type, length, relevance, scope; KPIs Unique Users, Unique Completions, Completion Rate, Time Spent, Learning Units",
-  "43. Engagement over time, drop-off curve (stories and guides), By department, By dealership with vs Group Avg"
+  "43. Engagement over time, drop-off curve (stories and guides), By department, By dealership with vs Group Avg",
+  "Adds the bookmark icon to the item stats page, with G2.2’s behaviour (PM, 14 Dec 2026)"
  ],
  "steps": [],
  "scenarios": [],

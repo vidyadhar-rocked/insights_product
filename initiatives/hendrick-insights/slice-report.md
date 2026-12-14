@@ -31,8 +31,8 @@ The comparison covers what a user sees. Code and UI-string differences were only
 | 13a | ~~TR2.1~~ | ~~Assign & Track › People: open a person’s assigned training~~ **merged into TR4 14 Dec (PM)** | Training (assign + track) | TR2 | – |
 | 14 | TR3 | Assign content to selected people | Training (assign + track) | TR2, AS1 | M |
 | 15 | TR4 | Learner's training: All Training and Assigned Training, opened from People | Training (assign + track) | AS1, TX1, TR2 (Learning Paths coming soon until LP1) | M |
-| 16 | G2.1 | Bookmark content from anywhere | G2 (bookmarks) | E1 | S |
-| 17 | G2.2 | Assign & Track › Bookmarks: list, filter and tag | G2 (bookmarks) | G2.1 | M |
+| 16 | ~~G2.1~~ | ~~Bookmark content from anywhere~~ **merged into G2.2 14 Dec (PM)** | G2 (bookmarks) | E1 | – |
+| 17 | G2.2 | Bookmarks: bookmark content and the Bookmarks tab (list, filter, tag) | G2 (bookmarks) | E1, TR1 | M |
 | 18 | G2.3 | Assign from Bookmarks | G2 (bookmarks) | G2.2, AS1 | S |
 | 19 | F1 | Reports & Analytics › Content Analytics | F1 (content analytics), E1 (rename Content Library) | B1, TX1 | L |
 | 20 | F1.1 | Schedule and export Content Analytics | F1 (content analytics) | F1 | M |
@@ -48,7 +48,7 @@ Size is a first guess for grooming: S ≈ under 3 days, M ≈ a sprint, L ≈ mo
 - **LP1 waits for the app.** Learning Paths is a planned content type, still in design.
 - **F1 needs B1**, because Content Analytics filters by group, and **F2 and F3 reuse F1's definitions** (unique users, completions, time learned).
 - **TX1 goes early.** The new names show up in TR4, LP1 and F1, so renaming first avoids reworking them.
-- **G2.1 doesn't need G2.2.** Bookmarking can ship before the Bookmarks tab, but then bookmarks have nowhere to show. Ship them together unless the tab slips.
+- **G2.1 merged into G2.2 (14 Dec).** Bookmarking ships with the Bookmarks tab.
 
 ## Change list by screen
 
@@ -87,7 +87,7 @@ Size is a first guess for grooming: S ≈ under 3 days, M ≈ a sprint, L ≈ mo
 14. Pill filters become a left panel: Content Type, Partners and Categories, each with counts; content types have info tooltips (TR1)
 15. ~~Assigned by filter (Anyone, Me, other assigners) with its own empty state~~ dropped 14 Dec (PM), removed from the canvas
 16. Search within the current type, partner and category (TR1)
-17. Row checkboxes always shown, with a bottom bar (n selected, Select All, Continue to Assign) instead of the Assign Content select mode (TR1); the bookmark icon per row is G2.1
+17. Row checkboxes always shown, with a bottom bar (n selected, Select All, Continue to Assign) instead of the Assign Content select mode (TR1); the bookmark icon per row is G2.2
 18. With Journeys selected, Partners and Categories are shown disabled (E2; note dropped 14 Dec, PM)
 19. New content type Learning Paths (also in learner stats and Content Analytics) (LP1)
 
@@ -114,8 +114,8 @@ Size is a first guess for grooming: S ≈ under 3 days, M ≈ a sprint, L ≈ mo
 
 **Bookmarks**
 
-30. Bookmark icon on Content rows, Top Content rows and the item stats page; toast says where to find it (G2.1)
-31. Removing a bookmark asks for confirmation (G2.1)
+30. Bookmark icon on Content rows, Top Content rows and the item stats page; toast says where to find it (G2.2; Top Content and item stats with F1 and F3)
+31. Removing a bookmark asks for confirmation (G2.2)
 
 **Assign & Track › Bookmarks**
 

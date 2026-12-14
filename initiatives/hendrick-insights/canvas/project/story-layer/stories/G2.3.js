@@ -1,4 +1,3 @@
-/* Candidate story from the 13 Dec 2026 slice: not specified yet. */
 STORY({
  "id": "G2.3",
  "title": "Assign from Bookmarks",

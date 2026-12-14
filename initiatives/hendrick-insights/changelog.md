@@ -2,6 +2,11 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v48 · 14 Dec 2026 · canvas 1797258344-f8b6
+- **What:** TR4 marked ready; Jira RE-12911 created with the walkthrough link. G2.1 merged into G2.2, which is specified as "Bookmarks: bookmark content and the Bookmarks tab": 6 steps, 9 scenarios, 6 rules, 8 acceptance criteria. Bookmarks and tags are shared on the dashboard; anyone can remove one. Canvas: the remove confirmation says it is removed for everyone and no longer mentions folders. F1 and F3 now note that they add the bookmark icon to their screens. TR1's bookmark references point to G2.2 (RE-12893 updated, with a comment).
+- **Why:** PM, 14 Dec.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v47 · 14 Dec 2026 · canvas 1797257708-22fb
 - **What:** Person panel tables keep production's columns: Last Activity on every chip; Collection's Pre-Assessment Status and Score, Exam Status and Score; AI Role Plays' "No. of Times Attempted" and "Last Completed On" (production's names). TR4's description, rules and acceptance criteria updated.
 - **Why:** PM, 14 Dec: include the columns production has today.

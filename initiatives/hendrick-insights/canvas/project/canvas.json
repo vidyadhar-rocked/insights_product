@@ -161,6 +161,16 @@
       "w": 1440,
       "x": 21280,
       "y": 0
+    },
+    "Story-G2-2.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "page": "stories",
+      "title": "G2.2 · Bookmarks: bookmark content and the Bookmarks tab (list, filter, tag)",
+      "w": 1440,
+      "x": 22800,
+      "y": 0
     }
   },
   "createdOnFiles": {
@@ -188,7 +198,8 @@
     "Story-E2.dc.html",
     "Story-TR2.dc.html",
     "Story-TR3.dc.html",
-    "Story-TR4.dc.html"
+    "Story-TR4.dc.html",
+    "Story-G2-2.dc.html"
   ],
   "pages": [
     {

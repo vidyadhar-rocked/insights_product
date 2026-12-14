@@ -1,7 +1,7 @@
 STORY({
  "id": "TR4",
  "title": "Learner's training: All Training and Assigned Training, opened from People",
- "status": "design",
+ "status": "ready",
  "size": "M",
  "covers": [
   "Training (assign + track)"
@@ -542,9 +542,15 @@ STORY({
    "date": "2026-12-14",
    "change": "Production’s columns restored in every chip’s table, in the canvas and in the story (description, rule, acceptance criterion).",
    "why": "PM: include the columns production has today"
+  },
+  {
+   "version": "ready",
+   "date": "2026-12-14",
+   "change": "Marked ready for dev by the PM. Jira ticket RE-12911 created in Groomed Items, linked both ways.",
+   "why": "No blocking questions left"
   }
  ],
- "jira": "",
+ "jira": "RE-12911",
  "screens": [
   "User Completion Stats drawer",
   "Assign & Track › People",

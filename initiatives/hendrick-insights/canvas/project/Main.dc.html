@@ -22,7 +22,6 @@
 <script src="./story-layer/stories/TR2.js"></script>
 <script src="./story-layer/stories/TR3.js"></script>
 <script src="./story-layer/stories/TR4.js"></script>
-<script src="./story-layer/stories/G2.1.js"></script>
 <script src="./story-layer/stories/G2.2.js"></script>
 <script src="./story-layer/stories/G2.3.js"></script>
 <script src="./story-layer/stories/F1.js"></script>
@@ -1611,7 +1610,7 @@ function modalVM() {
       KI([IN('New tag', d.nt, v => { d.nt = v.slice(0, 32); }, { ph: 'Create a new tag', cls: 'grow' }), B('Create', () => { if (!TAGS.includes(nt)) TAGS.push(nt); items.forEach(b => { b.tags = [...new Set([...tagsOf(b), nt])]; }); d.nt = ''; toast(`Tag \u201c${nt}\u201d created`, 'ok'); }, 'btn', { dis: !nt })], 'row mt12'),
       KI(TAGS.map(t => CHK(t, has(t), () => { const all = has(t); items.forEach(b => { b.tags = all ? tagsOf(b).filter(x => x !== t) : [...new Set([...tagsOf(b), t])]; }); }, { sub: !has(t) && some(t) ? 'on some' : '' })), 'clist ulist mt12'),
       KI([SPC, B('Done', () => closeModal(), 'btn pri')], 'row mt16')]; }
-  if (m.kind === 'bmrm') { const d = m.data; title = 'Remove bookmark?'; kids = [KN(`“${d.n}” will be removed from your Bookmarks. It stays in any folders it’s already in.`, '', 'm0'), KI([SPC, B('Cancel', () => closeModal(), 'btn'), B('Remove', () => { const j = BM.findIndex(b => b.n === d.n); if (j >= 0) BM.splice(j, 1); if (d.after) d.after(); closeModal(); toast('Removed from Bookmarks', 'rm'); }, 'btn dgr')], 'row mt16')]; }
+  if (m.kind === 'bmrm') { const d = m.data; title = 'Remove bookmark?'; kids = [KN(`“${d.n}” will be removed from Bookmarks for everyone on this dashboard.`, '', 'm0'), KI([SPC, B('Cancel', () => closeModal(), 'btn'), B('Remove', () => { const j = BM.findIndex(b => b.n === d.n); if (j >= 0) BM.splice(j, 1); if (d.after) d.after(); closeModal(); toast('Removed from Bookmarks', 'rm'); }, 'btn dgr')], 'row mt16')]; }
   if (m.kind === 'fadd2') { title = 'Add to Folder'; kids = fAdd2Kids(m.data); }
   return [scrim, { cls, bcls: 'mbody', dh: { title, close: A(() => closeModal()) }, kids }];
 }

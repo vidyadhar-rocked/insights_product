@@ -1,4 +1,3 @@
-/* Candidate story from the 13 Dec 2026 slice: not specified yet. */
 STORY({
  "id": "F1",
  "title": "Reports & Analytics › Content Analytics",
@@ -18,7 +17,8 @@ STORY({
   "37. Left filter panel: Period, Content Type, Department, Dealership Scope (MAVP, Group, Dealership)",
   "38. KPIs Learning Units and Time Learned with change vs previous period",
   "39. Learning over time: dual-axis chart",
-  "40. Top content: Unique Users, Unique Completions, Completion Rate, Time Spent, Rating; click a row for its stats"
+  "40. Top content: Unique Users, Unique Completions, Completion Rate, Time Spent, Rating; click a row for its stats",
+  "Adds the bookmark icon to Top Content rows, with G2.2’s behaviour (PM, 14 Dec 2026)"
  ],
  "steps": [],
  "scenarios": [],
