@@ -19,9 +19,9 @@ STORY({
   "New: reminders are not sent one by one. Everything that qualifies for a day waits and is sent once, as one email and one push notification (PM, 14 Dec 2026)"
  ],
  "description": [
-  "Repeating reminders (AS3.1) and due-soon reminders (AS3.2) don’t send as they come up. Each learner gets at most one reminder email and one reminder push notification per day.",
+  "Scheduled reminders (AS3.1) and due date reminders (AS3.2) don’t send as they come up. Each learner gets at most one reminder email and one reminder push notification per day.",
   "Everything that qualifies for that learner on that day, across all content types and all assignments, waits until the daily send time and goes out together: one email and one push notification listing each item with its content type and due date, soonest due date first.",
-  "An item that qualifies for both a repeating and a due-soon reminder appears once.",
+  "An item that qualifies for both a scheduled and a due date reminder appears once.",
   "An item the learner completes before the send time is left out. If nothing is left, nothing is sent.",
   "Not clubbed and unchanged: the push and email when content is assigned (AS3), manual completion Nudge and Nudge All, and inactivity nudges. Each of these stays its own message.",
   "Step 3 of the assign drawer carries one line under Reminders so managers know: “Reminders go out once a day. Everything due that day is combined into one email and one push notification.”"
@@ -78,7 +78,7 @@ STORY({
     "afPreset": "due-set+weekly+soon"
    },
    "target": ".dsc-bot",
-   "note": "Rule: an item that is both a weekly or monthly reminder and a due-soon reminder that day is listed once."
+   "note": "Rule: an item that is both a weekly or monthly reminder and a due date reminder that day is listed once."
   },
   {
    "id": "none",
@@ -169,7 +169,7 @@ STORY({
    "then": "they get one email and one push listing all 3"
   },
   {
-   "given": "an item qualifies as both a repeating and a due-soon reminder",
+   "given": "an item qualifies as both a scheduled and a due date reminder",
    "when": "the message is built",
    "then": "it is listed once"
   },
@@ -234,7 +234,7 @@ STORY({
   {
    "date": "14 Dec 2026",
    "source": "PM (Vidyadhar)",
-   "note": "Notifications, repeating reminders and due-soon reminders are separate stories; reminders are sent once a day, clubbed together (AS3.3)."
+   "note": "Assignment notification, scheduled reminders and due date reminders are separate stories; reminders are sent once a day, clubbed together (AS3.3)."
   }
  ],
  "history": [

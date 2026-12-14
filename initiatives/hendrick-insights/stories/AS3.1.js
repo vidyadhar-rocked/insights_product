@@ -1,10 +1,10 @@
 STORY({
  "id": "AS3.1",
- "title": "Send repeating reminders on the first day of every week or month",
+ "title": "Send scheduled reminders on the first day of every week or month",
  "status": "design",
  "size": "S",
  "covers": [
-  "C3 (repeating reminders)"
+  "C3 (scheduled reminders)"
  ],
  "summary": "As a Hendrick manager assigning training, I want learners reminded on a regular schedule until they finish, so that I don’t have to nudge people one by one.",
  "depends": [
@@ -17,18 +17,18 @@ STORY({
   "Assigned Successfully"
  ],
  "changes": [
-  "28. Reminders: repeating (None, Weekly, Monthly) until complete or the due date passes",
+  "28. Reminders: scheduled (None, Weekly, Monthly) until complete or the due date passes",
   "Cadence is the first day of every week or month, not counted from the assignment date (PM, 14 Dec 2026)"
  ],
  "description": [
-  "Step 3, Due Date & Reminders, gets a Reminders section with a “Repeating reminder” choice: None (the default), Weekly or Monthly.",
+  "Step 3, Due Date & Reminders, gets a Reminders section with a “Scheduled reminder” choice: None (the default), Weekly or Monthly.",
   "Weekly sends a reminder on the first day of every week. Monthly sends one on the first day of every month. The first reminder is the first such day after the assignment date.",
   "Each reminder goes to every learner who still holds the assignment, is enabled and hasn’t completed it. Reminders stop when the learner completes the content or the due date passes.",
   "Reminders are push and email, delivered once a day with all other reminders due that day (AS3.3).",
-  "Review & Confirm and Assigned Successfully add a Reminders line to their summary (for example “Weekly until complete”, or “None”)."
+  "Review & Confirm and Assigned Successfully add the scheduled reminder to their summary: “Scheduled reminder: Weekly”, or “None” (Review) when it is off."
  ],
  "outOfScope": [
-  "The due-soon reminder (AS3.2).",
+  "The due date reminder (AS3.2).",
   "How reminders are grouped and sent each day (AS3.3).",
   "Changing or stopping reminders after assigning (a later story).",
   "Assigning from Assign & Track › People or Bookmarks (TR3, G2.3).",
@@ -36,7 +36,7 @@ STORY({
  ],
  "steps": [
   {
-   "title": "Repeating reminder",
+   "title": "Scheduled reminder",
    "route": "content",
    "state": {
     "afPreset": "due-set+weekly"
@@ -51,7 +51,7 @@ STORY({
     "afPreset": "rev+weekly"
    },
    "target": ".rvsum",
-   "body": "Review & Confirm’s summary adds Reminders, for example “Weekly until complete”."
+   "body": "Review & Confirm’s summary adds Scheduled reminder, for example “Weekly”."
   },
   {
    "title": "Assigned",
@@ -68,13 +68,13 @@ STORY({
    "id": "default",
    "kind": "happy",
    "decision": "designed",
-   "name": "Default: no repeating reminder",
+   "name": "Default: no scheduled reminder",
    "route": "content",
    "state": {
     "afPreset": "rev"
    },
    "target": ".rvsum",
-   "note": "Nothing picked: Reminders “None”."
+   "note": "Nothing picked: Scheduled reminder “None”."
   },
   {
    "id": "weekly",
@@ -122,7 +122,7 @@ STORY({
     "afPreset": "rev+monthly"
    },
    "target": ".rvsum",
-   "note": "Rule: if the due date comes before the next first day of the week or month, no repeating reminder is sent."
+   "note": "Rule: if the due date comes before the next first day of the week or month, no scheduled reminder is sent."
   },
   {
    "id": "completed",
@@ -146,7 +146,7 @@ STORY({
     "afPreset": "rev+weekly"
    },
    "target": ".rvsum",
-   "note": "Rule: no repeating reminders after the due date, completed or not."
+   "note": "Rule: no scheduled reminders after the due date, completed or not."
   },
   {
    "id": "removed",
@@ -174,7 +174,7 @@ STORY({
   }
  ],
  "rules": [
-  "Repeating reminder: None (default), Weekly or Monthly.",
+  "Scheduled reminder: None (default), Weekly or Monthly.",
   "Weekly = first day of every week; Monthly = first day of every month; first reminder is the first such day after assignment.",
   "Sent only to enabled learners who still hold the assignment and haven’t completed it; never after the due date.",
   "Delivered through the daily reminder message (AS3.3), push and email.",
@@ -186,7 +186,7 @@ STORY({
   {
    "given": "I am on Due Date & Reminders",
    "when": "I change nothing",
-   "then": "Repeating reminder is None"
+   "then": "Scheduled reminder is None"
   },
   {
    "given": "I pick Weekly",
@@ -211,7 +211,7 @@ STORY({
   {
    "given": "I reach Review & Confirm",
    "when": "it loads",
-   "then": "the summary shows my Reminders choice"
+   "then": "the summary shows my Scheduled reminder choice"
   }
  ],
  "questions": [
@@ -240,7 +240,7 @@ STORY({
   {
    "date": "14 Dec 2026",
    "source": "PM (Vidyadhar)",
-   "note": "Notifications, repeating reminders and due-soon reminders are separate stories; reminders are sent once a day, clubbed together (AS3.3)."
+   "note": "Assignment notification, scheduled reminders and due date reminders are separate stories; reminders are sent once a day, clubbed together (AS3.3)."
   }
  ],
  "history": [

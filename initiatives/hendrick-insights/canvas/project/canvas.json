@@ -77,7 +77,7 @@
       "h": 900,
       "is_interactive": true,
       "page": "stories",
-      "title": "AS3 · Choose whether learners are notified when content is assigned",
+      "title": "AS3 · Choose whether learners get an assignment notification",
       "w": 1440,
       "x": 9120,
       "y": 0
@@ -87,7 +87,7 @@
       "h": 900,
       "is_interactive": true,
       "page": "stories",
-      "title": "AS3.1 · Send repeating reminders on the first day of every week or month",
+      "title": "AS3.1 · Send scheduled reminders on the first day of every week or month",
       "w": 1440,
       "x": 10640,
       "y": 0

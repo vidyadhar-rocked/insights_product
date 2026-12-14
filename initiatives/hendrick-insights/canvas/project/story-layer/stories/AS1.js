@@ -21,7 +21,7 @@ STORY({
   description:[
     'The assign drawer has four steps: 01 Assign To, 02 Select Dept/Role/User, 03 Due Date & Reminders, 04 Review & Confirm. Steps 1 and 2 work as in production, with the additions below.',
     'Step 1 adds a Select Group filter after Select Field Rep, on dashboards with a group mapping (B1).',
-    'Step 3: a due date is required. The date picker allows today or later, and Review stays disabled until a date is picked. The Notifications and Reminders sections on this step belong to AS3.',
+    'Step 3: a due date is required. The date picker allows today or later, and Review stays disabled until a date is picked. The Assignment notification and Reminders sections on this step belong to AS3 to AS3.3.',
     'Step 4, Review & Confirm, shows: a summary (Due date and Learners); the content being assigned; and a Dealerships table with Dealership (name and ID), Departments, Roles, Learners and actions. View Learners expands the matching people (name, department, role), each with Remove. Remove on a dealership takes it out, with an Undo toast.',
     'Learners is the number of enabled users who match the selection today, per dealership and in total. It updates as dealerships or learners are removed.',
     'Assign is enabled only when there is at least one content item, one learner and a due date. With nothing left, Review says so and asks the user to go back.',
@@ -31,7 +31,7 @@ STORY({
   ],
   outOfScope:[
     'Mark as Required: unchanged from production (a checkbox per dealership for departments and roles, one switch for all selected users, a toggle per partner job code).',
-    'The Notifications and Reminders choices on step 3, and their lines in the summary (AS3).',
+    'The Assignment notification and Reminders choices on step 3, and their lines in the summary (AS3 to AS3.3).',
     'The auto-assign note for people who join later (AS4).',
     'Assigning from Assign & Track › People or from Bookmarks (TR3, G2.3).',
     'Relative due dates and recurring assignments (on hold).'
@@ -45,7 +45,7 @@ STORY({
     {title:'Departments and roles', route:'content', state:{afPreset:'who'}, target:'.drw table',
      body:'Step 2 works as in production, including Apply to All under a dealership’s Departments or Roles.'},
     {title:'A due date is required', route:'content', state:{afPreset:'due'}, target:'.duein',
-     body:'Step 3 is now Due Date & Reminders. A due date (today or later) is required: Review stays disabled until one is picked. Production lets you assign without one. The Notifications and Reminders sections below come with AS3.'},
+     body:'Step 3 is now Due Date & Reminders. A due date (today or later) is required: Review stays disabled until one is picked. Production lets you assign without one. The Assignment notification and Reminders sections below come with AS3.'},
     {title:'Review & Confirm', route:'content', state:{afPreset:'rev-open'}, target:'.drw .db',
      body:'Step 4 shows the due date and the number of learners, the content, and one row per dealership with its departments, roles and learners. View Learners lists the people, each with Remove; Remove on a row takes out the dealership, with Undo.'},
     {title:'Assigned', route:'content', state:{afPreset:'done'}, target:'.drw',

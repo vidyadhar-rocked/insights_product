@@ -1,6 +1,6 @@
 STORY({
  "id": "AS3",
- "title": "Choose whether learners are notified when content is assigned",
+ "title": "Choose whether learners get an assignment notification",
  "status": "design",
  "size": "S",
  "covers": [
@@ -21,13 +21,13 @@ STORY({
   "Found while specifying: production already sends a push and an email on assignment and has no way to turn it off"
  ],
  "description": [
-  "Step 3, Due Date & Reminders, gets a Notifications section under the due date (from AS1) with one switch: “Notify learners when assigned”.",
+  "Step 3, Due Date & Reminders, gets an Assignment notification section under the due date (from AS1) with one switch: “Notify learners when assigned”.",
   "On (the default) keeps production’s behaviour: each learner gets a push notification and an email when content is assigned. Off assigns quietly: no push and no email.",
   "The switch only controls the message at assignment. It doesn’t affect reminders (AS3.1, AS3.2), manual Nudge or inactivity nudges.",
-  "Review & Confirm adds Notifications (On or Off) to its summary. Assigned Successfully adds a Notifications line: “Learners were notified” or “Assigned quietly (no notification)”."
+  "Review & Confirm adds Assignment notification (On or Off) to its summary. Assigned Successfully adds an Assignment notification line: “Learners were notified” or “Assigned quietly (no notification)”."
  ],
  "outOfScope": [
-  "Repeating reminders (AS3.1), the due-soon reminder (AS3.2) and how reminders are sent (AS3.3).",
+  "Scheduled reminders (AS3.1), the due date reminder (AS3.2) and how reminders are sent (AS3.3).",
   "Assigning from Assign & Track › People or Bookmarks (TR3, G2.3).",
   "Upload Excel to Assign: unchanged from production.",
   "Changing the notification after assigning."
@@ -40,7 +40,7 @@ STORY({
     "afPreset": "due-set"
    },
    "target": ".dsr",
-   "body": "Step 3 has a Notifications section. “Notify learners when assigned” is on by default, which is what production does today: a push and an email."
+   "body": "Step 3 has an Assignment notification section. “Notify learners when assigned” is on by default, which is what production does today: a push and an email."
   },
   {
    "title": "Review shows the choice",
@@ -49,7 +49,7 @@ STORY({
     "afPreset": "rev+quiet"
    },
    "target": ".rvsum",
-   "body": "Review & Confirm’s summary shows Notifications On or Off, between Due date and Learners."
+   "body": "Review & Confirm’s summary shows Assignment notification On or Off, between Due date and Learners."
   },
   {
    "title": "Assigned quietly",
@@ -72,7 +72,7 @@ STORY({
     "afPreset": "rev"
    },
    "target": ".rvsum",
-   "note": "Nothing changed on step 3: learners get production’s push and email. Review shows Notifications “On”."
+   "note": "Nothing changed on step 3: learners get production’s push and email. Review shows Assignment notification “On”."
   },
   {
    "id": "quiet",
@@ -84,7 +84,7 @@ STORY({
     "afPreset": "rev+quiet"
    },
    "target": ".rvsum",
-   "note": "Notifications “Off”: no push or email at assignment."
+   "note": "Assignment notification “Off”: no push or email at assignment."
   },
   {
    "id": "quiet-done",
@@ -173,7 +173,7 @@ STORY({
   {
    "given": "I reach Review & Confirm",
    "when": "it loads",
-   "then": "the summary shows Notifications On or Off"
+   "then": "the summary shows Assignment notification On or Off"
   }
  ],
  "questions": [
@@ -195,7 +195,7 @@ STORY({
   {
    "date": "14 Dec 2026",
    "source": "PM (Vidyadhar)",
-   "note": "Notifications, repeating reminders and due-soon reminders are separate stories; reminders are sent once a day, clubbed together (AS3.3)."
+   "note": "Assignment notification, scheduled reminders and due date reminders are separate stories; reminders are sent once a day, clubbed together (AS3.3)."
   }
  ],
  "history": [

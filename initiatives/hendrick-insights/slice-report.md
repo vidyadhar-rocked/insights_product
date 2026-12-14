@@ -18,8 +18,8 @@ The comparison covers what a user sees. Code and UI-string differences were only
 | 5 | G1 | Last Active column on a dealership's All Users | G1 (Last Active column) | — | S |
 | 6 | AS1 | Assign drawer: four steps with Review & Confirm | C1–C6 (assign drawer) | E1 | M |
 | 7 | ~~AS2~~ | ~~Mark an assignment as required~~ — **dropped 14 Dec (PM): production already has Mark as Required** | C1–C6 (assign drawer) | AS1 | S |
-| 8 | AS3 | Choose whether learners are notified when content is assigned | C3 (notify) | AS1 | S |
-| 8a | AS3.1 | Send repeating reminders on the first day of every week or month | C3 (reminders) | AS1, AS3.3 | S |
+| 8 | AS3 | Choose whether learners get an assignment notification | C3 (notify) | AS1 | S |
+| 8a | AS3.1 | Send scheduled reminders on the first day of every week or month | C3 (reminders) | AS1, AS3.3 | S |
 | 8b | AS3.2 | Remind learners every day in the last 3 days before the due date | C3 (reminders) | AS1, AS3.3 | S |
 | 8c | AS3.3 | Send all of a learner's due reminders once a day as one message | C3 (reminder delivery, backend) | AS3.1, AS3.2 | M |
 | 9 | AS4 | Auto-assign to learners who join later | C5 (auto-assign new learners) | AS1 | M |
@@ -105,7 +105,7 @@ Size is a first guess for grooming: S ≈ under 3 days, M ≈ a sprint, L ≈ mo
 25. Review & Confirm: summary (due date, reminders, notifications, learners), content list, dealerships table with departments, roles, learners and Remove (AS1)
 26. Mark as Required: per partner job code, or Required for chosen users — *already in production (per dealership for departments and roles, all selected users, per job code); AS2 dropped 14 Dec, canvas brought to parity*
 27. Notify learners when assigned (push and email), on by default; off assigns quietly (AS3)
-28. Reminders: repeating (None, Weekly on the first day of the week, Monthly on the first day of the month) until complete or the due date passes (AS3.1); due-soon reminder every day from 3 days before the due date until the due date (AS3.2); all reminders sent once a day as one email and one push (AS3.3)
+28. Reminders: scheduled (None, Weekly on the first day of the week, Monthly on the first day of the month) until complete or the due date passes (AS3.1); due date reminder every day from 3 days before the due date until the due date (AS3.2); all reminders sent once a day as one email and one push (AS3.3)
 29. Preview Selection link with a running count at the bottom of every step (AS1)
 45. Review & Confirm says auto-assign is on for people who join later and match the selection, until the due date; not for specific users (AS4; added 13 Dec)
 46. Due date is required (production: optional) (AS1)

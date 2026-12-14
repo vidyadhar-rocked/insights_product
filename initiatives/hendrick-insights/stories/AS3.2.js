@@ -4,7 +4,7 @@ STORY({
  "status": "design",
  "size": "S",
  "covers": [
-  "C3 (due-soon reminder)"
+  "C3 (due date reminder)"
  ],
  "summary": "As a Hendrick manager assigning training, I want learners reminded every day as the due date closes in, so that they finish before it passes.",
  "depends": [
@@ -17,18 +17,18 @@ STORY({
   "Assigned Successfully"
  ],
  "changes": [
-  "28. Due-soon reminder: every day from 3 days before the due date until the due date (PM, 14 Dec 2026; not once)"
+  "28. Due date reminder: every day from 3 days before the due date until the due date (PM, 14 Dec 2026; not once)"
  ],
  "description": [
-  "Step 3, Due Date & Reminders, gets a “Due-soon reminder” switch under Reminders, off by default. It is available for every due date.",
+  "Step 3, Due Date & Reminders, gets a “Due date reminder” switch under Reminders, off by default. It is available for every due date.",
   "On sends a reminder once a day, starting 3 days before the due date and continuing until the due date, including the due date itself.",
   "If less than 3 days remain when content is assigned, the daily reminders start the day after assignment.",
   "Each reminder goes to every learner who still holds the assignment, is enabled and hasn’t completed it. Reminders stop when the learner completes the content.",
   "Reminders are push and email, delivered once a day with all other reminders due that day (AS3.3).",
-  "Review & Confirm and Assigned Successfully add it to the Reminders line (for example “Weekly until complete · Daily in the last 3 days”)."
+  "Review & Confirm and Assigned Successfully add Due date reminder to their summary. Review shows “Daily in the last 3 days” or “Off”. When a scheduled reminder is also on, both are shown, each on its own: “Scheduled reminder: Weekly” and “Due date reminder: Daily in the last 3 days”."
  ],
  "outOfScope": [
-  "The repeating reminder (AS3.1).",
+  "The scheduled reminder (AS3.1).",
   "How reminders are grouped and sent each day (AS3.3).",
   "Changing or stopping reminders after assigning (a later story).",
   "Assigning from Assign & Track › People or Bookmarks (TR3, G2.3).",
@@ -36,7 +36,7 @@ STORY({
  ],
  "steps": [
   {
-   "title": "Due-soon reminder",
+   "title": "Due date reminder",
    "route": "content",
    "state": {
     "afPreset": "due-set+soon"
@@ -60,7 +60,7 @@ STORY({
     "afPreset": "rev+soon"
    },
    "target": ".rvsum",
-   "body": "Review & Confirm’s Reminders line shows “Daily in the last 3 days”."
+   "body": "Review & Confirm’s summary shows Due date reminder “Daily in the last 3 days”. If a scheduled reminder is on too, it shows both, each in its own place."
   }
  ],
  "scenarios": [
@@ -74,7 +74,7 @@ STORY({
     "afPreset": "rev"
    },
    "target": ".rvsum",
-   "note": "Nothing picked: no due-soon reminders."
+   "note": "Nothing picked: no due date reminders."
   },
   {
    "id": "on",
@@ -92,13 +92,13 @@ STORY({
    "id": "both",
    "kind": "alternative",
    "decision": "designed",
-   "name": "With a repeating reminder",
+   "name": "With a scheduled reminder",
    "route": "content",
    "state": {
     "afPreset": "rev+weekly+soon"
    },
    "target": ".rvsum",
-   "note": "Review shows “Weekly until complete · Daily in the last 3 days”."
+   "note": "Review shows Scheduled reminder “Weekly” and Due date reminder “Daily in the last 3 days”, both."
   },
   {
    "id": "no-date",
@@ -174,7 +174,7 @@ STORY({
   }
  ],
  "rules": [
-  "Due-soon reminder: off by default, available for every due date.",
+  "Due date reminder: off by default, available for every due date.",
   "Once a day, from 3 days before the due date until the due date (the due date included).",
   "If less than 3 days remain at assignment, reminders start the day after.",
   "Sent only to enabled learners who still hold the assignment and haven’t completed it.",
@@ -186,7 +186,7 @@ STORY({
   {
    "given": "I am on Due Date & Reminders",
    "when": "I change nothing",
-   "then": "the due-soon reminder is off"
+   "then": "the due date reminder is off"
   },
   {
    "given": "I turn it on",
@@ -211,7 +211,7 @@ STORY({
   {
    "given": "I reach Review & Confirm",
    "when": "it loads",
-   "then": "the Reminders line shows my choice"
+   "then": "the summary shows my Due date reminder choice, and my scheduled reminder too if it is on"
   }
  ],
  "questions": [
@@ -223,7 +223,7 @@ STORY({
    "proposal": "Yes: from 3 days before through the due date, so up to 4 reminders."
   },
   {
-   "q": "The due-soon reminder repeats daily and is available for every due date.",
+   "q": "The due date reminder repeats daily and is available for every due date.",
    "owner": "Vidyadhar",
    "blocks": true,
    "resolved": true,
@@ -240,7 +240,7 @@ STORY({
   {
    "date": "14 Dec 2026",
    "source": "PM (Vidyadhar)",
-   "note": "Notifications, repeating reminders and due-soon reminders are separate stories; reminders are sent once a day, clubbed together (AS3.3)."
+   "note": "Assignment notification, scheduled reminders and due date reminders are separate stories; reminders are sent once a day, clubbed together (AS3.3)."
   }
  ],
  "history": [
