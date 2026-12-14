@@ -16,7 +16,7 @@ STORY({
 
   description:[
     'Assign & Track gets a second tab, People, next to Content (TR1). It lists every enabled user at the dealerships the manager can access, one row per person, including people with nothing assigned.',
-    'Columns: Name (with email below), Dealership, Role (with department below), Assigned, Completed, In Progress, Not Started, Overdue. Clicking a name opens production’s User Completion Stats drawer on its Assigned Training chip.',
+    'Columns: Name (with email below), Dealership, Role (with department below), Assigned, Completed, In Progress, Not Started, Overdue. Opening a person from their name is TR2.1.',
     'Counts are per content item, all time: Assigned is the number of distinct items currently assigned to the person; Completed, In Progress and Not Started split that number; Overdue is the items not completed whose due date has passed. When an item was assigned more than once, the latest assignment (and its due date) counts. Unassigned items don’t count.',
     'A person with nothing assigned shows “—” in Assigned, Completed, In Progress and Not Started, and 0 in Overdue. Overdue above 0 shows as a red badge.',
     'Every column except Dealership and Role sorts by clicking its header; clicking again reverses. The default sort is Overdue, highest first, then Not Started, highest first, then name.',
@@ -26,6 +26,7 @@ STORY({
     'The prototype also shows row checkboxes and a Continue to Assign bar: those are TR3 and not part of this story.'
   ],
   outOfScope:[
+    'Opening a person’s User Completion Stats from their name (TR2.1).',
     'Selecting people and assigning to them: checkboxes, Select all, Continue to Assign and the assign steps (TR3).',
     'What the User Completion Stats drawer shows (production, and TR4 for its changes).',
     'Last Active on People (out of this initiative).',
@@ -38,9 +39,7 @@ STORY({
     {title:'Counts per person', route:'people', state:{dr:null,pop:null,md:null,pf:{store:'',dept:'',role:'',q:''},ps:{k:'Od',d:-1}}, target:'table thead',
      body:'Assigned, Completed, In Progress, Not Started and Overdue count training items per person. The list starts with the most overdue people. Click a header to sort; click again to reverse.'},
     {title:'Search and filters', route:'people', state:{dr:null,pop:null,md:null,pf:{store:'Hendrick Toyota Concord',dept:'',role:'',q:''},ps:{k:'Od',d:-1}}, target:'.ctop',
-     body:'Search by name or email, and narrow by Dealership, Department and Role. Picking a role also picks its department. Clear all resets them. The line below shows how many people match.'},
-    {title:'Open a person', route:'people', state:{dr:null,pop:null,md:null,pf:{store:'',dept:'',role:'',q:''},ps:{k:'Od',d:-1}}, click:['table tbody tr:first-child td:nth-child(2) a'], target:'.drw',
-     body:'Clicking a name opens production’s User Completion Stats drawer on the Assigned Training chip.'}
+     body:'Search by name or email, and narrow by Dealership, Department and Role. Picking a role also picks its department. Clear all resets them. The line below shows how many people match.'}
   ],
 
   scenarios:[
@@ -83,8 +82,7 @@ STORY({
     {given:'I search or pick a dealership, department or role', when:'the list refreshes', then:'it shows only matching people, the count line updates and Clear all appears'},
     {given:'I pick a role', when:'the filters update', then:'its department is selected too'},
     {given:'nothing matches', when:'I look at the table', then:'it says no people match and suggests clearing filters or search'},
-    {given:'more than 30 people match', when:'I look at the footer', then:'the list is paged as production’s tables, and sorting covers all pages'},
-    {given:'I click a person’s name', when:'the drawer opens', then:'it is User Completion Stats on the Assigned Training chip'}
+    {given:'more than 30 people match', when:'I look at the footer', then:'the list is paged as production’s tables, and sorting covers all pages'}
   ],
 
   questions:[
@@ -99,6 +97,7 @@ STORY({
     {date:'14 Dec 2026', source:'PM (Vidyadhar)', note:'Decided: list everyone in the accessible dealerships; counts per item with the latest assignment winning; page as production instead of a 50-person cap; selection and Continue to Assign belong to TR3.'}
   ],
   history:[
+    {version:'split', date:'2026-12-14', change:'Opening a person from their name moved to a new story, TR2.1 (step, description and acceptance criterion).', why:'PM: clicking into User Completion Stats can be its own story'},
     {version:'1797168034-2ef3', date:'2026-12-13', change:'Candidate story from the slice', why:'Slice 2026-12-13, updated with the PM’s calls'},
     {version:'spec', date:'2026-12-14', change:'Specified: 4 steps, 9 scenarios, 7 rules, 10 acceptance criteria, 2 open questions for engineering. Canvas: People now pages 30 at a time with production’s footer, instead of “showing first 50”.', why:'PM answers on who is listed, counts, paging and selection'}
   ]

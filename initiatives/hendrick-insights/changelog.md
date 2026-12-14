@@ -2,6 +2,11 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v41 · 14 Dec 2026 · canvas 1797253842-f5fb
+- **What:** Opening a person from People split out of TR2 into a new story, TR2.1 (1 step, 3 scenarios, 3 acceptance criteria). TR2 now covers the list, counts, sort, search, filters and paging only.
+- **Why:** PM, 14 Dec: clicking into User Completion Stats can be its own story.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v40 · 14 Dec 2026 · canvas 1797252771-1f22
 - **What:** E2 marked ready; Jira RE-12894 created with the walkthrough link (v39, canvas 1797252462-3a16). TR2 (People tab) specified: 4 steps, 9 scenarios, 7 rules, 10 acceptance criteria, 2 open questions for engineering. Canvas: People pages 30 at a time with production's footer instead of "showing first 50".
 - **Why:** PM, 14 Dec: list everyone in the accessible dealerships; counts per item with the latest assignment winning; page as production; selection belongs to TR3.
