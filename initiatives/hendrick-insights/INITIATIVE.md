@@ -15,3 +15,20 @@
 
 - **AS3.3 daily reminder email and push templates:** design them with the marketing and design teams. The approved templates go into AS3.3's ticket before handoff. (Noted 14 Dec 2026.)
 - **AS3.3 wording (PM's, blocking):** email and push copy, with the team. Decided 14 Dec: sent 8:30 am dealership time; push gives the count only; email lists every item.
+
+## Decisions
+
+Rules that span stories. Read before specifying any story; add new ones as soon as the PM settles them.
+
+| Rule | Date | Stories |
+|---|---|---|
+| Learning Paths shows as "coming soon" (greyed out, tooltip, no count) everywhere until LP1 ships | 14 Dec 2026 | TR1, TR3, TR4, F1, G2.3, LP1 |
+| Select All ticks only the rows visible on the current page (production behaviour) | 14 Dec 2026 | TR1, TR3, G2.2 |
+| Challenge keeps its name; AI Exercises is called AI Role Plays | 13–14 Dec 2026 | TX1, TR4, F1 |
+| Bookmarks and tags are shared on the dashboard; anyone can remove one, after a confirmation | 14 Dec 2026 | G2.2, G2.3, F1, F3 |
+| Assigned counts are per item; the latest assignment counts; Overdue = not completed and past the due date | 14 Dec 2026 | TR2, TR4 |
+| People who join later get role and department assignments (as production does); not Specific Users or assignments made from People | 14 Dec 2026 | AS1, AS3, TR3 |
+| A due date is required for every assignment | 13 Dec 2026 | AS1, TR3, G2.3 |
+| Production's tables, filters, drawers and columns are kept unless a story changes them (e.g. Schedule Report drawer, Last Activity) | 14 Dec 2026 | all |
+| F3 (item stats) is on hold for Q2; Top content rows aren't clickable until then | 14 Dec 2026 | F1, F3 |
+
