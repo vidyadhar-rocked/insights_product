@@ -840,7 +840,7 @@ p.note.ipad,.ipad>p{margin-top:16px}
 .main:has(.abar)>*,.main:has(.abar)>sc-for>*{flex-shrink:0}
 .main .abar{margin-top:auto}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.wsel>.bx-in{padding:0!important;grid-template-columns:220px minmax(0,1fr)!important} .cband>.bx-in{display:grid;grid-template-columns:248px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:20px;align-items:start;align-content:start;padding:20px 28px}
+.wpanel{float:left;width:220px;margin:0 16px 12px 0} .wright{margin-left:236px} .wright+.wright{margin-top:12px} .wclr{clear:both;height:0;padding:0!important;margin:0!important} .cband>.bx-in{display:grid;grid-template-columns:248px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:20px;align-items:start;align-content:start;padding:20px 28px}
 .cband .cfl{grid-column:1;grid-row:1/span 2;position:sticky;top:var(--cft,16px)}
 .cband .cfr{grid-column:2}
 .cfp{display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid #EAECF0;border-radius:10px;padding:12px}
@@ -1906,9 +1906,10 @@ function assignDrawer() {
     const panel = [TX('Content Type', 'cfh')].concat(Object.keys(CONTENT).map(t => t === 'Learning Paths' ? B(t, () => { }, 'cfi soon', { ...TI(t), aria: 'Learning Paths, coming soon' }) : opt(t, a.ct === t, () => { a.ct = t; if (!PARTNERS(t).includes(a.partner)) a.partner = PARTNERS(t)[0]; }, { ...TI(t), tip2: CTDESC[t], tag: String(CONTENT[t].length), tagc: 'cfc' })),
       a.ct === 'Journeys' ? [TX('Partners', 'cfh cfsep')].concat(PARTNERS('Certifications').map(pn => B(pn, () => { }, 'cfi dis', { aria: pn + ', not available for Journeys' })), [TX('Categories', 'cfh cfsep')], CATS.map(ca => B(ca, () => { }, 'cfi dis', { aria: ca + ', not available for Journeys' })))
         : [TX('Partners', 'cfh cfsep')].concat(PARTNERS(a.ct).map(pn => opt(pn, a.partner === pn, () => { a.partner = pn; }, { tag: String(cnt(pn, a.cat)), tagc: 'cfc' })), [TX('Categories', 'cfh cfsep')], CATS.map(ca => opt(ca, a.cat === ca, () => { a.cat = ca; }, { tag: String(cnt(a.partner, ca)), tagc: 'cfc' }))));
-    body = [KN(`Pick what to assign to the ${a.users.size} selected ${a.users.size === 1 ? 'person' : 'people'}.`, '', 'mb8'), BX('cband wsel', [KI(panel, 'cfp', 'cfl'), KI([SR('Search ' + a.ct, a.wq, v => { a.wq = v; }, 'wb full')], 'row', 'cfr'),
-      list.length ? KI(list.map(c => CHK(c.n, a.items.some(x => x.n === c.n), () => { if (a.items.some(x => x.n === c.n)) a.items = a.items.filter(x => x.n !== c.n); else a.items.push({ n: c.n, t: sing }); }, { sub: `${sing} ID: ${c.id} • ${c.r} Rating` })), 'clist ulist', 'cfr') : KE('No content found.', 'Try another partner, category or search.', 'cfr')])];
-    if (a.items.length) body.push(KN(`${a.items.length} selected: ${a.items.map(x => x.n).join(', ')}`, '', 'mt12')); }
+    body = [KN(`Pick what to assign to the ${a.users.size} selected ${a.users.size === 1 ? 'person' : 'people'}.`, '', 'mb8'), KI(panel, 'cfp', 'wsel wpanel'), KI([SR('Search ' + a.ct, a.wq, v => { a.wq = v; }, 'wb full')], 'row', 'wsel wright'),
+      list.length ? KI(list.map(c => CHK(c.n, a.items.some(x => x.n === c.n), () => { if (a.items.some(x => x.n === c.n)) a.items = a.items.filter(x => x.n !== c.n); else a.items.push({ n: c.n, t: sing }); }, { sub: `${sing} ID: ${c.id} • ${c.r} Rating` })), 'clist ulist', 'wsel wright') : KE('No content found.', 'Try another partner, category or search.', 'wsel wright')];
+    if (a.items.length) body.push(KN(`${a.items.length} selected: ${a.items.map(x => x.n).join(', ')}`, 'wsel wright', 'mt12'));
+    body.push(KI([], '', 'wclr')); }
   if (kind === 'to') body = afStep1Kids(a);
   if (kind === 'who') body = afStep2Kids(a, (a.all ? PSTORES.map(n => DEALERS.find(d => d.name === n)).filter(Boolean) : afStores(a)).flatMap(d => { const st = staff(d); return [...st.active.map(q => [q, false]), ...st.zero.slice(0, 1).map(q => [q, true])].map(([q, dis]) => ({ k: q.name + '|' + d.name, name: q.name, role: q.role, store: d.name, dis, email: q.name.toLowerCase().replace(/[^a-z]+/g, '.') + '@hendrickauto.com' })); }));
   if (kind === 'due') body = [

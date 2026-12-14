@@ -2,6 +2,11 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v44 · 14 Dec 2026 · canvas 1797256305-58bc
+- **What:** Fix: the people assign flow's Select Content step was empty. The drawer can't draw a nested block, so the panel and list are now plain blocks laid side by side with CSS.
+- **Why:** PM saw it empty in the live prototype, 14 Dec.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v43 · 14 Dec 2026 · canvas 1797255817-fa74
 - **What:** TR4 no longer waits for LP1: Learning Paths shows as coming soon in the panel. TR2 marked ready; Jira RE-12909 created with the walkthrough link. TR3 (assign to selected people) specified: 5 steps, 9 scenarios, 7 rules, 9 acceptance criteria. Canvas: the people assign flow's Select Content uses TR1's filter panel (Learning Paths coming soon, Journeys filters disabled); a Mark as Required switch for all selected people on Due Date & Reminders, shown on Review and on the success screen; Remove with Undo on each person in Review, and Assign disabled with nobody left; walkthrough presets p-*. Story artboards re-synced with Main's styles (some were behind).
 - **Why:** PM, 14 Dec.
