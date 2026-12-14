@@ -1972,7 +1972,7 @@ function peopleVM() {
   const L = PPLM.filter(m => { const q = m.p; return (!f.store || q.store === f.store) && (!f.dept || q.dept === f.dept) && (!f.role || q.role === f.role) && (!f.q || (q.name + ' ' + q.email).toLowerCase().includes(f.q.toLowerCase())); });
   const sv = (m, k) => k === 'name' ? m.p.name : k === 'la' ? (m.la ?? 1e9) : m[k];
   L.sort((x, y) => { const a = sv(x, so.k), b = sv(y, so.k); return (a > b ? 1 : a < b ? -1 : 0) * so.d || (y.Ns - x.Ns) || x.p.name.localeCompare(y.p.name); });
-  const shown = L.slice(0, 50); S.pshown = shown.map(m => pKey(m.p));
+  const shown = L.slice(0, 30); S.pshown = shown.map(m => pKey(m.p));
   const sortFn = k => { S.ps = S.ps && S.ps.k === k ? { k, d: -S.ps.d } : { k, d: k === 'name' || k === 'la' ? 1 : -1 }; };
   const dd = (k, lab) => DD(lab + ':', f[k] || 'All', !!f[k], A(e => openPop(e, 'pf', { k })), { cls: 'ddb ' + (f[k] ? 'on' : '') + ' w176' });
   const head = (selMode ? [HD('')] : []).concat([SH('name', 'Name', so, sortFn), HD('Dealership'), HD('Role'), SH('A', 'Assigned', so, sortFn, 1), SH('Dn', 'Completed', so, sortFn, 1), SH('Ip', 'In Progress', so, sortFn, 1), SH('Ns', 'Not Started', so, sortFn, 1), SH('Od', 'Overdue', so, sortFn, 1)]);
@@ -1980,7 +1980,7 @@ function peopleVM() {
     return { cells: (selMode ? [C({ chk: 1, on: S.psel.has(k), chkGo: A(() => { S.psel.has(k) ? S.psel.delete(k) : S.psel.add(k); }) })] : []).concat([C({ a: q.name, ac: 'b6', go: A(() => { S.dealer = DEALERS.find(d => d.name === q.store); openLearner(q.name, 'Assigned Training'); }), sub: q.email, w: 'mw200' }), C({ t: q.store, w: 'mw170' }), C({ t: q.role, sub: q.dept, w: 'mw170' }), C({ t: m.A ? String(m.A) : '—', c: 'n', tc: 'b7' }), C(m.A ? { t: String(m.Dn), c: 'n', tc: 'grn b6' } : dash), C(m.A ? { t: String(m.Ip), c: 'n', tc: 'amb b6' } : dash), C(m.A ? { t: String(m.Ns), c: 'n', tc: 'red b6' } : dash), C(m.Od ? { b: String(m.Od), bc: 'badge b-bad', c: 'n' } : { t: '0', tc: 'note', c: 'n' })]) }; });
   const out = [HDR('Assign & Track'), trTabs('people'), BX('band', [
     KI([SR('Search people', f.q, v => { f.q = v; }, 'w240'), dd('store', 'Dealership'), dd('dept', 'Department'), dd('role', 'Role')].concat(f.store || f.dept || f.role || f.q ? [LK('Clear all', () => { S.pf = { store: '', dept: '', role: '', q: '' }; }, 'b6')] : [], [SPC]), 'row', 'card ctop'),
-    KN(`${L.length} ${L.length === 1 ? 'person' : 'people'}${L.length > shown.length ? ` · showing first ${shown.length}` : ''}`, 'card cmid', ''),
+    KN(`${L.length} ${L.length === 1 ? 'person' : 'people'}`, 'card cmid', ''),
     KT({ head, rows: rows.length ? rows : [{ cells: [C({ t: 'No people match — try clearing filters or search', c: 'empty', span: head.length })] }], foot: foot(shown.length, L.length) }, 'card cbot'),
     KN(`Prototype lists people from ${PSTORES.length} sample dealerships. Click a name to see everything assigned to them.`, '', 'mt8')])];
   if (selMode) out.push(BX('abar', [KI([{ txt: `${S.psel.size} ${S.psel.size === 1 ? 'person' : 'people'} selected`, cls: 'b7 ink' }, LK(`Select all ${shown.length} shown`, () => S.pshown.forEach(k => S.psel.add(k))), ...(S.psel.size ? [LK('Deselect All', () => S.psel.clear())] : []), SPC, B('Continue to Assign', () => afNew([], [...S.psel], 'people'), 'btn pri', { dis: !S.psel.size })], 'row')]));

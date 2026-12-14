@@ -92,7 +92,7 @@ Size is a first guess for grooming: S ≈ under 3 days, M ≈ a sprint, L ≈ mo
 
 **Assign & Track › People**
 
-20. New tab: one row per person with Dealership, Role, Assigned, Completed, In Progress, Not Started, Overdue; sortable; "336 people · showing first 50" (TR2)
+20. New tab: one row per person with Dealership, Role, Assigned, Completed, In Progress, Not Started, Overdue; sortable; paged as production (TR2; 50 cap dropped 14 Dec, PM)
 21. Search plus Dealership, Department and Role filters (TR2)
 22. Select people (or all shown) → Continue to Assign (TR3)
 

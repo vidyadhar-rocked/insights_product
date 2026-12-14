@@ -1,8 +1,8 @@
 STORY({
   id:'E2',
   title:'Journeys: Partners and Categories disabled',
-  status:'design',
-  jira:'',
+  status:'ready',
+  jira:'RE-12894',
   size:'S',
   covers:['E2 (Journeys filter bug)'],
   summary:'As a Hendrick manager browsing journeys on Assign & Track, I want the Partners and Categories filters shown as unavailable, so that I don’t expect them to narrow a list they don’t apply to.',
@@ -61,6 +61,7 @@ STORY({
   ],
   history:[
     {version:'1797168034-2ef3', date:'2026-12-13', change:'Candidate story from the slice', why:'Slice 2026-12-13, updated with the PM’s calls'},
-    {version:'spec', date:'2026-12-14', change:'Specified: 2 steps, 3 scenarios, 3 rules, 3 acceptance criteria. Canvas: Partners and Categories now shown disabled for Journeys; the note is removed.', why:'PM: E2 is only about disabling the other filters'}
+    {version:'spec', date:'2026-12-14', change:'Specified: 2 steps, 3 scenarios, 3 rules, 3 acceptance criteria. Canvas: Partners and Categories now shown disabled for Journeys; the note is removed.', why:'PM: E2 is only about disabling the other filters'},
+    {version:'ready', date:'2026-12-14', change:'Marked ready for dev by the PM. Jira ticket RE-12894 created in Groomed Items, linked both ways.', why:'No blocking questions left'}
   ]
 });

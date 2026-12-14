@@ -131,6 +131,16 @@
       "w": 1440,
       "x": 16720,
       "y": 0
+    },
+    "Story-TR2.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "page": "stories",
+      "title": "TR2 · Assign & Track › People: one row per person",
+      "w": 1440,
+      "x": 18240,
+      "y": 0
     }
   },
   "createdOnFiles": {
@@ -155,7 +165,8 @@
     "Story-AS3-2.dc.html",
     "Story-AS3-3.dc.html",
     "Story-TR1.dc.html",
-    "Story-E2.dc.html"
+    "Story-E2.dc.html",
+    "Story-TR2.dc.html"
   ],
   "pages": [
     {

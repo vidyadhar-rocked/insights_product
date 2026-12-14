@@ -2,6 +2,11 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v40 · 14 Dec 2026 · canvas 1797252771-1f22
+- **What:** E2 marked ready; Jira RE-12894 created with the walkthrough link (v39, canvas 1797252462-3a16). TR2 (People tab) specified: 4 steps, 9 scenarios, 7 rules, 10 acceptance criteria, 2 open questions for engineering. Canvas: People pages 30 at a time with production's footer instead of "showing first 50".
+- **Why:** PM, 14 Dec: list everyone in the accessible dealerships; counts per item with the latest assignment winning; page as production; selection belongs to TR3.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v38 · 14 Dec 2026 · canvas 1797252325-0486
 - **What:** TR1.1 (Assigned by) dropped, and the Assigned by filter removed from Assign & Track › Content. With Journeys selected, Partners and Categories are now shown disabled instead of the note (E2). E2 specified: 2 steps, 3 scenarios, 3 rules, 3 acceptance criteria. TR1's out-of-scope references updated and RE-12893 updated with a comment; TR1's scope is unchanged, so it stays ready.
 - **Why:** PM, 14 Dec: Assigned by complicates the screen without much value; production has no partner or category filters for journeys, so E2 only disables them.
