@@ -9,7 +9,8 @@ STORY({
  "summary": "As a learner with training assigned, I want one daily message listing everything due, so that I’m not buzzed by a separate email or push for every item.",
  "depends": [
   "AS3.1",
-  "AS3.2"
+  "AS3.2",
+  "Email and push template design (marketing and design team, arranged by the PM)"
  ],
  "screens": [
   "Backend delivery (no new screen)",
@@ -244,21 +245,21 @@ STORY({
   {
    "q": "What time of day is the daily message sent, and in whose time zone (the learner’s dealership)?",
    "owner": "Vidyadhar",
-   "blocks": false,
+   "blocks": true,
    "resolved": false,
    "proposal": "Mid-morning (for example 9:00) in the learner’s dealership time zone."
   },
   {
    "q": "Is there a limit on how many items the message lists before it says “and N more”?",
-   "owner": "Engineering",
-   "blocks": false,
+   "owner": "Vidyadhar",
+   "blocks": true,
    "resolved": false,
    "proposal": "List up to 10, then “and N more” linking to the app."
   },
   {
    "q": "What do the daily email and push look like and say?",
-   "owner": "Engineering",
-   "blocks": false,
+   "owner": "Vidyadhar",
+   "blocks": true,
    "resolved": false,
    "proposal": "Reuse the existing assignment email and push styling; a title, then one line per item (name, type, due date)."
   },
@@ -269,6 +270,13 @@ STORY({
    "resolved": true,
    "answer": "Reminders only. Manual completion nudges, inactivity nudges and assignment notifications stay separate (PM, 14 Dec 2026).",
    "proposal": "Confirm with the PM."
+  },
+  {
+   "q": "The daily reminder email and push need their own template design, made with the marketing and design teams.",
+   "owner": "Vidyadhar",
+   "blocks": true,
+   "resolved": false,
+   "proposal": "PM to brief marketing and design; the ticket links the approved templates before handoff."
   }
  ],
  "why": [
@@ -301,6 +309,12 @@ STORY({
    "date": "2026-12-14",
    "change": "Walkthrough highlights narrowed to the exact item; success summary shows Scheduled reminder and Due date reminder as separate rows (PM).",
    "why": "PM review of the walkthroughs"
+  },
+  {
+   "version": "pm-notes",
+   "date": "2026-12-14",
+   "change": "Open questions (send time and time zone, item limit, wording) are the PM's to settle and block readiness. Added: email and push template design with marketing and design, a dependency.",
+   "why": "PM"
   }
  ]
 });

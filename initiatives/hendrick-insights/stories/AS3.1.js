@@ -1,7 +1,7 @@
 STORY({
  "id": "AS3.1",
- "title": "Send scheduled reminders on the first day of every week or month",
- "status": "design",
+ "title": "Send scheduled reminders every Monday or on the 1st of every month",
+ "status": "ready",
  "size": "S",
  "covers": [
   "C3 (scheduled reminders)"
@@ -22,7 +22,7 @@ STORY({
  ],
  "description": [
   "Step 3, Due Date & Reminders, gets a Reminders section with a “Scheduled reminder” choice: None (the default), Weekly or Monthly.",
-  "Weekly sends a reminder on the first day of every week. Monthly sends one on the first day of every month. The first reminder is the first such day after the assignment date.",
+  "Weekly sends a reminder every Monday (the week starts on Monday). Monthly sends one on the first day of every month. The first reminder is the first such day after the assignment date.",
   "Each reminder goes to every learner who still holds the assignment, is enabled and hasn’t completed it. Reminders stop when the learner completes the content or the due date passes.",
   "Reminders are push and email, delivered once a day with all other reminders due that day (AS3.3).",
   "Review & Confirm and Assigned Successfully each show Scheduled reminder as its own item in the summary: Weekly, Monthly or None."
@@ -96,7 +96,7 @@ STORY({
    "target": [
     ".rv-sch"
    ],
-   "note": "Reminders on the first day of every week, until complete or the due date passes."
+   "note": "Reminders every Monday, until complete or the due date passes."
   },
   {
    "id": "monthly",
@@ -199,7 +199,7 @@ STORY({
  ],
  "rules": [
   "Scheduled reminder: None (default), Weekly or Monthly.",
-  "Weekly = first day of every week; Monthly = first day of every month; first reminder is the first such day after assignment.",
+  "Weekly = every Monday (the week starts on Monday); Monthly = first day of every month; first reminder is the first such day after assignment.",
   "Sent only to enabled learners who still hold the assignment and haven’t completed it; never after the due date.",
   "Delivered through the daily reminder message (AS3.3), push and email.",
   "Independent of the notification switch (AS3), manual Nudge and inactivity nudges.",
@@ -215,7 +215,7 @@ STORY({
   {
    "given": "I pick Weekly",
    "when": "the content is assigned",
-   "then": "learners who haven’t completed get a reminder on the first day of every week until they complete or the due date passes"
+   "then": "learners who haven’t completed get a reminder every Monday until they complete or the due date passes"
   },
   {
    "given": "I pick Monthly",
@@ -229,7 +229,7 @@ STORY({
   },
   {
    "given": "the due date has passed",
-   "when": "a first day of the week or month comes",
+   "when": "the next Monday or 1st of the month comes",
    "then": "no reminder is sent"
   },
   {
@@ -243,8 +243,9 @@ STORY({
    "q": "Which day does the week start on: Monday or Sunday?",
    "owner": "Vidyadhar",
    "blocks": false,
-   "resolved": false,
-   "proposal": "Monday."
+   "resolved": true,
+   "proposal": "Monday.",
+   "answer": "Monday, as proposed (PM, 14 Dec 2026)."
   },
   {
    "q": "Reminders are not counted from the assignment date but sent on the first day of each week or month.",
@@ -285,6 +286,13 @@ STORY({
    "date": "2026-12-14",
    "change": "Walkthrough highlights narrowed to the exact item; success summary shows Scheduled reminder and Due date reminder as separate rows (PM).",
    "why": "PM review of the walkthroughs"
+  },
+  {
+   "version": "ready",
+   "date": "2026-12-14",
+   "change": "Week starts on Monday (proposal accepted). Marked ready. Ticket RE-12891 in Groomed Items.",
+   "why": "PM accepted the proposal"
   }
- ]
+ ],
+ "jira": "RE-12891"
 });

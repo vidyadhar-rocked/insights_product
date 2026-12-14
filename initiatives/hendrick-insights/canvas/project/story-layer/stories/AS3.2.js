@@ -1,7 +1,7 @@
 STORY({
  "id": "AS3.2",
  "title": "Remind learners every day in the last 3 days before the due date",
- "status": "design",
+ "status": "ready",
  "size": "S",
  "covers": [
   "C3 (due date reminder)"
@@ -21,7 +21,7 @@ STORY({
  ],
  "description": [
   "Step 3, Due Date & Reminders, gets a “Due date reminder” switch under Reminders, off by default. It is available for every due date.",
-  "On sends a reminder once a day, starting 3 days before the due date and continuing until the due date, including the due date itself.",
+  "On sends a reminder once a day, starting 3 days before the due date and continuing through the due date itself: up to 4 reminders.",
   "If less than 3 days remain when content is assigned, the daily reminders start the day after assignment.",
   "Each reminder goes to every learner who still holds the assignment, is enabled and hasn’t completed it. Reminders stop when the learner completes the content.",
   "Reminders are push and email, delivered once a day with all other reminders due that day (AS3.3).",
@@ -42,7 +42,7 @@ STORY({
     "afPreset": "due-set+soon"
    },
    "target": ".dsc-bot",
-   "body": "A switch, off by default: a reminder every day, starting 3 days before the due date, until the due date."
+   "body": "A switch, off by default: a reminder every day, starting 3 days before the due date, through the due date itself."
   },
   {
    "title": "No due date yet",
@@ -92,7 +92,7 @@ STORY({
    "target": [
     ".rv-due"
    ],
-   "note": "Daily from 3 days before the due date until the due date."
+   "note": "Daily from 3 days before the due date through the due date itself."
   },
   {
    "id": "both",
@@ -133,7 +133,7 @@ STORY({
    "target": [
     ".rv-due"
    ],
-   "note": "Rule: the switch stays available. Daily reminders start the day after assignment and run until the due date."
+   "note": "Rule: the switch stays available. Daily reminders start the day after assignment and run through the due date."
   },
   {
    "id": "same-day",
@@ -211,7 +211,7 @@ STORY({
   {
    "given": "I turn it on",
    "when": "3 days before the due date arrives",
-   "then": "learners who haven’t completed get a reminder, and again every day until the due date"
+   "then": "learners who haven’t completed get a reminder, and again every day through the due date itself"
   },
   {
    "given": "less than 3 days remain when I assign",
@@ -239,8 +239,9 @@ STORY({
    "q": "Does the daily reminder include the due date itself?",
    "owner": "Vidyadhar",
    "blocks": false,
-   "resolved": false,
-   "proposal": "Yes: from 3 days before through the due date, so up to 4 reminders."
+   "resolved": true,
+   "proposal": "Yes: from 3 days before through the due date, so up to 4 reminders.",
+   "answer": "Yes: from 3 days before through the due date, so up to 4 reminders (PM, 14 Dec 2026)."
   },
   {
    "q": "The due date reminder repeats daily and is available for every due date.",
@@ -281,6 +282,13 @@ STORY({
    "date": "2026-12-14",
    "change": "Walkthrough highlights narrowed to the exact item; success summary shows Scheduled reminder and Due date reminder as separate rows (PM).",
    "why": "PM review of the walkthroughs"
+  },
+  {
+   "version": "ready",
+   "date": "2026-12-14",
+   "change": "Due date itself gets a reminder, up to 4 in all (proposal accepted). Marked ready. Ticket RE-12892 in Groomed Items.",
+   "why": "PM accepted the proposal"
   }
- ]
+ ],
+ "jira": "RE-12892"
 });

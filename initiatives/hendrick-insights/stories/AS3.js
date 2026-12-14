@@ -1,7 +1,7 @@
 STORY({
  "id": "AS3",
  "title": "Choose whether learners get an assignment notification",
- "status": "design",
+ "status": "ready",
  "size": "S",
  "covers": [
   "C3 (notify)"
@@ -238,6 +238,13 @@ STORY({
    "date": "2026-12-14",
    "change": "Walkthrough highlights narrowed to the exact item; success summary shows Scheduled reminder and Due date reminder as separate rows (PM).",
    "why": "PM review of the walkthroughs"
+  },
+  {
+   "version": "ready",
+   "date": "2026-12-14",
+   "change": "Marked ready by the PM. Ticket RE-12890 in Groomed Items.",
+   "why": "PM: good to go"
   }
- ]
+ ],
+ "jira": "RE-12890"
 });

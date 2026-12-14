@@ -73,7 +73,22 @@ function mount(){root=document.createElement('div');root.id='sp-root';
   addEventListener('keydown',e=>{if(!document.body.classList.contains('sp-on')||!cur||tab!=='walk'||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
     if(e.key==='ArrowRight')act('next');if(e.key==='ArrowLeft')act('prev')})}
 function open(on){document.body.classList.toggle('sp-on',on);if(!on){spot(null);document.body.classList.remove('sp-min','sp-left','sp-bot')}}
+/* Accepting a proposal. A typed canvas has no shared store a page can write, so an acceptance is kept in this browser
+   and copied as a line to paste into the chat; Claude then applies it to the story file, the canvas and the ticket. */
+const ASK='sp-accepted';let note='';
+const acc=(()=>{try{return JSON.parse(localStorage.getItem(ASK)||'{}')}catch(e){return {}}})();
+const saveAcc=()=>{try{localStorage.setItem(ASK,JSON.stringify(acc))}catch(e){}};
+function akey(s,x){let h=0;for(const c of x.q)h=(h*31+c.charCodeAt(0))|0;return s.id+'_'+(h>>>0).toString(36)}
+const aline=r=>`Accept proposal for ${r.story}: "${r.question}" → ${r.proposal}`;
+async function copy(t,what){try{await navigator.clipboard.writeText(t);note=`Copied ${what}. Paste it into the chat with Claude to apply it.`}catch(e){note='Tell Claude in the chat: '+t}draw()}
+function accept(k){const s=cur,x=(s.questions||[]).find(y=>akey(s,y)===k);if(!x)return;
+  acc[k]={story:s.id,question:x.q,proposal:x.proposal,at:new Date().toISOString()};saveAcc();copy(aline(acc[k]),'the acceptance')}
+function unaccept(k){delete acc[k];saveAcc();note='';draw()}
+function copyAll(){const L=Object.values(acc).filter(r=>stories.some(s=>s.id===r.story&&(s.questions||[]).some(q=>!q.resolved&&q.q===r.question)));if(L.length)copy(L.map(aline).join('\n'),`${L.length} acceptance${L.length>1?'s':''}`)}
 function act(a,v){
+  if(a==='accept'){accept(v);return}
+  if(a==='unaccept'){unaccept(v);return}
+  if(a==='copyacc'){copyAll();return}
   if(a==='open'){open(true);draw()}
   if(a==='close'){open(false);cur=null}
   if(a==='min'){document.body.classList.toggle('sp-min');return}
@@ -105,7 +120,8 @@ function draw(){const el=root.querySelector('#sp-panel');
     body+=L.length?Object.keys(KIND).filter(k=>L.some(x=>x.kind===k)).map(k=>`<div class="sp-cap">${KIND[k]}</div>`+L.filter(x=>x.kind===k).map(x=>`<button class="sp-row ${scen&&scen.id===x.id?'on':''}" data-sp="scen" data-v="${esc(x.id)}"><span class="sp-grow"><b>${esc(x.name)}</b><small class="sp-mut" style="display:block">${esc(x.note)}</small></span>${chip(DEC[x.decision])}</button>`).join('')).join(''):'<div class="sp-empty">No scenarios yet.</div>'}
   if(tab==='rules')body=`<div class="sp-cap">Rules</div><ul class="sp-list">${(s.rules||[]).map(r=>`<li>${esc(r)}</li>`).join('')||'<li class="sp-mut">None yet</li>'}</ul>
     <div class="sp-cap">Acceptance criteria</div>${(s.acceptance||[]).map((a,i)=>`<div class="sp-ac"><b>AC${i+1}</b> <span class="sp-mut">Given</span> ${esc(a.given)} <span class="sp-mut">when</span> ${esc(a.when)} <span class="sp-mut">then</span> ${esc(a.then)}</div>`).join('')||'<div class="sp-mut">None yet</div>'}`;
-  if(tab==='q')body=q.length?q.map(x=>`<div class="sp-q"><b>${esc(x.q)}</b>${x.proposal?`<div class="sp-txt"><span class="sp-mut">Proposal:</span> ${esc(x.proposal)}</div>`:''}<div class="sp-mut">Owner: ${esc(x.owner||'—')}${x.blocks===false?' · does not block':' · blocks ready for dev'}</div></div>`).join(''):'<div class="sp-empty">No open questions.</div>';
+  const nAcc=Object.values(acc).filter(r=>stories.some(t=>t.id===r.story&&(t.questions||[]).some(y=>!y.resolved&&y.q===r.question))).length;
+  if(tab==='q')body=(note?`<div class="sp-note">${esc(note)}</div>`:'')+(nAcc>1?`<button class="sp-accept" data-sp="copyacc">Copy all accepted proposals (${nAcc})</button>`:'')+(q.length?q.map(x=>{const k=akey(s,x),A=acc[k];return `<div class="sp-q"><b>${esc(x.q)}</b>${x.proposal?`<div class="sp-txt"><span class="sp-mut">Proposal:</span> ${esc(x.proposal)}</div>`+(A?`<div class="sp-acc">✓ Accepted. Paste it into the chat so Claude applies it. <button class="sp-link" data-sp="accept" data-v="${esc(k)}">Copy again</button> <button class="sp-link" data-sp="unaccept" data-v="${esc(k)}">Undo</button></div>`:`<button class="sp-accept" data-sp="accept" data-v="${esc(k)}" title="Accept this proposal as the answer">✓ Accept proposal</button>`):''}<div class="sp-mut">Owner: ${esc(x.owner||'—')}${x.blocks===false?' · does not block':' · blocks ready for dev'}</div></div>`}).join(''):'<div class="sp-empty">No open questions.</div>');
   if(tab==='why')body=`${(s.why||[]).map(w=>`<div class="sp-q"><div class="sp-mut">${esc(w.date)} · ${esc(w.source)}</div>${esc(w.note)}</div>`).join('')}<div class="sp-cap">Version history</div>${(s.history||[]).map(h=>`<div class="sp-hist"><b>${esc(h.version)}</b> <span class="sp-mut">${esc(h.date)}</span><div>${esc(h.change)}</div><div class="sp-mut">Why: ${esc(h.why)}</div></div>`).join('')||'<div class="sp-mut">No versions recorded yet</div>'}`;
   el.innerHTML=`<header class="sp-hd"><button data-sp="list" title="All stories">☰</button><div class="sp-grow"><div><span class="sp-id">${esc(s.id)}</span> ${chip(STATUS[s.status]||STATUS.design)} ${jiraChip(s)}</div><b>${esc(s.title)}</b></div><button data-sp="min" title="Minimise or expand the panel">▁</button><button data-sp="close" title="Close">✕</button></header>
    <div class="sp-sum">${esc(s.summary||'')}${s.depends?.length?`<div class="sp-mut" style="margin-top:6px">Needs: ${s.depends.map(esc).join(', ')}</div>`:''}${s.status==='design'&&blocking.length?`<div class="sp-warn">${blocking.length} open question${blocking.length>1?'s':''} must be settled before ready for dev</div>`:''}</div>

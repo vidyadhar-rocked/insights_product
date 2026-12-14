@@ -1867,8 +1867,8 @@ function assignDrawer() {
     { row2: { t: 'Notify learners when assigned', s: 'Push notification and email. Turn it off to assign quietly.', on: a.notify ? 'on' : '', go: A(() => { a.notify = !a.notify; }) }, cls: 'dsr anz' },
     KH('Reminders', 'dsh-t', 'dsh remz'),
     KN('Reminders go out once a day. Everything due that day is combined into one email and one push notification.', 'remz', 'mb8'),
-    { ...KI(['None', 'Weekly', 'Monthly'].map(r => B(r, () => { a.remind = r; }, 'pill ' + (a.remind === r ? 'on' : ''))), 'pills'), cls: 'dsc-top remz', h: 'Scheduled reminder', hcls: 'dsl', note: 'Weekly: first day of every week. Monthly: first day of every month. Stops when they complete or the due date passes.', ncls: 'dsn' },
-    { row2: { t: 'Due date reminder', s: a.dm === 'fixed' && !a.dd ? 'Once a day, starting 3 days before the due date, until the due date. Pick a due date above to use it.' : 'Once a day, starting 3 days before the due date, until the due date.', on: a.due3 ? 'on' : '', go: A(() => { a.due3 = !a.due3; }) }, cls: 'dsr dsc-bot remz' }];
+    { ...KI(['None', 'Weekly', 'Monthly'].map(r => B(r, () => { a.remind = r; }, 'pill ' + (a.remind === r ? 'on' : ''))), 'pills'), cls: 'dsc-top remz', h: 'Scheduled reminder', hcls: 'dsl', note: 'Weekly: every Monday. Monthly: the 1st of every month. Stops when they complete or the due date passes.', ncls: 'dsn' },
+    { row2: { t: 'Due date reminder', s: a.dm === 'fixed' && !a.dd ? 'Once a day, from 3 days before the due date through the due date itself. Pick a due date above to use it.' : 'Once a day, from 3 days before the due date through the due date itself.', on: a.due3 ? 'on' : '', go: A(() => { a.due3 = !a.due3; }) }, cls: 'dsr dsc-bot remz' }];
   if (kind === 'rev') body = revKids(a);
   if (false) { const nm = uNames(a); const L = [];
     const vl = (t, rows, head, note) => A(() => openModal('rvlist', { t, rows, head, note }));

@@ -19,7 +19,7 @@ The comparison covers what a user sees. Code and UI-string differences were only
 | 6 | AS1 | Assign drawer: four steps with Review & Confirm | C1–C6 (assign drawer) | E1 | M |
 | 7 | ~~AS2~~ | ~~Mark an assignment as required~~ — **dropped 14 Dec (PM): production already has Mark as Required** | C1–C6 (assign drawer) | AS1 | S |
 | 8 | AS3 | Choose whether learners get an assignment notification | C3 (notify) | AS1 | S |
-| 8a | AS3.1 | Send scheduled reminders on the first day of every week or month | C3 (reminders) | AS1, AS3.3 | S |
+| 8a | AS3.1 | Send scheduled reminders every Monday or on the 1st of every month | C3 (reminders) | AS1, AS3.3 | S |
 | 8b | AS3.2 | Remind learners every day in the last 3 days before the due date | C3 (reminders) | AS1, AS3.3 | S |
 | 8c | AS3.3 | Send all of a learner's due reminders once a day as one message | C3 (reminder delivery, backend) | AS3.1, AS3.2 | M |
 | 9 | AS4 | Auto-assign to learners who join later | C5 (auto-assign new learners) | AS1 | M |
