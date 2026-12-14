@@ -18,7 +18,8 @@ STORY({
   "Profile card: production’s, plus Learning Units Completed and Learning Time Spent (PM, 14 Dec 2026)",
   "Challenge keeps its name (TX1); Learning Paths chip shown as coming soon until LP1 (PM, 14 Dec 2026)",
   "Search, Filters, Email Report and paging kept from production in both tabs (PM, 14 Dec 2026)",
-  "Found while specifying: the prototype’s card had dropped streaks and stars, renamed Challenge to Quizzes, and had no toolbar; all brought back to production on 14 Dec"
+  "Found while specifying: the prototype’s card had dropped streaks and stars, renamed Challenge to Quizzes, and had no toolbar; all brought back to production on 14 Dec",
+  "Production’s table columns kept, including Last Activity and Collection’s Pre-Assessment and Exam statuses (PM, 14 Dec 2026)"
  ],
  "steps": [
   {
@@ -405,6 +406,7 @@ STORY({
   "Profile card is production’s plus Learning Units Completed and Learning Time Spent (all time).",
   "Two tabs, All Training and Assigned Training, each with production’s Search, Filters, Email Report and paging (20 rows).",
   "Chip order: Certifications, Collections, Journeys, AI Role Plays, Challenge (All Training only), Learning Paths (coming soon until LP1).",
+  "Each chip’s table keeps production’s columns, including Last Activity; Assigned Training adds Assigned By, Assigned On and Due Date after them.",
   "Assigned Training: one row per currently assigned item, latest assignment counts; adds Assigned By, Assigned On, Due Date; Overdue when not completed and past due.",
   "Failed: certification exam score below the pass mark gets a red Failed note; AI role play below pass shows a Failed status.",
   "Opened from People → Assigned Training, Certifications. Opened elsewhere → All Training, Certifications.",
@@ -430,6 +432,11 @@ STORY({
    "given": "I am on Assigned Training",
    "when": "I look at a chip’s table",
    "then": "each row shows Assigned By, Assigned On and Due Date, and late items not completed show Overdue"
+  },
+  {
+   "given": "I open any chip",
+   "when": "I look at the table",
+   "then": "it has production’s columns for that type, including Last Activity"
   },
   {
    "given": "a person has items assigned",
@@ -498,6 +505,11 @@ STORY({
    "date": "14 Dec 2026",
    "source": "PM (Vidyadhar)",
    "note": "Decided: production’s profile card plus Learning Units and time spent; TR4’s tabs, chips and tables; Challenge keeps its name; production’s Search, Filters, Email Report and paging stay in both tabs; no Progress column."
+  },
+  {
+   "date": "14 Dec 2026",
+   "source": "PM (Vidyadhar)",
+   "note": "Decided: keep production’s table columns (Last Activity, Collection’s Pre-Assessment and Exam statuses) in the panel."
   }
  ],
  "history": [
@@ -524,6 +536,12 @@ STORY({
    "date": "2026-12-14",
    "change": "Specified: 6 steps, 10 scenarios, 7 rules, 10 acceptance criteria, 2 open questions for engineering. Canvas: profile card back to production’s (streaks, stars, View More, pencil) plus LUs and time; Quizzes renamed back to Challenge; Learning Paths chip coming soon; Search, Filters, Email Report, paging and empty text added; opening from People lands on Assigned Training.",
    "why": "PM answers on card, Challenge, toolbar and Progress"
+  },
+  {
+   "version": "prod-columns",
+   "date": "2026-12-14",
+   "change": "Production’s columns restored in every chip’s table, in the canvas and in the story (description, rule, acceptance criterion).",
+   "why": "PM: include the columns production has today"
   }
  ],
  "jira": "",
@@ -537,7 +555,7 @@ STORY({
   "Profile card: as production (initials, name, Enabled chip, pencil menu with Disable User and Change Role, email, “<Role> at <Dealership>”, Current Streak, Highest Streak, Lifetime Stars, View More / View Less for App Version, Push Notifications, Last Activity and Last Seen), plus two stats: Learning Units Completed and Learning Time Spent (all time).",
   "Content Completion has two tabs, All Training and Assigned Training, replacing production’s Assigned Training chip. Each tab has production’s Search, Filters and Email Report above the chips, and production’s paging (“Rows per page: 20”) under the table. Filters are Completion Date on All Training, and Completion Date and Due Date on Assigned Training.",
   "Chips with counts, in this order: Certifications, Collections, Journeys, AI Role Plays, Challenge (All Training only, as challenges can’t be assigned), then Learning Paths, which is greyed out with a “Coming soon” tooltip until LP1 ships. Each chip’s count follows the tab and the search.",
-  "Tables: Certification: Code, Certification Name, Completion Status, Exam Score, Completed On. Collection: Collection Name, Collection Status, Pre-Assessment, Exam Score, Completion Date. Journey: Journey Name, Completion Status, Completion Date. AI Role Plays: AI Role Play Name, Completion Status, Highest Score, Attempts, Last Attempted On. Challenge: Challenge Name, Completion Status, Points, Time Taken, Completion Date. Production’s Last Activity column and Collection’s separate Pre-Assessment and Exam status columns are not carried over.",
+  "Tables keep production’s columns: Certification: Code, Certification Name, Completion Status, Exam Score, Completed On, Last Activity. Collection: Collection Name, Collection Status, Pre-Assessment Status, Pre-Assessment Score, Exam Status, Exam Score, Completion Date, Last Activity. Journey: Journey Name, Completion Status, Completion Date, Last Activity. AI Role Plays: AI Role Play Name, Completion Status, Highest Score, No. of Times Attempted, Last Completed On, Last Activity. Challenge: Challenge Name, Completion Status, Points, Time Taken, Completion Date, Last Activity. On Assigned Training, Assigned By, Assigned On and Due Date follow them.",
   "A certification exam below the pass mark shows the score with a red “Failed” under it, and the status stays In Progress. An AI role play below its pass score shows a red Failed status.",
   "Assigned Training lists the items currently assigned to the person, one row per item, with the latest assignment counting (as TR2’s counts, so the chip counts add up to the People row’s Assigned). Each row adds Assigned By, Assigned On and Due Date; an item not completed after its due date shows a red “Overdue” under the date.",
   "Opened from People, the drawer lands on Assigned Training with the Certifications chip. Opened from Dealership Insights, it lands on All Training with Certifications, as today. Nothing from the page’s filters carries over.",

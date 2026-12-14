@@ -2,6 +2,11 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v47 · 14 Dec 2026 · canvas 1797257708-22fb
+- **What:** Person panel tables keep production's columns: Last Activity on every chip; Collection's Pre-Assessment Status and Score, Exam Status and Score; AI Role Plays' "No. of Times Attempted" and "Last Completed On" (production's names). TR4's description, rules and acceptance criteria updated.
+- **Why:** PM, 14 Dec: include the columns production has today.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v46 · 14 Dec 2026 · canvas 1797257399-7057
 - **What:** TR3 marked ready; Jira RE-12910 created with the walkthrough link. TR4 (person panel) specified: 6 steps, 10 scenarios, 7 rules, 10 acceptance criteria, 2 open questions for engineering. Canvas: the User Completion Stats card is back to production's (streaks, stars, View More, pencil menu) plus Learning Units Completed and Learning Time Spent; the Quizzes chip is back to Challenge; the Learning Paths chip shows as coming soon; production's Search, Filters, Email Report, paging and empty text added to both tabs; opening from People lands on Assigned Training.
 - **Why:** PM, 14 Dec. TR4's tables drop production's Last Activity column and Collection's separate status columns, following the PM's call to use TR4's tables.
