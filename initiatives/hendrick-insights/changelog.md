@@ -2,6 +2,11 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v36 · 14 Dec 2026 · canvas 1797251632-0cd5
+- **What:** Assign & Track › Content: Learning Paths in the Content Type panel is greyed out, with no count and a "Coming soon" tooltip, until LP1 ships. TR1: accepted proposals taken out of Questions (decisions listed under Why); Select All ticks only the visible page, as production; new scenario and acceptance criteria. LP1 notes that it lifts the Coming soon state.
+- **Why:** PM, 14 Dec: Learning Paths isn't in production yet; Select All stays as production.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v35 · 14 Dec 2026 · canvas 1797250669-cf6b
 - **What:** TR1 (filter panel, search, always-on selection) specified: 5 steps, 8 scenarios, 7 rules, 9 acceptance criteria. Assigned by split into a new story, TR1.1. The bookmark icon on rows is G2.1's, not TR1's. Slice report: stale "auto-assign stops at the due date" line corrected. No screen changed (the prototype already had these designs).
 - **Why:** PM, 14 Dec: tab bar now with other tabs as they ship; one partner and category always selected; ticks kept across filters; Assigned by separate.

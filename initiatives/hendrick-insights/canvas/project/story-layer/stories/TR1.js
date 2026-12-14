@@ -19,12 +19,12 @@ STORY({
   description:[
     'Content Library becomes Assign & Track (E1). The page has a tab bar with one tab, Content. People (TR2) and Bookmarks (G2.2) add their tabs when they ship.',
     'Production’s three pill rows (Content Type, Select Partners, Select Categories) become a panel on the left, with the list on the right. Each group lists its options with a count. The panel has a heading for each group: Content Type, Partners and Categories.',
-    'Content Type lists the assignable types, with an info icon on each that explains the type in a tooltip. Picking a type shows its items. Partners and Categories each have exactly one option selected, as the pills have today, with no “All” option. Opening the page selects the first type, the first partner and the first category.',
+    'Content Type lists the assignable types, with an info icon on each that explains the type in a tooltip. Learning Paths is listed but disabled, without a count; hovering it shows “Coming soon”. It becomes selectable when LP1 ships. Picking a type shows its items. Partners and Categories each have exactly one option selected, as the pills have today, with no “All” option. Opening the page selects the first type, the first partner and the first category.',
     'Counts: a type shows how many items it has in total. A partner shows how many items it has in the selected category, and a category shows how many it has for the selected partner. Search does not change the counts. Partners depend on the dashboard, as today.',
     'The search box sits above the list and searches names within the selected type, partner and category. Upload Excel to Assign stays next to it, unchanged.',
     'Each row keeps production’s layout and links: thumbnail, name (opens the Overview drawer), “<Type> ID: n • r Rating”, and Completion Stats. Production’s Assign Content button is removed. Instead, every row has a checkbox. A bar fixed to the bottom of the page shows “n content selected”, Select All, Deselect All (when something is selected) and Continue to Assign, which is disabled until something is selected.',
-    'Select All ticks every item in the current list (the selected type, partner and category, and the search). Ticks stay when the type, partner, category or search changes, so one assignment can mix partners and types. The count in the bar is the total ticked. Continue to Assign opens the Assign drawer (AS1) with everything ticked.',
-    'The prototype also shows an Assigned by control and a Learning Paths type: those belong to TR1.1 and LP1 and are not part of this story.',
+    'Select All ticks only the rows visible on the current page, as production does today; it doesn’t reach other pages. Ticks stay when the type, partner, category or search changes, so one assignment can mix partners and types. The count in the bar is the total ticked. Continue to Assign opens the Assign drawer (AS1) with everything ticked.',
+    'The prototype also shows an Assigned by control: that is TR1.1 and not part of this story.',
     'Not changing: the list rows and their drawers, the footer pagination, and Upload Excel to Assign. The Assigned by filter is TR1.1, the bookmark icon is G2.1, and the Journeys note is E2.'
   ],
   outOfScope:[
@@ -60,10 +60,12 @@ STORY({
      note:'The list says “No content found. Try another partner, category or search.”'},
     {id:'none-ticked', kind:'edge', decision:'designed', name:'Nothing ticked', route:'content', state:{dr:null,pop:null,md:null,ct:'Certifications',partner:'RockED',cat:'Sales',cq:'',cby:''}, target:'.abar',
      note:'The bar reads “0 content selected” and Continue to Assign is disabled.'},
-    {id:'select-all', kind:'edge', decision:'rule', name:'Select All with a long list', route:'content', state:{dr:null,pop:null,md:null,ct:'Certifications',partner:'RockED',cat:'Sales',cq:'',cby:''}, target:'.abar',
-     note:'Rule: Select All ticks every item in the current list, including items beyond the first page, not only the rows visible.'},
+    {id:'select-all', kind:'edge', decision:'rule', name:'Select All with more than one page', route:'content', state:{dr:null,pop:null,md:null,ct:'Certifications',partner:'RockED',cat:'Sales',cq:'',cby:''}, target:'.abar',
+     note:'Rule: Select All ticks only the rows on the current page, as production does. Ticks on other pages are made one by one.'},
     {id:'partners-differ', kind:'config', decision:'rule', name:'Dashboards with other partners', route:'content', state:{dr:null,pop:null,md:null,ct:'Certifications',partner:'RockED',cat:'Sales',cq:'',cby:''}, target:'.cfl',
      note:'Rule: the Partners list comes from the dashboard, as production’s pills do; a dashboard with one partner shows one option.'},
+    {id:'lp-soon', kind:'config', decision:'designed', name:'Learning Paths not released yet', route:'content', state:{dr:null,pop:null,md:null,ct:'Certifications',partner:'RockED',cat:'Sales',cq:'',cby:''}, target:'.cfi.soon',
+     note:'Learning Paths is greyed out with no count; hovering shows “Coming soon”, and clicking does nothing.'},
     {id:'load-fails', kind:'error', decision:'rule', name:'The list fails to load', route:'content', state:{dr:null,pop:null,md:null,ct:'Certifications',partner:'RockED',cat:'Sales',cq:'',cby:''}, target:'.lib',
      note:'Rule: as production does today (loading rows, then the page’s existing error handling); nothing new is designed here.'}
   ],
@@ -73,7 +75,8 @@ STORY({
     'Counts: a type shows its total items; a partner counts items in the selected category; a category counts items for the selected partner. Search never changes them.',
     'Search applies within the selected type, partner and category.',
     'Ticks are kept when the type, partner, category or search changes, and across pages. The bar counts everything ticked.',
-    'Select All ticks every item in the current list, not only the rows on screen; Deselect All clears all ticks.',
+    'Select All ticks only the rows visible on the current page; Deselect All clears all ticks, on every page.',
+    'Learning Paths is shown disabled with a “Coming soon” tooltip until LP1 ships; it can’t be selected and has no count.',
     'Continue to Assign is disabled with nothing ticked, and opens the Assign drawer (AS1) with all ticked items, mixed types allowed.',
     'Production’s Assign Content select mode is removed; Upload Excel to Assign and the row links stay as they are.'
   ],
@@ -85,33 +88,28 @@ STORY({
     {given:'I type in the search box', when:'the list refreshes', then:'it shows names containing the text within my filters, and the counts don’t change'},
     {given:'nothing matches my filters and search', when:'I look at the list', then:'it says no content was found and suggests another partner, category or search'},
     {given:'I tick items', when:'I look at the bottom bar', then:'it shows how many are ticked, with Select All, Deselect All and Continue to Assign'},
+    {given:'the list has more than one page', when:'I press Select All', then:'only the rows on the current page are ticked'},
+    {given:'Learning Paths hasn’t shipped', when:'I hover or click it in Content Type', then:'it shows “Coming soon” and can’t be selected'},
     {given:'I tick items and then change a filter or search', when:'the list changes', then:'my earlier ticks are still counted in the bar'},
     {given:'nothing is ticked', when:'I look at Continue to Assign', then:'it is disabled'},
     {given:'I press Continue to Assign', when:'the drawer opens', then:'it opens the Assign drawer with all ticked items'}
   ],
 
   questions:[
-    {q:'Does the tab bar ship with TR1, with People and Bookmarks added by TR2 and G2.2?', owner:'Vidyadhar', blocks:true, resolved:true, answer:'Yes: TR1 adds the tab bar; other tabs appear as they ship (PM, 14 Dec 2026).',
-     proposal:'Yes.'},
-    {q:'Do Partners and Categories keep one option always selected, with no All?', owner:'Vidyadhar', blocks:true, resolved:true, answer:'Yes, as production’s pills work (PM, 14 Dec 2026).',
-     proposal:'Keep one selected.'},
-    {q:'Should Assigned by be part of TR1?', owner:'Vidyadhar', blocks:true, resolved:true, answer:'No, it is a separate story, TR1.1 (PM, 14 Dec 2026).',
-     proposal:'Keep it in TR1.'},
-    {q:'Do ticks stay when the type, partner, category or search changes?', owner:'Vidyadhar', blocks:true, resolved:true, answer:'Yes (PM, 14 Dec 2026).',
-     proposal:'Yes.'},
     {q:'What does the page show when it opens: always the first type, partner and category, or the last ones the user used?', owner:'Vidyadhar', blocks:false, resolved:false,
      proposal:'Always the first of each, as production does.'},
-    {q:'Can Select All tick items beyond the first page (the list could be several hundred), and do all roles who can open this page also see Continue to Assign?', owner:'Engineering', blocks:false, resolved:false,
-     proposal:'Yes to Select All across pages (the app needs the full list of IDs); same access as Assign Content has today.'},
-    {q:'Is there a limit on how many items can be ticked, and what is the list’s page size?', owner:'Engineering', blocks:false, resolved:false,
-     proposal:'No limit; keep production’s page size.'}
+    {q:'Do all roles who can open this page also see the checkboxes and Continue to Assign?', owner:'Engineering', blocks:false, resolved:false,
+     proposal:'Same access as Assign Content has today.'},
+    {q:'Is there a limit on how many items can be ticked in total (by ticking on several pages)?', owner:'Engineering', blocks:false, resolved:false,
+     proposal:'No limit.'}
   ],
 
   why:[
     {date:'Nov 2026', source:'Hendrick · RockED Insights Dev Requests; Pen on Paper design rounds', note:'Assign and track live together, so a manager can find content and pick several items to assign in one go.'},
-    {date:'14 Dec 2026', source:'PM (Vidyadhar)', note:'Assigned by is a separate story; one tab bar now, other tabs as they ship.'}
+    {date:'14 Dec 2026', source:'PM (Vidyadhar)', note:'Decided: a tab bar now, other tabs as they ship; one partner and one category always selected, no All; ticks kept across filters; Assigned by is a separate story (TR1.1); Select All covers only the visible page, as production; Learning Paths shown as coming soon until LP1.'}
   ],
   history:[
+    {version:'pm-corrections', date:'2026-12-14', change:'Accepted proposals moved out of Questions (they were already in the description and rules; the decisions are listed under Why). Select All limited to the visible page. Learning Paths shown disabled with “Coming soon”: canvas changed, with a new scenario and acceptance criterion.', why:'PM corrections before ready'},
     {version:'review', date:'2026-12-14', change:'Review gate run: no blocking findings. Added a note that the Assigned by control and Learning Paths type shown in the prototype are TR1.1 and LP1; one more non-blocking question for engineering.', why:'Ready gate'},
     {version:'1797168034-2ef3', date:'2026-12-13', change:'Candidate story from the slice', why:'Slice 2026-12-13, updated with the PM’s calls'},
     {version:'spec', date:'2026-12-14', change:'Specified: 5 steps, 8 scenarios, 7 rules, 9 acceptance criteria, 6 questions (4 resolved). Assigned by moved to TR1.1; the bookmark icon belongs to G2.1.', why:'PM answers on tabs, filters, Assigned by and selection'}

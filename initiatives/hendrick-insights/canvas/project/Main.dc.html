@@ -848,7 +848,7 @@ p.note.ipad,.ipad>p{margin-top:16px}
 .cfh{font-size:12px;font-weight:600;color:#667085;text-transform:uppercase;letter-spacing:.04em;padding:6px 10px}
 .cfh.cfsep{margin-top:10px;padding-top:16px;border-top:1px solid #EAECF0}
 .cfi{display:flex;align-items:center;gap:8px;width:100%;padding:9px 10px;border-radius:8px;font-size:14px;color:#344054;text-align:left}
-.cfi:hover{background:#F9FAFB}
+.cfi:hover{background:#F9FAFB} .cfi.soon{position:relative;color:#98A2B3;cursor:not-allowed} .cfi.soon:hover{background:transparent} .cfi.soon .tib{opacity:.5} .cfi.soon:hover::after{content:'Coming soon';position:absolute;left:50%;top:-30px;transform:translateX(-50%);white-space:nowrap;background:#1d2140;color:#fff;font-size:12px;font-weight:500;padding:6px 10px;border-radius:6px;z-index:50}
 .cfi.on{background:#F4F3FF;color:#622FEE;font-weight:600}
 .cfc{margin-left:auto;font-size:12px;color:#98A2B3;font-weight:500}.cfi.on .cfc{color:#7F56D9}
 .cfn{padding:4px 10px;margin:8px 0 0;line-height:1.5}
@@ -1693,7 +1693,7 @@ function contentVM() {
   const CATS = ['Sales', 'Service & Parts', 'F&I / CNAC', 'Leadership/Corporate'];
   const opt = (l, on, fn, o) => B(l, fn, 'cfi ' + (on ? 'on' : ''), o || {});
   const cnt = (pn, ca) => CONTENT[S.ct].filter(c => (!pn || c.p === pn) && (!ca || c.c === ca)).length;
-  const panel = [TX('Content Type', 'cfh')].concat(Object.keys(CONTENT).map(t => opt(t, S.ct === t, () => { S.ct = t; if (!PARTNERS(t).includes(S.partner)) S.partner = PARTNERS(t)[0]; }, { ...TI(t), tip2: CTDESC[t], tag: String(CONTENT[t].length), tagc: 'cfc' })),
+  const panel = [TX('Content Type', 'cfh')].concat(Object.keys(CONTENT).map(t => t === 'Learning Paths' ? B(t, () => { }, 'cfi soon', { ...TI(t), aria: 'Learning Paths, coming soon' }) : opt(t, S.ct === t, () => { S.ct = t; if (!PARTNERS(t).includes(S.partner)) S.partner = PARTNERS(t)[0]; }, { ...TI(t), tip2: CTDESC[t], tag: String(CONTENT[t].length), tagc: 'cfc' })),
     S.ct === 'Journeys' ? [TX('Journeys aren\u2019t grouped by partner or category.', 'note cfn')] : [TX('Partners', 'cfh cfsep')].concat(PARTNERS(S.ct).map(pn => opt(pn, S.partner === pn, () => { S.partner = pn; }, { tag: String(cnt(pn, S.cat)), tagc: 'cfc' })), [TX('Categories', 'cfh cfsep')], CATS.map(ca => opt(ca, S.cat === ca, () => { S.cat = ca; }, { tag: String(cnt(S.partner, ca)), tagc: 'cfc' }))));
   out.push(BX('cband', [KI(panel, 'cfp', 'cfl'),
     KI([SR('Search ' + S.ct, S.cq, v => { S.cq = v; }, 'w320'), DD('Assigned by:', S.cby === 'You' ? 'Me' : S.cby || 'Anyone', !!S.cby, A(e => openPop(e, 'cby'))), SPC, B('Upload Excel to Assign', () => toast('Upload an Excel of users to bulk-assign'), 'btn', { ico: P.upl })], 'row', 'card ctop cfr'),
