@@ -1,8 +1,8 @@
 STORY({
   id:'TR3',
   title:'Assign content to selected people',
-  status:'design',
-  jira:'',
+  status:'ready',
+  jira:'RE-12910',
   size:'M',
   covers:['Training (assign + track)'],
   summary:'As a Hendrick manager on the People tab, I want to tick the people who need training and then pick what to assign them, so that I can assign by person without first working out their dealership, department and role.',
@@ -98,6 +98,7 @@ STORY({
     {date:'14 Dec 2026', source:'PM (Vidyadhar)', note:'Decided: Select Content reuses TR1’s panel; one Mark as Required switch as in production’s Specific Users; Review can remove people and items; no limit on dealerships; selection on the People list belongs to this story.'}
   ],
   history:[
+    {version:'ready', date:'2026-12-14', change:'Marked ready for dev by the PM. Jira ticket RE-12910 created in Groomed Items, linked both ways.', why:'No blocking questions left'},
     {version:'1797168034-2ef3', date:'2026-12-13', change:'Candidate story from the slice', why:'Slice 2026-12-13, updated with the PM’s calls'},
     {version:'spec', date:'2026-12-14', change:'Specified: 5 steps, 9 scenarios, 7 rules, 9 acceptance criteria. Canvas: Select Content now uses TR1’s panel; Mark as Required switch added; Remove on people in Review; walkthrough presets p-*.', why:'PM answers on content picking, Required, Review edits and dealerships'}
   ]
