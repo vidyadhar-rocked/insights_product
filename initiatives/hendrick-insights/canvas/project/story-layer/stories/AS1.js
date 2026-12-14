@@ -1,7 +1,7 @@
 STORY({
   id:'AS1',
   title:'Assign drawer: four steps with Review & Confirm',
-  status:'design',
+  status:'ready',
   jira:'RE-12850',
   size:'M',
   covers:['C1–C6 (assign drawer)'],
@@ -154,6 +154,7 @@ STORY({
     {version:'RE-12850', date:'2026-12-14', change:'Jira ticket RE-12850 created in Groomed Items, linked both ways.', why:'Handover to engineering'},
     {version:'as2-dropped', date:'2026-12-14', change:'AS2 dropped: Mark as Required is production behaviour, so Out of scope now says it is unchanged; rule about later stories no longer names AS2. RE-12850 updated. Scope unchanged, so still ready.', why:'PM: drop AS2'},
     {version:'custom-and-join-later', date:'2026-12-14', change:'AS4 dropped and its Review & Confirm note moved here without “until the due date”. Custom Assignment added as the fourth option on step 2 and on Review & Confirm (walkthrough steps and scenarios). Back to design: two new blocking questions.', why:'PM: drop AS4 and add Custom Assignment'},
-    {version:'custom-answers', date:'2026-12-14', change:'Both blocking questions answered: no single-learner removal for a custom rule; a custom rule with 0 matches can be assigned. Description, rules, scenario and acceptance criteria updated. Waiting for the PM to mark it ready.', why:'PM agreed with both proposals'}
+    {version:'custom-answers', date:'2026-12-14', change:'Both blocking questions answered: no single-learner removal for a custom rule; a custom rule with 0 matches can be assigned. Description, rules, scenario and acceptance criteria updated. Waiting for the PM to mark it ready.', why:'PM agreed with both proposals'},
+    {version:'ready-again', date:'2026-12-14', change:'Marked ready for dev by the PM; RE-12850 updated.', why:'No blocking questions left'}
   ]
 });

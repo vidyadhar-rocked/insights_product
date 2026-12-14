@@ -2,6 +2,11 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v34 · 14 Dec 2026 · canvas 1797248783-dc70
+- **What:** AS1 marked ready for dev; RE-12850 updated with the two custom rule answers and a comment.
+- **Why:** PM, 14 Dec.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v33 · 14 Dec 2026 · canvas 1797248696-62f3
 - **What:** AS1: a custom rule has no single-learner removal, and can be assigned while it matches nobody. Both blocking questions resolved; AS1 waits for the PM to mark it ready. The prototype already behaved this way, so no screen changed.
 - **Why:** PM agreed with both proposals, 14 Dec.
