@@ -20,8 +20,8 @@ STORY({
   "New: reminders are not sent one by one. Everything that qualifies for a day waits and is sent once, as one email and one push notification (PM, 14 Dec 2026)"
  ],
  "description": [
-  "Scheduled reminders (AS3.1) and due date reminders (AS3.2) don’t send as they come up. Each learner gets at most one reminder email and one reminder push notification per day.",
-  "Everything that qualifies for that learner on that day, across all content types and all assignments, waits until the daily send time and goes out together: one email and one push notification listing each item with its content type and due date, soonest due date first.",
+  "Scheduled reminders (AS3.1) and due date reminders (AS3.2) don’t send as they come up. Each learner gets at most one reminder email and one reminder push notification per day, at 8:30 am in their dealership’s time zone.",
+  "Everything that qualifies for that learner on that day, across all content types and all assignments, goes out together. The email lists every item with its content type and due date, soonest due date first, with no cap. The push states only how many items are due; it doesn’t list them.",
   "An item that qualifies for both a scheduled and a due date reminder appears once.",
   "An item the learner completes before the send time is left out. If nothing is left, nothing is sent.",
   "Not clubbed and unchanged: the push and email when content is assigned (AS3), manual completion Nudge and Nudge All, and inactivity nudges. Each of these stays its own message.",
@@ -31,7 +31,7 @@ STORY({
   "The reminder choices on step 3 (AS3.1, AS3.2).",
   "Assignment notifications, manual Nudge and inactivity nudges: unchanged and separate.",
   "Learner-facing settings to change when the daily message arrives.",
-  "Final email and push design and copy (engineering and content)."
+  "Final email and push design and copy (PM, with the design and content teams)."
  ],
  "steps": [
   {
@@ -46,7 +46,7 @@ STORY({
     ".dsc-top.remz",
     ".dsc-bot.remz .row2"
    ],
-   "body": "Managers see a note under Reminders: reminders go out once a day, and everything due that day is combined into one email and one push notification. The message itself is built by the backend; there is no new screen."
+   "body": "Managers see a note under Reminders: reminders go out once a day, combined into one email and one push notification. They are sent at 8:30 am dealership time. The email lists every item due; the push gives only the number. The messages are built by the backend; there is no new screen."
   }
  ],
  "scenarios": [
@@ -65,7 +65,7 @@ STORY({
     ".dsc-top.remz",
     ".dsc-bot.remz .row2"
    ],
-   "note": "Rule: the learner gets one email and one push listing every item that qualifies that day, across content types and assignments."
+   "note": "Rule: at 8:30 am dealership time, one email listing every qualifying item and one push giving the number of items."
   },
   {
    "id": "one",
@@ -82,7 +82,7 @@ STORY({
     ".dsc-top.remz",
     ".dsc-bot.remz .row2"
    ],
-   "note": "Rule: same daily message, listing one item."
+   "note": "Rule: same daily messages; the email lists one item and the push says one is due."
   },
   {
    "id": "both",
@@ -201,8 +201,8 @@ STORY({
   }
  ],
  "rules": [
-  "At most one reminder email and one reminder push per learner per day.",
-  "All qualifying items that day, across content types and assignments, go in that one message, soonest due date first.",
+  "At most one reminder email and one reminder push per learner per day, sent at 8:30 am in the learner’s dealership time zone.",
+  "All qualifying items that day, across content types and assignments, are covered by that one email and one push. The email lists all of them, soonest due date first, with no cap. The push states only the number of items.",
   "An item is listed once per day.",
   "Items completed before the send time are dropped; if none remain, nothing is sent.",
   "Assignment notifications, manual Nudge and Nudge All, and inactivity nudges are separate and unchanged.",
@@ -212,8 +212,8 @@ STORY({
  "acceptance": [
   {
    "given": "a learner has 3 items that qualify today",
-   "when": "the daily send time comes",
-   "then": "they get one email and one push listing all 3"
+   "when": "8:30 am arrives in their dealership’s time zone",
+   "then": "they get one email listing all 3 and one push saying 3 items are due, without listing them"
   },
   {
    "given": "an item qualifies as both a scheduled and a due date reminder",
@@ -246,22 +246,24 @@ STORY({
    "q": "What time of day is the daily message sent, and in whose time zone (the learner’s dealership)?",
    "owner": "Vidyadhar",
    "blocks": true,
-   "resolved": false,
-   "proposal": "Mid-morning (for example 9:00) in the learner’s dealership time zone."
+   "resolved": true,
+   "proposal": "Mid-morning (for example 9:00) in the learner’s dealership time zone.",
+   "answer": "8:30 am in the learner’s dealership time zone (PM, 14 Dec 2026)."
   },
   {
-   "q": "Is there a limit on how many items the message lists before it says “and N more”?",
+   "q": "How many items do the email and push list?",
    "owner": "Vidyadhar",
    "blocks": true,
-   "resolved": false,
-   "proposal": "List up to 10, then “and N more” linking to the app."
+   "resolved": true,
+   "proposal": "List up to 10, then “and N more” linking to the app.",
+   "answer": "Push: only the number of items due. Email: every item (PM, 14 Dec 2026)."
   },
   {
    "q": "What do the daily email and push look like and say?",
    "owner": "Vidyadhar",
    "blocks": true,
    "resolved": false,
-   "proposal": "Reuse the existing assignment email and push styling; a title, then one line per item (name, type, due date)."
+   "proposal": "PM is working on the design and copy with the team."
   },
   {
    "q": "Is the daily message sent for reminders only, or do manual completion nudges also join it?",
@@ -276,7 +278,7 @@ STORY({
    "owner": "Vidyadhar",
    "blocks": true,
    "resolved": false,
-   "proposal": "PM to brief marketing and design; the ticket links the approved templates before handoff."
+   "proposal": "PM is working on the templates with the team; the ticket links the approved versions before handoff."
   }
  ],
  "why": [
@@ -314,6 +316,12 @@ STORY({
    "version": "pm-notes",
    "date": "2026-12-14",
    "change": "Open questions (send time and time zone, item limit, wording) are the PM's to settle and block readiness. Added: email and push template design with marketing and design, a dependency.",
+   "why": "PM"
+  },
+  {
+   "version": "pm-answers",
+   "date": "2026-12-14",
+   "change": "Send time 8:30 am dealership time; push gives only the count; email lists every item. Design and copy still open with the PM.",
    "why": "PM"
   }
  ]

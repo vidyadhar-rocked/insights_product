@@ -2,6 +2,11 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v31 · 14 Dec 2026 · canvas 1797247236-5746
+- **What:** AS3.3: reminders go at 8:30 am dealership time; push gives only the number due; email lists every item. Design and copy still open.
+- **Why:** PM, 14 Dec.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v23 · 14 Dec 2026 · canvas UCUHcKoc4d69BTx2mgZvT9 @ 1797232764-c3ef
 - **What:** AS1 (assign drawer, four steps) is ready for dev and in Jira as RE-12850. It is in Groomed Items, written in the new format, and linked both ways.
 - **Found while starting AS2:** production already has Mark as Required (from production's code; not yet seen on screen):
