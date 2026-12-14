@@ -186,7 +186,7 @@ STORY({
    "id": "later",
    "kind": "config",
    "decision": "rule",
-   "name": "Learner joins later (AS4)",
+   "name": "Learner joins later",
    "route": "content",
    "state": {
     "afPreset": "rev+weekly"
@@ -194,7 +194,7 @@ STORY({
    "target": [
     ".rv-sch"
    ],
-   "note": "Rule: someone auto-assigned later gets the same schedule, from the next first day after they’re added."
+   "note": "Rule: someone who joins later gets the same schedule, from the next first day after they’re added."
   }
  ],
  "rules": [

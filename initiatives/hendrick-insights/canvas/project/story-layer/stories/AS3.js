@@ -144,7 +144,7 @@ STORY({
    "id": "later",
    "kind": "config",
    "decision": "rule",
-   "name": "Learner joins later (AS4)",
+   "name": "Learner joins later",
    "route": "content",
    "state": {
     "afPreset": "rev"
@@ -152,7 +152,7 @@ STORY({
    "target": [
     ".rv-an"
    ],
-   "note": "Rule: someone auto-assigned later (AS4) is notified or not, following the choice made at assignment."
+   "note": "Rule: someone who joins later and matches the selection is notified or not, following the choice made at assignment."
   },
   {
    "id": "push-off",
@@ -173,7 +173,7 @@ STORY({
   "Notify learners when assigned: on by default (production’s push and email); off sends nothing at assignment.",
   "The switch doesn’t affect reminders, manual Nudge or inactivity nudges.",
   "Review & Confirm and Assigned Successfully show the choice.",
-  "Learners auto-assigned later (AS4) follow the choice made at assignment.",
+  "People who join later and match the selection follow the choice made at assignment.",
   "The choice is set at assignment and can’t be changed afterwards in this story."
  ],
  "acceptance": [

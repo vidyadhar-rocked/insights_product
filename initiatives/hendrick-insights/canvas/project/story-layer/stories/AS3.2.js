@@ -182,7 +182,7 @@ STORY({
    "id": "later",
    "kind": "config",
    "decision": "rule",
-   "name": "Learner joins later (AS4)",
+   "name": "Learner joins later",
    "route": "content",
    "state": {
     "afPreset": "rev+soon"
@@ -190,7 +190,7 @@ STORY({
    "target": [
     ".rv-due"
    ],
-   "note": "Rule: someone auto-assigned later gets the same daily reminders for the days that remain."
+   "note": "Rule: someone who joins later gets the same daily reminders for the days that remain."
   }
  ],
  "rules": [

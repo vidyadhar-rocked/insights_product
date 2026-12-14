@@ -22,7 +22,7 @@ The comparison covers what a user sees. Code and UI-string differences were only
 | 8a | AS3.1 | Send scheduled reminders every Monday or on the 1st of every month | C3 (reminders) | AS1, AS3.3 | S |
 | 8b | AS3.2 | Remind learners every day in the last 3 days before the due date | C3 (reminders) | AS1, AS3.3 | S |
 | 8c | AS3.3 | Send all of a learner's due reminders once a day as one message | C3 (reminder delivery, backend) | AS3.1, AS3.2 | M |
-| 9 | AS4 | Auto-assign to learners who join later | C5 (auto-assign new learners) | AS1 | M |
+| 9 | ~~AS4~~ | ~~Auto-assign to learners who join later~~ **dropped 14 Dec (PM): role and department assignments already reach people who join later; the note moved into AS1** | C5 (auto-assign new learners) | AS1 | – |
 | 10 | TR1 | Assign & Track › Content: filter panel, Assigned by and search | E1 (rename Content Library), Training (assign + track) | E1 | M |
 | 11 | E2 | Journeys: explain that partner and category don't apply | E2 (Journeys filter bug) | TR1 | S |
 | 12 | LP1 | Learning Paths as an assignable content type | (no request ID: design addition) | TR1, TX1 | M |
@@ -41,8 +41,8 @@ Size is a first guess for grooming: S ≈ under 3 days, M ≈ a sprint, L ≈ mo
 
 ## Dependencies worth knowing
 
-- **AS1 is the hub of the assign work.** AS2, AS3, AS4, TR3, TR4 and G2.3 all build on its steps.
-- **AS4 is a rule more than a screen.** The canvas only states it on Review & Confirm; the behaviour lives in the story's rules.
+- **AS1 is the hub of the assign work.** AS3, TR3, TR4 and G2.3 all build on its steps.
+- **AS4 was dropped (14 Dec).** Its Review & Confirm note is part of AS1.
 - **LP1 waits for the app.** Learning Paths is a planned content type, still in design.
 - **F1 needs B1**, because Content Analytics filters by group, and **F2 and F3 reuse F1's definitions** (unique users, completions, time learned).
 - **TX1 goes early.** The new names show up in TR4, LP1 and F1, so renaming first avoids reworking them.
@@ -107,7 +107,7 @@ Size is a first guess for grooming: S ≈ under 3 days, M ≈ a sprint, L ≈ mo
 27. Notify learners when assigned (push and email), on by default; off assigns quietly (AS3)
 28. Reminders: scheduled (None, Weekly on the first day of the week, Monthly on the first day of the month) until complete or the due date passes (AS3.1); due date reminder every day from 3 days before the due date until the due date (AS3.2); all reminders sent once a day as one email and one push (AS3.3)
 29. Preview Selection link with a running count at the bottom of every step (AS1)
-45. Review & Confirm says auto-assign is on for people who join later and match the selection, until the due date; not for specific users (AS4; added 13 Dec)
+45. Review & Confirm says people who join later and match the selection also get it; a custom rule says it stays live (AS1; reworded 14 Dec)
 46. Due date is required (production: optional) (AS1)
 
 **Bookmarks**
@@ -148,7 +148,7 @@ Size is a first guess for grooming: S ≈ under 3 days, M ≈ a sprint, L ≈ mo
 4. **TX1** is the fix for E3: AI Role Plays = production's AI Exercises, Quizzes = production's Challenge.
 5. **E2** is agreed with Hendrick: partner and category don't make sense for journeys, so those filters are left out for them.
 6. **Recurring assignments** are on hold. That needs a bigger discussion and is out of this initiative.
-7. **Auto-assign to learners who join later (C5)** is in scope as AS4: always on, for selections (not specific users), and not after the due date. Review & Confirm now says so (canvas 1797173419-aa08).
+7. **Auto-assign to learners who join later (C5)**: AS4 dropped 14 Dec (PM). Role and department assignments already reach people who join later, so AS1 only states it on Review & Confirm.
 8. **Due date is mandatory** for every assignment (AS1), so auto-assign always stops at the due date. Joining later covers new and moved learners, who get the same notifications and reminders.
 9. **Group column** can't be hidden in Manage Data (B1).
 10. **Dashboard columns:** Hendrick - VP shows 8 columns, not RockED Internal's 19. The baseline gets a Hendrick override, including Hendrick's Manage Data dropdown. The requirement canvas (8 + Group) is right, so this is no longer drift.

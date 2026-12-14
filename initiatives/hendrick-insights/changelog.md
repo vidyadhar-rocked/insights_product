@@ -2,6 +2,12 @@
 
 Newest first. One entry per saved version: what changed, why, and the canvas version id.
 
+## v32 · 14 Dec 2026 · canvas 1797247817-8743
+- **What:** AS4 (auto-assign to learners who join later) dropped. Its Review & Confirm note moved into AS1, without "until the due date". Custom Assignment (RE-11844) added to the drawer as the fourth option on step 2 and on Review & Confirm, with sample partners, categories and counts. AS1 and RE-12850 updated; AS1 back to design with two blocking questions. "(AS4)" wording removed from AS3, AS3.1 and AS3.2.
+- **Why:** PM, 14 Dec. Role and department assignments already reach people who join later.
+- **Not checked visually:** the preview tool did not serve this canvas; the new drawer states were run in code only.
+- **Snapshot:** yes, `canvas/project/`
+
 ## v31 · 14 Dec 2026 · canvas 1797247236-5746
 - **What:** AS3.3: reminders go at 8:30 am dealership time; push gives only the number due; email lists every item. Design and copy still open.
 - **Why:** PM, 14 Dec.

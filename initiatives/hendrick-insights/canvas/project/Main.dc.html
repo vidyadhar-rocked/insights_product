@@ -16,7 +16,6 @@
 <script src="./story-layer/stories/AS3.1.js"></script>
 <script src="./story-layer/stories/AS3.2.js"></script>
 <script src="./story-layer/stories/AS3.3.js"></script>
-<script src="./story-layer/stories/AS4.js"></script>
 <script src="./story-layer/stories/TR1.js"></script>
 <script src="./story-layer/stories/E2.js"></script>
 <script src="./story-layer/stories/LP1.js"></script>
@@ -1293,12 +1292,12 @@ const ACC_N=117;
 const afPer=(a,k)=>a.per[k]||(a.per[k]={deps:new Set(),roles:new Set()});
 const afKeys=a=>a.all?['*']:[...a.stores];
 const afStores=a=>a.all?DEALERS:DEALERS.filter(d=>a.stores.has(d.name));
-const afStep2Valid=a=>a.who==='roles'?afKeys(a).some(k=>afPer(a,k).roles.size>0):a.who==='users'?a.users.size>0:a.pjr.size>0;
+const afStep2Valid=a=>a.who==='roles'?afKeys(a).some(k=>afPer(a,k).roles.size>0):a.who==='users'?a.users.size>0:a.who==='custom'?cuaValid(a):a.pjr.size>0;
 function afBase(o){return {step:0,stores:new Set(),all:false,per:{},who:'roles',users:new Set(),pjr:new Set(),dtab:'acc',mv:'',fr:'',dd:'',...o}}
 function afPreviewBase(a){const it=a.items,t=it.length?(new Set(it.map(x=>x.t)).size>1?'content item':it[0].t):'item';const P=[`${it.length} ${t}${it.length===1?'':'s'}`];
   if(a.all||a.stores.size)P.push(a.all?`${ACC_N} dealerships`:`${a.stores.size} dealership${a.stores.size===1?'':'s'}`);
   if(a.who==='roles'){const r=afKeys(a).reduce((s,k)=>s+(a.per[k]?a.per[k].roles.size:0),0);if(r)P.push(`${r} role${r===1?'':'s'}`)}
-  if(a.who==='users'&&a.users.size)P.push(`${a.users.size} user${a.users.size===1?'':'s'}`);if(a.who==='pjr'&&a.pjr.size)P.push(`${a.pjr.size} partner job role${a.pjr.size===1?'':'s'}`);return P.join(' · ')}
+  if(a.who==='custom'&&cuaValid(a))P.push('custom rule');if(a.who==='users'&&a.users.size)P.push(`${a.users.size} user${a.users.size===1?'':'s'}`);if(a.who==='pjr'&&a.pjr.size)P.push(`${a.pjr.size} partner job role${a.pjr.size===1?'':'s'}`);return P.join(' · ')}
 const FTYPES=['Guides','Stories','Journeys'];const sing=t=>({Stories:'Story',Quizzes:'Quiz'})[t]||t.replace(/s$/,'');
 let FOLD=null,fSeq=1;
 function fInit_old(){if(FOLD)return;const it=(n)=>{const x=CAT.find(c=>c.n===n);return {n,t:x.t}};
@@ -1483,6 +1482,7 @@ function popVM() {
   if (p.kind === 'bmseltag') { tagsInit(); kids = [KI([TX('SELECT EVERYTHING TAGGED', 'cap')].concat(TAGS.map(t => { const n = BM.filter(b => tagsOf(b).includes(t)).length; return B(t, () => { const sl = S.bsel || (S.bsel = new Set()); BM.forEach(b => { if (tagsOf(b).includes(t)) sl.add(b.n); }); closePop(); toast(`Selected ${n} bookmark${n === 1 ? '' : 's'} tagged \u201c${t}\u201d`, 'ok'); }, 'mi', { sub: String(n), dis: !n }); })), 'mlist')]; cls = 'popx w280'; }
   if (p.kind === 'lfilt') { kids = [KI([TX('FILTER BY', 'cap'), CHK('Assigned training only', S.lAsg, () => { S.lAsg = !S.lAsg; })], 'clist pad8')]; cls = 'popx w260'; }
   if (p.kind === 'afdep' || p.kind === 'afrole') kids = afPopKids(p);
+  if (p.kind === 'cuaval') { kids = cuaPopKids(p); cls = 'popx w300'; }
   if (p.kind === 'fadd') kids = fAddKids(p);
   return [catcher, { cls, bcls: 'pop-in', st, kids }];
 }
@@ -1598,6 +1598,7 @@ function modalVM() {
   if (m.kind === 'welcome') { title = ''; kids = [{ welcome: { t: m.data.t, s: m.data.s, go: A(() => { closeModal(); toast('Guided walkthrough starts here'); }) } }]; }
   if (m.kind === 'hist') { const r = m.data.r; title = 'Sent History'; kids = schHistKids(r); }
   if (m.kind === 'rvlist') { const d = m.data; title = d.t; cls = 'mod rvm'; kids = [KT({ head: d.head.map(h => HD(h)), rows: d.rows.map(r => ({ cells: r.map(x => C(x)) })) }, 'rvt')].concat(d.note ? [KN(d.note, 'mt12')] : []); }
+  if (m.kind === 'cuatpl') { const c = cuaOf(S.af); title = 'Save Template'; kids = [IN('Template name', c.tname, v => { c.tname = v.slice(0, 60); }, { ph: 'Enter template name' }), KI([SPC, B('Cancel', () => closeModal(), 'btn'), B('Save', () => { c.tpls.push({ n: c.tname.trim(), groups: cuaCopy(c.groups) }); closeModal(); toast('Template saved', 'ok'); }, 'btn pri', { dis: !(c.tname || '').trim() })], 'row mt16')]; }
   if (m.kind === 'prevsel') { title = 'Preview Selection'; cls = 'mod pvm'; kids = afPrevKids(); }
   if (m.kind === 'tagset') { tagsInit(); const d = m.data, ns = d.names, items = BM.filter(b => ns.includes(b.n)), nt = (d.nt || '').trim(); title = ns.length === 1 ? 'Tags' : `Tag ${ns.length} bookmarks`;
     const has = t => items.length > 0 && items.every(b => tagsOf(b).includes(t)), some = t => items.some(b => tagsOf(b).includes(t));
@@ -1738,7 +1739,7 @@ function contentKids(d) {
 const AF_KINDS = { content: [['to', 'Assign To'], ['who', 'Select Dept/Role/User'], ['due', 'Due Date & Reminders'], ['rev', 'Review & Confirm']], people: [['what', 'Select Content'], ['due', 'Due Date & Reminders'], ['rev', 'Review & Confirm']], folder: [['fdet', 'Folder Details']] };
 function afNew(items, users, mode) { S.af = afBase({ mode: mode || 'content', items, users: new Set(users || []), ct: S.ct || 'Certifications', partner: S.partner || 'JM&A', cat: S.cat || 'Sales', dm: 'fixed', dd: '', rn: 2, ru: 'weeks', rep: 'One-time', anchor: 'assign', future: true, notify: true, remind: 'None', report: false, rf: 'Weekly', rto: 'Me' }); openDrawer('assign', {}, true); }
 const afGroup = () => { const a = S.af; return a.all || a.stores.size > 0; };
-function afLearners() { const a = S.af; return Math.max(0, afLearners0() - (a.mode === 'content' && a.who !== 'users' && a.exUsers ? a.exUsers.size : 0)); }
+function afLearners() { const a = S.af; if (a.mode !== 'people' && a.who === 'custom') return cuaCount(a); return Math.max(0, afLearners0() - (a.mode === 'content' && a.who !== 'users' && a.exUsers ? a.exUsers.size : 0)); }
 function afLearners0() { const a = S.af; if (a.mode === 'people' || a.who === 'users') return a.users.size;
   if (a.who === 'pjr') return Math.max(1, Math.round((a.all ? 10612 : afStores(a).reduce((t, d) => t + d.en, 0)) * .03 * a.pjr.size));
   if (a.all) return Math.round(10612 * afPer(a, '*').roles.size / NROLES); return afStores(a).reduce((t, d) => t + Math.round(d.en * afPer(a, d.name).roles.size / NROLES), 0); }
@@ -1755,9 +1756,51 @@ function afStep1Kids(a) {
   else k.push(KC(NONACC.map(d => ({ c: 'dcard off', chk: 1, on: false, dis: true, h: d.name, hplain: 1, lines: [{ t: 'Dealership Id: ' + d.id, c: 'note' }, { t: d.en + ' employees', c: 'note' }], right: 'Not accessible', rc: 'note b6' })), 'dgrid'));
   return k;
 }
+/* Custom Assignment (RE-11844 / RE-12478): build a live rule from partner metadata. Added 14 Dec 2026; sample categories and counts. */
+const CUAMETA = { 'Certification Level': ['Beginner', 'Intermediate', 'Advanced', 'Master'], 'Job Code': ['JC101', 'JC204', 'JC310', 'JC415'], 'Partner Job Role': ['Sales Consultant', 'Service Advisor', 'Finance Manager'] };
+const CUAPARTNERS = ['Hendrick', 'JM&A'];
+const cuaRow = () => ({ k: '', v: [] });
+const cuaNew = () => ({ partner: 'Hendrick', view: 'list', groups: [[cuaRow()]], show: false, sel: -1, tname: '', tpls: [{ n: 'Sales – Beginner and Intermediate', groups: [[{ k: 'Certification Level', v: ['Beginner', 'Intermediate'] }]] }, { n: 'Service Advisors', groups: [[{ k: 'Partner Job Role', v: ['Service Advisor'] }]] }] });
+const cuaOf = a => a.cua || (a.cua = cuaNew());
+const cuaCopy = g => g.map(x => x.map(r => ({ k: r.k, v: [...r.v] })));
+const cuaGroups = a => { const c = cuaOf(a); return c.view === 'list' ? (c.sel < 0 ? [] : c.tpls[c.sel].groups) : c.groups; };
+const cuaValid = a => { const g = cuaGroups(a); return g.length > 0 && g.every(x => x.every(r => r.k && r.v.length)); };
+const cuaFrac = g => 1 - g.reduce((m, x) => m * (1 - x.reduce((f, r) => f * Math.min(.6, .12 * r.v.filter(v => v !== 'Master').length), 1)), 1);
+const cuaCount = (a, g) => { g = g || cuaGroups(a); if (!g.length || !g.every(x => x.every(r => r.k && r.v.length))) return 0; const f = cuaFrac(g); return a.all ? Math.round(10612 * f) : afStores(a).reduce((t, d) => t + Math.round(d.en * f), 0); };
+const cuaPeople = (a, g) => { const n = cuaCount(a, g); const l = (a.all ? DEALERS : afStores(a)).flatMap(d => staff(d).active.slice(0, 4).map(q => ({ name: q.name, role: q.role, store: d.name }))); return l.slice(0, Math.min(n, 12)); };
+const cuaTxt = a => cuaGroups(a).map(x => x.map(r => `${r.k}: ${r.v.join(', ')}`).join(' AND ')).join('  OR  ');
+function cuaKids(a) {
+  const c = cuaOf(a), out = [];
+  const cards = g => cuaPeople(a, g).map(q => ({ c: 'dcard ucd', av: q.name.split(' ').map(w => w[0]).join(''), avc: 'uav', h: q.name, hplain: 1, lines: [{ t: q.store, c: 'note ust' }] }));
+  const found = g => { const n = cuaCount(a, g); return `${n.toLocaleString()} user${n === 1 ? '' : 's'} found`; };
+  out.push(KI([TX('Partner', 'note'), SEL('Partner', c.partner, CUAPARTNERS, v => { c.partner = v; c.groups = [[cuaRow()]]; c.sel = -1; c.view = 'list'; }, 'msel')], 'row mt18'));
+  if (c.view === 'list') {
+    out.push(KI([TX('Saved Templates', 'ah m0'), SPC, B('Create New Assignment', () => { c.view = 'new'; c.sel = -1; c.show = false; }, 'btn', { ico: P.plus })], 'row mt18'));
+    const list = c.partner === 'Hendrick' ? c.tpls : [];
+    out.push(list.length ? KC(list.map((t, i) => ({ c: 'dcard ' + (c.sel === i ? 'on' : ''), chk: 1, on: c.sel === i, go: A(() => { c.sel = i; }), h: t.n, hplain: 1, lines: [{ t: found(t.groups), c: 'note' }], right: '⋮', rc: 'pvk' })), 'dgrid') : KE('No saved templates yet', 'Create a new assignment to start.'));
+    return out;
+  }
+  out.push(KI([TX('Create New Assignment', 'ah m0'), SPC, LK('Saved Templates', () => { c.view = 'list'; }, 'b6')], 'row mt18'));
+  c.groups.forEach((g, gi) => {
+    if (gi) out.push(KH('OR', 'ah sm', 'mt12'));
+    g.forEach((r, ri) => out.push(KI([SEL('Meta Filter', r.k, [{ v: '', l: 'Select meta filter here' }].concat(Object.keys(CUAMETA).map(k => ({ v: k, l: k }))), v => { r.k = v; r.v = []; }, 'msel'),
+      B(r.v.length ? r.v.join(', ') : 'Select values here', null, 'msel', { car: P.down, dis: !r.k, go: A(e => openPop(e, 'cuaval', { g: gi, r: ri })) }),
+      LK('✕', () => { g.splice(ri, 1); if (!g.length) c.groups.splice(gi, 1); if (!c.groups.length) c.groups.push([cuaRow()]); }, 'b6')], 'row mt12')));
+    out.push(KI([LK('+ Add New Filter', () => { g.push(cuaRow()); }, 'b6')], 'row mt12'));
+  });
+  out.push(KI([B('+ OR', () => { c.groups.push([cuaRow()]); }, 'btn sm')], 'row mt12'));
+  if (cuaValid(a)) {
+    const n = cuaCount(a);
+    out.push(KI([n ? LK(c.show ? 'Hide Users ▴' : `Show ${found()} ▾`, () => { c.show = !c.show; }, 'b6') : TX('0 users found', 'warn'), SPC, B('Save as Template', () => { c.tname = ''; openModal('cuatpl', {}); }, 'btn', { dis: !n })], 'row mt18'));
+    if (n && c.show) out.push(KC(cards(), 'dgrid ugrid'), KN(`Prototype lists up to 12 of ${n.toLocaleString()} matching users.`, '', 'mt8'));
+  }
+  return out;
+}
+function cuaPopKids(p) { const a = S.af, r = cuaOf(a).groups[p.data.g][p.data.r], all = CUAMETA[r.k] || [];
+  return [KI([CHK('Select All', r.v.length === all.length, () => { r.v = r.v.length === all.length ? [] : [...all]; }, { cls: 'chk bold' })].concat(all.map(o => CHK(o, r.v.includes(o), () => { r.v.includes(o) ? r.v.splice(r.v.indexOf(o), 1) : r.v.push(o); })), [LK('Reset', () => { r.v = []; }, 'b6 pad12'), LK('Apply', () => closePop(), 'b6 pad12')]), 'clist w300')]; }
 function afStep2Kids(a, ppl) {
   const rows = a.all ? [{ k: '*', n: `All accessible dealerships (${ACC_N})` }] : afStores(a).map(d => ({ k: d.name, n: d.name }));
-  const k = [KI([TX('Assign To:', 'note')].concat([['roles', 'Specific Departments and Roles'], ['users', 'Specific Users'], ['pjr', 'Partner Job Roles']].map(([w, l]) => RAD(l, a.who === w, () => { a.who = w; setTimeout(() => { const db = document.querySelector('.drw>.db'); if (db) db.scrollTop = 0; }, 0); }, { cls: 'rad b6' }))), 'row gap28')];
+  const k = [KI([TX('Assign To:', 'note')].concat([['roles', 'Specific Departments and Roles'], ['users', 'Specific Users'], ['pjr', 'Partner Job Roles'], ['custom', 'Custom Assignment']].map(([w, l]) => RAD(l, a.who === w, () => { a.who = w; setTimeout(() => { const db = document.querySelector('.drw>.db'); if (db) db.scrollTop = 0; }, 0); }, { cls: 'rad b6' }))), 'row gap28')];
   if (a.who === 'roles') { k.push(KI([TX('Select Departments and Roles', 'ah m0'), SPC, SR('Search dealership', a.dq, v => { a.dq = v; }, 'wb w330')], 'row mt18'));
     const q = (a.dq || '').toLowerCase();
     const multi = !a.all && rows.length > 1, keysAll = rows.map(r => r.k);
@@ -1774,6 +1817,7 @@ function afStep2Kids(a, ppl) {
     k.push(KI([SR('Search User', a.uq, v => { a.uq = v; }, 'wb w330'), SEL('Role', a.ur || '', [{ v: '', l: 'Role' }].concat(roles.map(r => ({ v: r, l: r }))), v => { a.ur = v; }, 'msel'), SEL('Dealership', a.ust || '', [{ v: '', l: 'Dealership' }].concat(stores.map(r => ({ v: r, l: r }))), v => { a.ust = v; }, 'msel'), SPC, SWI('Mark as required for all the selected users', a.req, () => { a.req = !a.req; }), TX('Mark as required for all the selected users', 'ink2 nw')], 'row', 'utool'));
     k.push(KI([CHK('Select All', allOn, () => { pick.forEach(p => allOn ? a.users.delete(p.k) : a.users.add(p.k)); }, { cls: 'chk b6' }), SPC, TX(`${a.users.size} of ${pick.length} selected`, 'ink nw')], 'row', 'selbar'));
     k.push(list.length ? KC(list.map(p => ({ c: 'dcard ucd ' + (a.users.has(p.k) ? 'on' : '') + (p.dis ? ' off' : ''), chk: 1, on: a.users.has(p.k), dis: p.dis, go: p.dis ? A(() => toast(p.name + ' hasn’t activated their account yet')) : A(() => { a.users.has(p.k) ? a.users.delete(p.k) : a.users.add(p.k); }), av: p.name.split(' ').map(w => w[0]).join(''), avc: 'uav', h: p.name, hplain: 1, lines: [{ t: p.email, c: 'note' }, { t: p.role, c: 'note' }, { t: p.store, c: 'note ust' }] })), 'dgrid ugrid') : KE('No users match', 'Try another role or dealership.')); }
+  if (a.who === 'custom') k.push(...cuaKids(a));
   if (a.who === 'pjr') { a.pjo = a.pjo || { Toyota: true }; a.pjreq = a.pjreq || new Set(); a.pjq = a.pjq || {};
     PJR2.forEach(([br, rows]) => { const ks = rows.map(r => br + ' ' + r[0]), nOn = ks.filter(x => a.pjr.has(x)).length, open = !!a.pjo[br], allOn = nOn === ks.length;
       const selK = ks.filter(x => a.pjr.has(x)), reqAll = selK.length > 0 && selK.every(x => a.pjreq.has(x));
@@ -1799,6 +1843,7 @@ function afPrevKids() { const a = S.af, st = a.step, out = [];
   if (st >= 1) { const tags = st >= 2;
     const chipsFor = (name, key) => { if (!tags) return []; if (a.who === 'roles') { const p = afPer(a, key); const dp = ADEPTS.filter(x => p.deps.has(x)); return [{ t: `${dp.length} Dept${dp.length === 1 ? '' : 's'}. selected`, tip: dp.join('\n') || 'None' }, { t: `${p.roles.size} Role${p.roles.size === 1 ? '' : 's'} selected`, tip: [...p.roles].join('\n') || 'None' }]; }
       if (a.who === 'users') { const us = [...a.users].map(byKey).filter(q => key === '*' || q.store === name); return [{ t: `${us.length} User${us.length === 1 ? '' : 's'} selected`, tip: us.map(q => q.name).join('\n') || 'None' }]; }
+      if (a.who === 'custom') return [{ t: 'Custom rule', tip: cuaTxt(a) }];
       return [{ t: `${a.pjr.size} Job Role${a.pjr.size === 1 ? '' : 's'} selected`, tip: [...a.pjr].join('\n') || 'None' }]; };
     const cards = a.all ? [{ c: 'pvd', h: 'All accessible dealerships', hplain: 1, lines: [{ t: `${ACC_N} dealerships`, c: 'note' }, { t: '10,612 employees', c: 'note' }], right: 'Enabled', rc: 'en' }]
       : afStores(a).map(d => ({ c: 'pvd', h: d.name, hplain: 1, lines: [{ t: 'Dealership Id: ' + d.id, c: 'note' }, { t: d.en + ' employees', c: 'note' }], right: 'Enabled', rc: 'en' }));
@@ -1809,7 +1854,7 @@ function revKids(a) {
   const it = a.items, out = [];
   const schTxt = a.remind === 'None' ? 'None' : a.remind, dueRTxt = a.due3 ? 'Daily in the last 3 days' : 'Off';
   const tot = a.mode === 'people' ? a.users.size : afLearners();
-  out.push(KI([TX('Due date', 'rl'), TX(afDueTxt(), 'rv2'), TX(' ', 'rsep'), TX('Scheduled reminder', 'rl rv-sch'), TX(schTxt, 'rv2 rv-sch'), TX(' ', 'rsep'), TX('Due date reminder', 'rl rv-due'), TX(dueRTxt, 'rv2 rv-due'), TX(' ', 'rsep'), TX('Assignment notification', 'rl rv-an'), TX(a.notify ? 'On' : 'Off', 'rv2 rv-an')].concat(a.mode === 'people' ? [] : [TX(' ', 'rsep'), TX('Learners', 'rl'), TX(tot.toLocaleString(), 'rv2')]), 'row rvsum', 'rvsw')); if (a.mode !== 'people') out.push(KN(a.who === 'users' ? 'Only the people you selected get this. People who join later are not added.' : 'Auto-assign is on: people who join later and match this selection get it automatically, until the due date.', '', 'mb8'));
+  out.push(KI([TX('Due date', 'rl'), TX(afDueTxt(), 'rv2'), TX(' ', 'rsep'), TX('Scheduled reminder', 'rl rv-sch'), TX(schTxt, 'rv2 rv-sch'), TX(' ', 'rsep'), TX('Due date reminder', 'rl rv-due'), TX(dueRTxt, 'rv2 rv-due'), TX(' ', 'rsep'), TX('Assignment notification', 'rl rv-an'), TX(a.notify ? 'On' : 'Off', 'rv2 rv-an')].concat(a.mode === 'people' ? [] : [TX(' ', 'rsep'), TX('Learners', 'rl'), TX(tot.toLocaleString(), 'rv2')]), 'row rvsum', 'rvsw')); if (a.mode !== 'people') out.push(KN(a.who === 'users' ? 'Only the people you selected get this. People who join later are not added.' : a.who === 'custom' ? 'This rule stays live: people who match later get it too, with the same due date. People who stop matching lose it.' : 'People who join later and match this selection also get it.', '', 'mb8'));
   const cid = x => { for (const arr of Object.values(CONTENT)) { const c = arr.find(c => c.n === x.n); if (c) return 1000 + c.id; } return 1000 + hh(x.n) % 9000; };
   const pushContent = rm => { out.push(KH(`Content (${it.length})`, 'ah sm', 'rvh')); out.push(it.length ? KC(it.map((x, xi) => ({ c: 'ccard rvc', av: ' ', avc: 'thumb ' + (THC[x.t + 's'] || THC[x.t] || ''), h: x.n, hplain: 1, lines: [{ t: `${x.t} ID: ${cid(x)}`, c: 'note' }], links: rm ? [{ t: 'Remove', c: 'rvrm', go: A(() => { const at = a.items.indexOf(x); if (at >= 0) a.items.splice(at, 1); toast(`Removed ${x.n}`, 'rm', { l: 'Undo', go: () => { a.items.splice(Math.min(at, a.items.length), 0, x); } }); }) }] : [] })), 'rvgrid', 'rvgw') : KE('No content left', 'Go back a step to pick content.', 'dashed')); };
   if (a.mode !== 'people') pushContent(false);
@@ -1829,21 +1874,22 @@ function revKids(a) {
     stores.forEach(d => { const st = staff(d), all = [...st.active, ...st.zero]; let deps, roles, n, ppl;
       if (a.who === 'roles') { const p = afPer(a, a.all ? '*' : d.name); roles = [...p.roles]; deps = ADEPTS.filter(x => p.deps.has(x)); n = Math.round(d.en * roles.length / NROLES); ppl = all.filter(q => p.roles.has(q.role)); }
       else if (a.who === 'users') { const us = [...a.users].map(byKey).filter(q => q.store === d.name); if (!us.length) return; roles = [...new Set(us.map(q => q.role))]; deps = [...new Set(us.map(q => DEPT_OF[q.role]).filter(Boolean))]; n = us.length; ppl = us; }
+      else if (a.who === 'custom') { roles = []; deps = []; n = Math.round(d.en * cuaFrac(cuaGroups(a))); ppl = all.slice(0, Math.min(n, all.length)); }
       else { roles = [...a.pjr]; deps = []; n = Math.max(1, Math.round(d.en * .03 * a.pjr.size)); ppl = all.slice(0, Math.min(n, all.length)); }
       if (a.who !== 'users') { const exN = [...a.exUsers].filter(k => k.endsWith('|' + d.name)).length; n = Math.max(0, n - exN); ppl = ppl.filter(q => !a.exUsers.has(q.name + '|' + d.name)); }
       const exHere = [...a.exUsers].filter(k => k.endsWith('|' + d.name));
-      const open = a.rvOpen.has(d.name), cols = a.who === 'pjr' ? 4 : 5;
-      rows.push({ c: open ? 'rvopen' : '', cells: [C({ t: d.name, tc: 'b6', sub: 'ID: ' + d.id })].concat(a.who === 'pjr' ? [] : [listCell(deps)], [listCell(roles), C({ t: n.toLocaleString(), tc: 'b7' }), C({ links: (n ? [{ t: open ? 'Hide Learners' : 'View Learners', go: A(() => { open ? a.rvOpen.delete(d.name) : a.rvOpen.add(d.name); }) }] : []).concat([{ t: 'Remove', go: A(() => rmStore(d)) }]), c: 'acts rmx' })]) });
+      const open = a.rvOpen.has(d.name), cust = a.who === 'custom', cols = a.who === 'pjr' || cust ? 4 : 5;
+      rows.push({ c: open ? 'rvopen' : '', cells: [C({ t: d.name, tc: 'b6', sub: 'ID: ' + d.id })].concat(a.who === 'pjr' || cust ? [] : [listCell(deps)], [cust ? C({ hov: cuaTxt(a), hovt: cuaTxt(a) }) : listCell(roles), C({ t: n.toLocaleString(), tc: 'b7' }), C({ links: (n ? [{ t: open ? 'Hide Learners' : 'View Learners', go: A(() => { open ? a.rvOpen.delete(d.name) : a.rvOpen.add(d.name); }) }] : []).concat([{ t: 'Remove', go: A(() => rmStore(d)) }]), c: 'acts rmx' })]) });
       if (open) { const pad = k => Array.from({ length: k }, () => C(''));
         rows.push({ c: 'rvsubh', cells: (cols === 5 ? [C('Name'), C('Department'), C('Role')] : [C('Name'), C('Department / Role')]).concat(pad(2)) });
-        ppl.slice(0, 15).forEach(q => { const dp = DEPT_OF[q.role] || q.dept || '\u2014'; rows.push({ c: 'rvsub', cells: (cols === 5 ? [C({ av: q.name.split(' ').map(w => w[0]).join(''), t: q.name }), C(dp), C(q.role)] : [C({ av: q.name.split(' ').map(w => w[0]).join(''), t: q.name }), C({ t: q.role, sub: dp })]).concat([C(''), C({ links: [{ t: 'Remove', go: A(() => { const key = q.name + '|' + d.name; if (a.who === 'users') a.users.delete(key); else a.exUsers.add(key); toast(`Removed ${q.name}`, 'rm', { l: 'Undo', go: () => { if (a.who === 'users') a.users.add(key); else a.exUsers.delete(key); } }); }) }], c: 'acts rmx' })]) }); });
+        ppl.slice(0, 15).forEach(q => { const dp = DEPT_OF[q.role] || q.dept || '\u2014'; rows.push({ c: 'rvsub', cells: (cols === 5 ? [C({ av: q.name.split(' ').map(w => w[0]).join(''), t: q.name }), C(dp), C(q.role)] : [C({ av: q.name.split(' ').map(w => w[0]).join(''), t: q.name }), C({ t: q.role, sub: dp })]).concat([C(''), C({ links: cust ? [] : [{ t: 'Remove', go: A(() => { const key = q.name + '|' + d.name; if (a.who === 'users') a.users.delete(key); else a.exUsers.add(key); toast(`Removed ${q.name}`, 'rm', { l: 'Undo', go: () => { if (a.who === 'users') a.users.add(key); else a.exUsers.delete(key); } }); }) }], c: 'acts rmx' })]) }); });
       } });
-    const head = (a.who === 'pjr' ? ['Dealership', 'Partner Job Roles', 'Learners', ''] : ['Dealership', 'Departments', 'Roles', 'Learners', '']).map(h => HD(h));
+    const head = (a.who === 'custom' ? ['Dealership', 'Rule', 'Learners', ''] : a.who === 'pjr' ? ['Dealership', 'Partner Job Roles', 'Learners', ''] : ['Dealership', 'Departments', 'Roles', 'Learners', '']).map(h => HD(h));
     out.push(KH(`Dealerships (${a.all ? ACC_N : rows.filter(r => !/rvsub/.test(r.c || '')).length})`, 'ah sm', 'rvh'));
     if (a.all) out.push(KN(`All ${ACC_N} accessible dealerships are selected · prototype lists ${rows.length} sample dealerships`, '', 'mb8'));
     out.push(KT({ head, rows: rows.length ? rows : [{ cells: [C({ t: 'No dealerships left \u2014 go back to Assign To to pick some.', c: 'empty', span: head.length })] }] }, 'card rvcard', 'rvtw', 'rvt2'));
   }
-  if (!afValid()) out.push(KN((a.mode === 'people' && !a.items.length ? 'Pick at least one content item. ' : '') + (a.mode === 'content' && !(afGroup() && afStep2Valid(a)) ? 'Pick dealerships and at least one role, user or partner job role. ' : '') + (a.dm === 'fixed' && !a.dd ? 'Pick a due date.' : ''), 'warn', ''));
+  if (!afValid()) out.push(KN((a.mode === 'people' && !a.items.length ? 'Pick at least one content item. ' : '') + (a.mode === 'content' && !(afGroup() && afStep2Valid(a)) ? 'Pick dealerships and at least one role, user, partner job role or custom rule. ' : '') + (a.dm === 'fixed' && !a.dd ? 'Pick a due date.' : ''), 'warn', ''));
   return out;
 }
 function assignDrawer() {
@@ -1884,6 +1930,7 @@ function assignDrawer() {
         const go = vl('Departments and roles', allRows, ['Dealership', 'Roles']);
         L.push({ k: 'Departments and roles', v: lines.slice(0, 3).map(({ k, r }) => ({ t: (a.all ? '' : k + ': ') + (r.length ? r.slice(0, 3).join(', ') : 'No roles'), ...(r.length > 3 ? { more: `+${r.length - 3} more`, go } : {}) })).concat(lines.length > 3 ? [{ t: '', mc: 'solo', more: `+${lines.length - 3} more dealerships`, go }] : []) }); }
       else if (a.who === 'users') { const un = uNames(a); L.push({ k: 'Specific users', v: [{ t: short(un) || 'None', ...moreOf(un, `Specific users (${un.length})`, [...a.users].map(k => { const q = byKey(k); return [q.name, q.role, q.store]; }), ['Name', 'Role', 'Dealership']) }] }); }
+      else if (a.who === 'custom') L.push({ k: 'Custom rule', v: [{ t: cuaTxt(a) || 'None' }] });
       else { const pj = [...a.pjr]; const jd = x => { const [br, code] = [x.split(' ')[0], x.split(' ').slice(1).join(' ')]; const g = PJR2.find(g => g[0] === br); const r = g && g[1].find(r => r[0] === code); return r ? r[1] : ''; }; L.push({ k: 'Partner job roles', v: [{ t: short(pj) || 'None', ...moreOf(pj, `Partner job roles (${pj.length})`, pj.map(x => [x, jd(x), a.pjreq && a.pjreq.has(x) ? 'Required' : 'Optional']), ['Job Code', 'Job Description', 'Status']) }] });  } }
     { const nL = afLearners(); let lr = [];
       if (a.mode === 'people' || a.who === 'users') lr = [...a.users].map(k => { const q = byKey(k); return [q.name, q.role, q.store]; });
@@ -1891,7 +1938,7 @@ function assignDrawer() {
       const lnote = a.mode === 'content' ? `About ${nL.toLocaleString()} learners today · prototype shows ${lr.length} sample learners` : '';
       L.push({ k: 'Learners', v: [{ t: a.mode === 'people' ? String(a.users.size) : 'About ' + nL.toLocaleString(), n: a.mode === 'people' ? '(the people you selected)' : '(today; people who join later are not included)', ...(lr.length ? { more: 'View list', go: vl(`Learners (${lr.length})`, lr, ['Name', 'Role', 'Dealership'], lnote) } : {}) }] }); }
     L.push({ k: 'Due', v: [{ t: afDueTxt() }] }, { k: 'Scheduled reminder', c: 'ok-sch', v: [{ t: a.remind === 'None' ? 'None' : a.remind }] }, { k: 'Due date reminder', c: 'ok-due', v: [{ t: a.due3 ? 'Daily in the last 3 days' : 'Off' }] }, { k: 'Assignment notification', c: 'ok-an', v: [{ t: a.notify ? 'Learners were notified' : 'Assigned quietly (no notification)' }] } );
-    body = [{ kv: L, cls: '' }]; if (!afValid()) body.push(KN((a.mode === 'people' && !a.items.length ? 'Pick at least one content item. ' : '') + (a.mode === 'content' && !(afGroup() && afStep2Valid(a)) ? 'Pick dealerships and at least one role, user or partner job role. ' : '') + (a.dm === 'fixed' && !a.dd ? 'Pick a due date.' : ''), 'warn', '')); }
+    body = [{ kv: L, cls: '' }]; if (!afValid()) body.push(KN((a.mode === 'people' && !a.items.length ? 'Pick at least one content item. ' : '') + (a.mode === 'content' && !(afGroup() && afStep2Valid(a)) ? 'Pick dealerships and at least one role, user, partner job role or custom rule. ' : '') + (a.dm === 'fixed' && !a.dd ? 'Pick a due date.' : ''), 'warn', '')); }
   if (kind === 'fdet') body = fDetKids(a); if (kind === 'frev') body = fRevKids(a);
   const sv = { what: a.items.length > 0, to: afGroup(), who: afStep2Valid(a), due: a.dm !== 'fixed' || !!a.dd, fdet: !!(a.fname && a.fname.trim() && a.fitems.length) }[kind]; const last = st === K.length - 1;
   const valid = last ? afValid() : sv !== false;
@@ -1904,6 +1951,7 @@ function assignDrawer() {
 }
 function afTo(a) { const U = () => [...a.users].map(k => { const q = byKey(k); return { name: q.name, store: q.store, role: q.role }; });
   if (a.mode === 'people' || a.who === 'users') return { stores: [], roles: [], users: U() };
+  if (a.who === 'custom') return { stores: [], roles: [], users: [], custom: cuaTxt(a), customStores: a.all ? 'ALL' : [...a.stores] };
   if (a.who === 'pjr') return { stores: [], roles: [], users: [], pjr: [...a.pjr], pjrStores: a.all ? 'ALL' : [...a.stores] };
   if (a.all) return { stores: 'ALL', roles: [...afPer(a, '*').roles], users: [] };
   const per = Object.fromEntries([...a.stores].map(st => [st, [...afPer(a, st).roles]])); return { stores: [...a.stores], roles: [...new Set(Object.values(per).flat())], per, users: [] }; }
@@ -2296,6 +2344,10 @@ function __spAssign0(p) {
   if (p === 'to-non') { a.dtab = 'non'; return; }
   pick();
   if (p === 'who') { a.step = 1; return; }
+  if (p === 'ca-list') { a.step = 1; a.who = 'custom'; cuaOf(a).sel = 0; return; }
+  if (p === 'ca-new') { a.step = 1; a.who = 'custom'; const c = cuaOf(a); c.view = 'new'; c.groups = [[{ k: 'Certification Level', v: ['Beginner', 'Intermediate'] }]]; c.show = true; return; }
+  if (p === 'ca-zero') { a.step = 1; a.who = 'custom'; const c = cuaOf(a); c.view = 'new'; c.groups = [[{ k: 'Certification Level', v: ['Master'] }]]; return; }
+  if (p === 'ca-rev') { a.step = 3; a.who = 'custom'; a.dd = ymd(addD(TODAY, 21)); cuaOf(a).sel = 0; return; }
   if (p === 'who-pv') { a.step = 1; a.pv = true; return; }
   if (p === 'due-pv') { a.step = 2; a.dd = ymd(addD(TODAY, 21)); a.pv = true; return; }
   if (p === 'who-users') { a.step = 1; a.who = 'users'; const d = DEALERS[0]; staff(d).active.slice(0, 3).forEach(q => a.users.add(q.name + '|' + d.name)); return; }
